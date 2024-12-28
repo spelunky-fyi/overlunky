@@ -29,6 +29,14 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+  
+      - uses: actions/cache@v4
+        with:
+          path: docs/slate/vendor/bundle
+          key: gems-${{ runner.os }}-${{ env.ruby-version }}-${{ hashFiles('**/Gemfile.lock') }}
+          restore-keys: |
+            gems-${{ runner.os }}-${{ env.ruby-version }}-
+            gems-${{ runner.os }}-
 
       - uses: actions/cache@v6
         with:
