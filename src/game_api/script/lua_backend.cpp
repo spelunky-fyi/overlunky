@@ -16,6 +16,7 @@
 #include "constants.hpp"              // for no_return_str
 #include "entities_chars.hpp"         // for Player
 #include "entity.hpp"                 // for Entity, get_entity_ptr
+#include "entity_push_override.hpp"   // IWYU pragma: keep
 #include "handle_lua_function.hpp"    // for handle_function
 #include "items.hpp"                  // for Inventory
 #include "level_api.hpp"              // for LevelGenData, LevelGenSy...

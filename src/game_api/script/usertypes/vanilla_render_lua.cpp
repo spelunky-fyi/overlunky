@@ -9,12 +9,13 @@
 #include <tuple>       // for get
 #include <type_traits> // for move, declval
 
-#include "entity.hpp"             // for Entity
-#include "particles.hpp"          // for ParticleEmitterInfo
-#include "render_api.hpp"         // for TextureRenderingInfo, WorldShader, TextRen...
-#include "script/lua_backend.hpp" // for get_calling_backend
-#include "state.hpp"              // for enum_to_layer
-#include "texture.hpp"            // for Texture, get_texture
+#include "entity.hpp"                      // for Entity
+#include "particles.hpp"                   // for ParticleEmitterInfo
+#include "render_api.hpp"                  // for TextureRenderingInfo, WorldShader, TextRen...
+#include "script/entity_push_override.hpp" // IWYU pragma: keep
+#include "script/lua_backend.hpp"          // for get_calling_backend
+#include "state.hpp"                       // for enum_to_layer
+#include "texture.hpp"                     // for Texture, get_texture
 
 void VanillaRenderContext::draw_text(const std::string& text, float x, float y, float scale_x, float scale_y, Color color, VANILLA_TEXT_ALIGNMENT alignment, VANILLA_FONT_STYLE fontstyle)
 {

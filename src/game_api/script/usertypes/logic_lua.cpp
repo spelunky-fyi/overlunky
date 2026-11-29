@@ -5,6 +5,7 @@
 #include <sol/usertype.hpp> // for basic_usertype
 
 #include "entity.hpp"
+#include "script/entity_push_override.hpp" // IWYU pragma: keep
 #include "sound_manager.hpp"
 #include "state.hpp"
 #include "state_structs.hpp"
