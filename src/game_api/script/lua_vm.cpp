@@ -35,6 +35,7 @@
 #include "entities_items.hpp"                      // for Container, Player...
 #include "entity.hpp"                              // for get_entity_ptr
 #include "entity_lookup.hpp"                       //
+#include "entity_push_override.hpp"                // IWYU pragma: keep
 #include "game_api.hpp"                            //
 #include "game_manager.hpp"                        // for get_game_manager
 #include "heap_base.hpp"                           // for OnHeapPointer, HeapBase
@@ -643,11 +644,8 @@ end
     /// Get uids of static entities overlapping this grid position (decorations, backgrounds etc.)
     lua["get_entities_overlapping_grid"] = get_entities_overlapping_grid;
     /// Returns a list of all uids in `entities` for which `predicate(get_entity(uid))` returns true
-    lua["filter_entities"] = [&lua](std::vector<uint32_t> entities, sol::function predicate) -> std::vector<uint32_t>
-    {
-        return filter_entities(std::move(entities), [&lua, pred = std::move(predicate)](Entity* entity) -> bool
-                               { return pred(lua["cast_entity"](entity)); });
-    };
+    // lua["filter_entities"] = [&lua](std::vector<uint32_t> entities, sol::function predicate) -> std::vector<uint32_t>
+    lua["filter_entities"] = filter_entities;
 
     auto get_entities_by = sol::overload(
         static_cast<std::vector<uint32_t> (*)(ENT_TYPE, ENTITY_MASK, LAYER)>(::get_entities_by),

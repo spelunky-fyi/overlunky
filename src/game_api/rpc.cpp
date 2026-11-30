@@ -221,7 +221,7 @@ float screen_distance(float x)
     return b.x - a.x;
 }
 
-std::vector<uint32_t> filter_entities(std::vector<uint32_t> entities, std::function<bool(Entity*)> predicate)
+std::vector<uint32_t> filter_entities(const std::vector<uint32_t>& entities, std::function<bool(Entity*)> predicate)
 {
     std::vector<uint32_t> filtered_entities{std::move(entities)};
     auto filter_fun = [&](uint32_t uid)
