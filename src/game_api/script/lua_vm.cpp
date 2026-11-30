@@ -644,6 +644,7 @@ end
     /// Get uids of static entities overlapping this grid position (decorations, backgrounds etc.)
     lua["get_entities_overlapping_grid"] = get_entities_overlapping_grid;
     /// Returns a list of all uids in `entities` for which `predicate(get_entity(uid))` returns true
+    // lua["filter_entities"] = [&lua](std::vector<uint32_t> entities, sol::function predicate) -> std::vector<uint32_t>
     lua["filter_entities"] = filter_entities;
 
     auto get_entities_by = sol::overload(
