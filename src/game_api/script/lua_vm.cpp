@@ -839,7 +839,7 @@ end
     /// <br/>The callback signature is bool on_player_instagib(Entity self)
     lua["set_on_player_instagib"] = [](int uid, sol::function fun) -> sol::optional<CallbackId>
     {
-        if (Entity* ent = get_entity_ptr(uid))
+        if (get_entity_ptr(uid) != nullptr)
         {
             auto backend = LuaBackend::get_calling_backend();
             backend->pre_entity_instagib_callbacks.push_back(EntityInstagibCallback{backend->cbcount, uid, std::move(fun)});

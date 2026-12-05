@@ -133,11 +133,11 @@ const char16_t** get_strings_table()
 
 STRINGID hash_to_stringid(uint32_t hash)
 {
-    const auto& string_hashes{get_string_hashes()};
-    for (auto& it : string_hashes)
+    const auto& sh{get_string_hashes()};
+    for (auto& it : sh)
     {
         if (it == hash)
-            return (STRINGID)(&it - &string_hashes[0]);
+            return (STRINGID)(&it - &sh[0]);
     }
     return g_original_string_ids_end;
 }

@@ -161,7 +161,7 @@ struct TextRenderingInfo
     {
         if (auto* texture = get_texture(id))
         {
-            font = get_texture(id);
+            font = texture;
             return true;
         }
         return false;

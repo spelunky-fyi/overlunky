@@ -276,7 +276,7 @@ bool LuaBackend::update()
 
         // ==========
 
-        if (LuaConsole* is_console = dynamic_cast<LuaConsole*>(this))
+        if (dynamic_cast<LuaConsole*>(this) != nullptr)
         {
             /// NoDoc
             lua["P"] = lua["get_player"](1);

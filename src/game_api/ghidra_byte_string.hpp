@@ -69,7 +69,7 @@ struct GhidraByteString
 };
 
 template <GhidraByteString Str>
-constexpr auto operator"" _gh()
+constexpr auto operator""_gh()
 {
     return std::string_view{Str.cpp_byte_string, Str.size()};
 }
