@@ -6,7 +6,7 @@ meta= {
 
 -- Glitch player and monster animations
 set_post_entity_spawn(function(entity)
-    set_post_statemachine(entity.uid, function(movable)
+    entity:set_post_update_state_machine(function(movable)
         if math.random(0, 10) == 0 then
             movable.animation_frame = movable.animation_frame + math.random(-3, 3)
         end
