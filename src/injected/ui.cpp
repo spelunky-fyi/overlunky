@@ -77,6 +77,7 @@ std::shared_ptr<SoundManager> g_SoundManager;
 
 std::unique_ptr<SpelunkyConsole> g_Console;
 std::deque<ScriptMessage> g_ConsoleMessages;
+std::deque<ScriptMessage> g_SystemMessages;
 
 bool g_ShuttingDown{false};
 
@@ -1035,6 +1036,7 @@ void save_config(std::string file)
     writeData << "tab_active = \"" << active_tab << "\"" << std::endl;
 
     writeData.close();
+    INFO("Overlunky options saved");
 }
 
 void load_config(std::string file)
@@ -4988,12 +4990,16 @@ void render_messages()
     for (auto& message : g_ConsoleMessages)
     {
         std::istringstream messages(message.message);
-        while (!messages.eof())
-        {
-            std::string mline;
-            getline(messages, mline);
+        std::string mline;
+        while (std::getline(messages, mline))
             queue.push_back(std::make_tuple("Console", mline, message.time, message.color));
-        }
+    }
+    for (auto& message : g_SystemMessages)
+    {
+        std::istringstream messages(message.message);
+        std::string mline;
+        while (std::getline(messages, mline))
+            queue.push_back(std::make_tuple("System", mline, message.time, message.color));
     }
     std::erase_if(g_ConsoleMessages, [&](auto message)
                   { return options["fade_script_messages"] && now - 12s > message.time; });
@@ -5782,12 +5788,14 @@ void render_style_editor()
         if (ImGui::Button("Save options##StyleSave"))
         {
             save_config(cfgfile);
+            g_SystemMessages.push_back(ScriptMessage("Overlunky options saved", std::chrono::system_clock::now(), ImVec4(1.0f, 1.0f, 1.0f, 1.0f)));
         }
         ImGui::SameLine();
         if (ImGui::Button("Load options##StyleLoad"))
         {
             load_config(cfgfile);
             refresh_script_files();
+            g_SystemMessages.push_back(ScriptMessage("Overlunky options loaded", std::chrono::system_clock::now(), ImVec4(1.0f, 1.0f, 1.0f, 1.0f)));
         }
     }
     set_colors();
@@ -6329,9 +6337,15 @@ void render_options()
         }
 
         if (ImGui::MenuItem("Save options", key_string(keys["save_settings"]).c_str()))
+        {
             save_config(cfgfile);
+            g_SystemMessages.push_back(ScriptMessage("Overlunky options saved", std::chrono::system_clock::now(), ImVec4(1.0f, 1.0f, 1.0f, 1.0f)));
+        }
         if (ImGui::MenuItem("Load options", key_string(keys["load_settings"]).c_str()))
+        {
             load_config(cfgfile);
+            g_SystemMessages.push_back(ScriptMessage("Overlunky options loaded", std::chrono::system_clock::now(), ImVec4(1.0f, 1.0f, 1.0f, 1.0f)));
+        }
         return;
     }
 
@@ -6339,6 +6353,7 @@ void render_options()
     {
         ImGui::SaveIniSettingsToDisk(inifile);
         save_config(cfgfile);
+        g_SystemMessages.push_back(ScriptMessage("Overlunky options saved", std::chrono::system_clock::now(), ImVec4(1.0f, 1.0f, 1.0f, 1.0f)));
     }
     tooltip("Save current options to overlunky.ini.\nThis is not done automatically!", "save_settings");
     ImGui::SameLine();
@@ -6348,6 +6363,7 @@ void render_options()
         load_config(cfgfile);
         refresh_script_files();
         set_colors();
+        g_SystemMessages.push_back(ScriptMessage("Overlunky options loaded", std::chrono::system_clock::now(), ImVec4(1.0f, 1.0f, 1.0f, 1.0f)));
     }
     tooltip("Load overlunky.ini.", "load_settings");
 }
@@ -9747,6 +9763,7 @@ void imgui_draw()
                     {
                         ImGui::SaveIniSettingsToDisk(inifile);
                         save_config(cfgfile);
+                        g_SystemMessages.push_back(ScriptMessage("Overlunky options saved", std::chrono::system_clock::now(), ImVec4(1.0f, 1.0f, 1.0f, 1.0f)));
                     }
                     if (ImGui::MenuItem("Load options", key_string(keys["load_settings"]).c_str()))
                     {
@@ -9754,6 +9771,7 @@ void imgui_draw()
                         load_config(cfgfile);
                         refresh_script_files();
                         set_colors();
+                        g_SystemMessages.push_back(ScriptMessage("Overlunky options loaded", std::chrono::system_clock::now(), ImVec4(1.0f, 1.0f, 1.0f, 1.0f)));
                     }
                     ImGui::EndMenu();
                 }
