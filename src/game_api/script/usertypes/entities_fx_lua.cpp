@@ -8,9 +8,10 @@
 #include <type_traits> // for move, declval
 #include <utility>     // for min, max
 
-#include "entities_fx.hpp"  // for FxSaleContainer, Button, FxAnkhRotatingSpark
-#include "entity.hpp"       // for Entity
-#include "illumination.hpp" // IWYU pragma: keep
+#include "entities_fx.hpp"                 // for FxSaleContainer, Button, FxAnkhRotatingSpark
+#include "entity.hpp"                      // for Entity
+#include "illumination.hpp"                // IWYU pragma: keep
+#include "script/entity_push_override.hpp" // IWYU pragma: keep
 
 class Movable;
 
