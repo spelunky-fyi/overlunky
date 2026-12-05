@@ -7975,9 +7975,17 @@ void render_entity_props(int uid, bool detached = false)
             if (!suggestions.empty())
                 ImGui::OpenPopup("TextureSuggestions");
         }
+        bool close_popup = false;
+        if (!ImGui::IsItemActive())
+            close_popup = true;
         ImVec2 popupPos{ImGui::GetItemRectMin().x, ImGui::GetItemRectMax().y};
         if (ImGui::BeginPopup("TextureSuggestions", ImGuiWindowFlags_NoFocusOnAppearing))
         {
+            if (close_popup)
+            {
+                ImGui::CloseCurrentPopup();
+                close_popup = false;
+            }
             ImGui::SetWindowPos(popupPos);
             ImGui::SetNextWindowSizeConstraints(ImVec2(), ImVec2{999, 100});
             if (ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_UpArrow))
@@ -8008,7 +8016,6 @@ void render_entity_props(int uid, bool detached = false)
                 }
                 idx++;
             }
-
             ImGui::EndPopup();
         }
         endmenu();

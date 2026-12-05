@@ -1,5 +1,6 @@
 #include "ui_util.hpp"
 
+#include <algorithm>        // for transform, replace
 #include <array>            // for array
 #include <cstdint>          // for uint32_t, int32_t, uint8_t, uin...
 #include <initializer_list> // for initializer_list
@@ -943,7 +944,7 @@ const std::vector<std::string>& textures_enum_names()
 
 const std::string& UI::get_texture_enum_name(TEXTURE id)
 {
-    static const auto unknown = "UNKNOWN"s;
+    static const std::string unknown = "UNKNOWN";
     if (id < 0 || static_cast<uint32_t>(id) > get_textures()->num_textures)
         return unknown;
 
