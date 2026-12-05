@@ -121,7 +121,7 @@ if(BUILD_OVERLUNKY)
 
         # --------------------------------------------------
         # toml11
-        option(TOML11_BUILD_TESTS OFF)
+        set(TOML11_BUILD_TESTS OFF)
         add_subdirectory(toml11)
         # --------------------------------------------------
 
