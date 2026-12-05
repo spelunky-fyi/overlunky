@@ -3,6 +3,7 @@
 #include <cmath>       // for INFINITY
 #include <cstdint>     // for uint32_t, uint8_t, int32_t, uint16_t
 #include <optional>    // for optional
+#include <string>      // for string
 #include <string_view> // for string_view
 #include <utility>     // for pair
 #include <vector>      // for vector
@@ -103,4 +104,6 @@ class UI
     static StateMemory* get_save_state(int slot);
     static void set_camera_layer_control_enabled(bool enable);
     static void teleport_entity_abs(Entity* ent, float dx, float dy, float vx, float vy);
+    static const std::string& get_texture_enum_name(TEXTURE id);
+    static std::vector<std::pair<const std::string&, TEXTURE>> get_texture_suggestions(const std::string& text);
 };
