@@ -851,13 +851,13 @@ void level_gen(LevelGenSystem* level_gen_sys, float param_2, size_t param_3)
     g_levels_to_load.clear();
 }
 
-using LoadScreenFun = void(StateMemory*, size_t, size_t);
+using LoadScreenFun = void(StateMemory*);
 LoadScreenFun* g_load_screen_trampoline{nullptr};
-void load_screen(StateMemory* state, size_t param_2, size_t param_3)
+void load_screen(StateMemory* state)
 {
     if (pre_load_screen())
         return;
-    g_load_screen_trampoline(state, param_2, param_3);
+    g_load_screen_trampoline(state);
     post_load_screen();
 }
 
@@ -2314,7 +2314,7 @@ void do_load_screen()
     const auto state = HeapBase::get().state();
     if (pre_load_screen())
         return;
-    load_screen_fun(state, 0, 0);
+    load_screen_fun(state);
     post_load_screen();
 }
 
