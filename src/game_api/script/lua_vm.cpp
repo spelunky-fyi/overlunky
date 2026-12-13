@@ -743,21 +743,21 @@ end
     { HeapBase::get().state()->camera->update_position(); };
 
     /// Set the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
-    lua["set_flag"] = [](Flags flags, int bit) -> Flags
-    { return flags | (1U << (bit - 1)); };
+    lua["set_flag"] = [](Flags flags, int bit_index) -> Flags
+    { return flags | (1U << (bit_index - 1)); };
     /// Deprecated
     lua["setflag"] = lua["set_flag"];
     /// Clears the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
-    lua["clr_flag"] = [](Flags flags, int bit) -> Flags
-    { return flags & ~(1U << (bit - 1)); };
+    lua["clr_flag"] = [](Flags flags, int bit_index) -> Flags
+    { return flags & ~(1U << (bit_index - 1)); };
     /// Deprecated
     lua["clrflag"] = lua["clr_flag"];
     /// Flips the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
-    lua["flip_flag"] = [](Flags flags, int bit) -> Flags
-    { return flags ^ (1U << (bit - 1)); };
+    lua["flip_flag"] = [](Flags flags, int bit_index) -> Flags
+    { return flags ^ (1U << (bit_index - 1)); };
     /// Returns true if the nth bit is set in the number.
-    lua["test_flag"] = [](Flags flags, int bit) -> bool
-    { return (flags & (1U << (bit - 1))) > 0; };
+    lua["test_flag"] = [](Flags flags, int bit_index) -> bool
+    { return (flags & (1U << (bit_index - 1))) > 0; };
     /// Deprecated
     lua["testflag"] = lua["test_flag"];
 
@@ -767,7 +767,7 @@ end
     /// Clears a bitmask in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
     lua["clr_mask"] = [](Flags flags, Flags mask) -> Flags
     { return (flags & ~mask); };
-    /// Flips the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
+    /// Flips the bitmask in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
     lua["flip_mask"] = [](Flags flags, Flags mask) -> Flags
     { return (flags ^ mask); };
     /// Returns true if a bitmask is set in the number.
