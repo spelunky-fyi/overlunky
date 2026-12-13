@@ -78,6 +78,7 @@ replace_table = {
     ">()": "",
     "unsigned": "",
     "sol::no_constructor": "",
+    " = nullopt": "",
 }
 
 header_files = [
