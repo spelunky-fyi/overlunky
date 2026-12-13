@@ -950,7 +950,7 @@ Set the visibility of a feat
 
 > Search script examples for [clr_flag](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=clr_flag)
 
-#### [Flags](#Aliases) clr_flag([Flags](#Aliases) flags, int bit)
+#### [Flags](#Aliases) clr_flag([Flags](#Aliases) flags, int bit_index)
 
 Clears the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
 
@@ -968,7 +968,7 @@ Clears a bitmask in a number. This doesn't actually change the variable you pass
 
 > Search script examples for [flip_flag](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=flip_flag)
 
-#### [Flags](#Aliases) flip_flag([Flags](#Aliases) flags, int bit)
+#### [Flags](#Aliases) flip_flag([Flags](#Aliases) flags, int bit_index)
 
 Flips the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
 
@@ -979,7 +979,7 @@ Flips the nth bit in a number. This doesn't actually change the variable you pas
 
 #### [Flags](#Aliases) flip_mask([Flags](#Aliases) flags, [Flags](#Aliases) mask)
 
-Flips the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
+Flips the bitmask in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
 
 ### get_entity_flags
 
@@ -1031,7 +1031,7 @@ Set the `more_flags` field from entity by uid
 
 > Search script examples for [set_flag](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_flag)
 
-#### [Flags](#Aliases) set_flag([Flags](#Aliases) flags, int bit)
+#### [Flags](#Aliases) set_flag([Flags](#Aliases) flags, int bit_index)
 
 Set the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
 
@@ -1058,7 +1058,7 @@ Set a bitmask in a number. This doesn't actually change the variable you pass, i
 
 > Search script examples for [test_flag](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=test_flag)
 
-#### bool test_flag([Flags](#Aliases) flags, int bit)
+#### bool test_flag([Flags](#Aliases) flags, int bit_index)
 
 Returns true if the nth bit is set in the number.
 
@@ -1414,6 +1414,7 @@ Setting to false disables all player logic in [SCREEN](#SCREEN).LEVEL, mainly th
 Change layer at which the liquid spawns in, THIS FUNCTION NEEDS TO BE CALLED BEFORE THE LEVEL IS BUILD, otherwise collisions and other stuff will be wrong for the newly spawned liquid
 This sadly also makes lavamanders extinct, since the logic for their spawn is hardcoded to front layer with bunch of other unrelated stuff (you can still spawn them with script or place them directly in level files)
 Everything should be working more or less correctly (report on community discord if you find something unusual)
+Related function: [get_liquid_layer](#get_liquid_layer)
 
 ### set_max_rope_length
 
@@ -1450,6 +1451,7 @@ Sets the Y-level at which [Olmec](#Olmec) changes phases
 #### nil set_start_level_paused(bool enable)
 
 Setting to true will stop the state update from unpausing after a screen load, leaving you with state.pause == [PAUSE](#PAUSE).[FADE](#FADE) on the first frame to do what you want.
+Related function: [get_start_level_paused](#get_start_level_paused)
 
 ### set_storage_layer
 
@@ -1947,7 +1949,7 @@ Gets the value for the specified config
 
 #### bool get_start_level_paused()
 
-Returns true if the level pause hack is enabled
+Returns true if the level pause hack is enabled: [set_start_level_paused](#set_start_level_paused)
 
 ### grow_chainandblocks
 
@@ -2856,7 +2858,7 @@ Clear save state from slot 1..4.
 
 #### [StateMemory](#StateMemory) get_save_state(int slot)
 
-Get [StateMemory](#StateMemory) from a save_state slot.
+Get [StateMemory](#StateMemory) from a save_state slot 1..4.
 
 ### load_state
 

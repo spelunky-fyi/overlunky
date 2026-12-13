@@ -563,7 +563,7 @@ void register_usertypes(sol::state& lua)
             get_save_state(slot)->screen = 0;
     };
 
-    /// Get StateMemory from a save_state slot.
+    /// Get StateMemory from a save_state slot 1..4.
     lua["get_save_state"] = [](int slot) -> StateMemory*
     {
         if (slot >= 1 && slot <= 5)

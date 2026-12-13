@@ -341,24 +341,24 @@ function set_camera_position(cx, cy) end
 function update_camera_position() end
 ---Set the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
 ---@param flags Flags
----@param bit integer
+---@param bit_index integer
 ---@return Flags
-function set_flag(flags, bit) end
+function set_flag(flags, bit_index) end
 ---Clears the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
 ---@param flags Flags
----@param bit integer
+---@param bit_index integer
 ---@return Flags
-function clr_flag(flags, bit) end
+function clr_flag(flags, bit_index) end
 ---Flips the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
 ---@param flags Flags
----@param bit integer
+---@param bit_index integer
 ---@return Flags
-function flip_flag(flags, bit) end
+function flip_flag(flags, bit_index) end
 ---Returns true if the nth bit is set in the number.
 ---@param flags Flags
----@param bit integer
+---@param bit_index integer
 ---@return boolean
-function test_flag(flags, bit) end
+function test_flag(flags, bit_index) end
 ---Set a bitmask in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
 ---@param flags Flags
 ---@param mask Flags
@@ -369,7 +369,7 @@ function set_mask(flags, mask) end
 ---@param mask Flags
 ---@return Flags
 function clr_mask(flags, mask) end
----Flips the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
+---Flips the bitmask in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
 ---@param flags Flags
 ---@param mask Flags
 ---@return Flags
@@ -629,7 +629,7 @@ function create_level() end
 ---@param layer integer
 ---@return nil
 function create_layer(layer) end
----Returns true if the level pause hack is enabled
+---Returns true if the level pause hack is enabled: [set_start_level_paused](https://spelunky-fyi.github.io/overlunky/#set_start_level_paused)
 ---@return boolean
 function get_start_level_paused() end
 ---Converts INPUTS to (x, y, BUTTON)
@@ -690,7 +690,7 @@ function load_state(slot) end
 ---@param slot integer
 ---@return nil
 function clear_state(slot) end
----Get StateMemory from a save_state slot.
+---Get StateMemory from a save_state slot 1..4.
 ---@param slot integer
 ---@return StateMemory
 function get_save_state(slot) end
@@ -799,12 +799,12 @@ function move_entity(uid, x, y, vx, vy, layer) end
 ---@return nil
 function move_grid_entity(uid, x, y, layer) end
 ---Destroy the grid entity (by uid or position), and its item entities, removing them from the grid without dropping particles or gold.
----Will also destroy monsters or items that are standing on a linked activefloor or chain, though excludes MASK.PLAYER to prevent crashes
+---Will also destroy monsters or items that are standing on a linked floor or chain, though excludes MASK.PLAYER to prevent crashes
 ---@param uid integer
 ---@return nil
 function destroy_grid(uid) end
 ---Destroy the grid entity (by uid or position), and its item entities, removing them from the grid without dropping particles or gold.
----Will also destroy monsters or items that are standing on a linked activefloor or chain, though excludes MASK.PLAYER to prevent crashes
+---Will also destroy monsters or items that are standing on a linked floor or chain, though excludes MASK.PLAYER to prevent crashes
 ---@param x number
 ---@param y number
 ---@param layer LAYER
@@ -1915,6 +1915,7 @@ function set_boss_door_control_enabled(enable) end
 ---@return nil
 function set_level_logic_enabled(enable) end
 ---Setting to true will stop the state update from unpausing after a screen load, leaving you with state.pause == PAUSE.FADE on the first frame to do what you want.
+---Related function: [get_start_level_paused](https://spelunky-fyi.github.io/overlunky/#get_start_level_paused)
 ---@param enable boolean
 ---@return nil
 function set_start_level_paused(enable) end
@@ -1927,6 +1928,7 @@ function set_camera_layer_control_enabled(enable) end
 ---Change layer at which the liquid spawns in, THIS FUNCTION NEEDS TO BE CALLED BEFORE THE LEVEL IS BUILD, otherwise collisions and other stuff will be wrong for the newly spawned liquid
 ---This sadly also makes lavamanders extinct, since the logic for their spawn is hardcoded to front layer with bunch of other unrelated stuff (you can still spawn them with script or place them directly in level files)
 ---Everything should be working more or less correctly (report on community discord if you find something unusual)
+---Related function: [get_liquid_layer](https://spelunky-fyi.github.io/overlunky/#get_liquid_layer)
 ---@param l LAYER
 ---@return nil
 function set_liquid_layer(l) end
@@ -1974,19 +1976,19 @@ function add_entity_to_liquid_collision(uid, add) end
 function load_script(id, version, optional) end
 ---@deprecated
 ---@param flags Flags
----@param bit integer
+---@param bit_index integer
 ---@return Flags
-function setflag(flags, bit) end
+function setflag(flags, bit_index) end
 ---@deprecated
 ---@param flags Flags
----@param bit integer
+---@param bit_index integer
 ---@return Flags
-function clrflag(flags, bit) end
+function clrflag(flags, bit_index) end
 ---@deprecated
 ---@param flags Flags
----@param bit integer
+---@param bit_index integer
 ---@return boolean
-function testflag(flags, bit) end
+function testflag(flags, bit_index) end
 ---@deprecated Use `generate_world_particles`
 ---@param particle_emitter_id PARTICLEEMITTER
 ---@param uid integer

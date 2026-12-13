@@ -1157,7 +1157,7 @@ end
     /// Initializes an empty layer that doesn't currently exist.
     lua["create_layer"] = create_layer;
 
-    /// Returns true if the level pause hack is enabled
+    /// Returns true if the level pause hack is enabled: [set_start_level_paused](#set_start_level_paused)
     lua["get_start_level_paused"] = get_start_level_paused;
 
     /// Converts INPUTS to (x, y, BUTTON)

@@ -97,6 +97,7 @@ void register_usertypes(sol::state& lua)
     /// Setting to false disables all player logic in SCREEN.LEVEL, mainly the death screen from popping up if all players are dead or missing, but also shop camera zoom and some other small things.
     lua["set_level_logic_enabled"] = set_level_logic_enabled;
     /// Setting to true will stop the state update from unpausing after a screen load, leaving you with state.pause == PAUSE.FADE on the first frame to do what you want.
+    /// Related function: [get_start_level_paused](#get_start_level_paused)
     lua["set_start_level_paused"] = set_start_level_paused;
     /// This disables the `state.camera_layer` to be forced to the `(leader player).layer` and setting of the `state.layer_transition_timer` & `state.transition_to_layer` when player enters layer door.
     /// Letting you control those manually.
@@ -105,6 +106,7 @@ void register_usertypes(sol::state& lua)
     /// Change layer at which the liquid spawns in, THIS FUNCTION NEEDS TO BE CALLED BEFORE THE LEVEL IS BUILD, otherwise collisions and other stuff will be wrong for the newly spawned liquid
     /// This sadly also makes lavamanders extinct, since the logic for their spawn is hardcoded to front layer with bunch of other unrelated stuff (you can still spawn them with script or place them directly in level files)
     /// Everything should be working more or less correctly (report on community discord if you find something unusual)
+    /// Related function: [get_liquid_layer](#get_liquid_layer)
     lua["set_liquid_layer"] = set_liquid_layer;
 }
 }; // namespace NGamePatches
