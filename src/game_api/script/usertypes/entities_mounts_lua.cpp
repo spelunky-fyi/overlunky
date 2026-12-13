@@ -112,6 +112,10 @@ void register_usertypes(sol::state& lua)
         auto rider = get_entity_ptr(rider_uid)->as<Movable>();
         if (mount == nullptr || rider == nullptr)
             return;
+        if (!rider->is_movable())
+            return;
+        if (!(mount->type->search_flags & ENTITY_MASK::MOUNT))
+            return;
         mount->carry(rider);
     };
 }
