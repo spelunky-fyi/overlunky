@@ -425,8 +425,29 @@ Get the rva for a vtable offset and index, used for debugging.
 
 Raise a signal and probably crash the game
 
+### register_console_command
+
+
+> Search script examples for [register_console_command](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=register_console_command)
+
+#### nil register_console_command(string name, function cmd)
+
+Adds a command that can be used in the console.
+
 ## Entity functions
 
+
+### add_custom_type
+
+
+> Search script examples for [add_custom_type](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=add_custom_type)
+
+#### [ENT_TYPE](#ENT_TYPE) add_custom_type(array<[ENT_TYPE](#ENT_TYPE)> types)
+
+#### [ENT_TYPE](#ENT_TYPE) add_custom_type()
+
+Adds new custom type (group of ENT_TYPE) that can be later used in functions like get_entities_by or set_(pre/post)_entity_spawn
+Use empty array or no parameter to get new unique [ENT_TYPE](#ENT_TYPE) that can be used for custom [EntityDB](#EntityDB)
 
 ### add_entity_to_liquid_collision
 
@@ -476,6 +497,18 @@ However this function offsets `attachee` (so you don't have to) and inserts it i
 #### nil carry(int mount_uid, int rider_uid)
 
 Make `mount_uid` carry `rider_uid` on their back. Only use this with actual mounts and living things.
+
+### destroy_grid
+
+
+> Search script examples for [destroy_grid](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=destroy_grid)
+
+#### nil destroy_grid(int uid)
+
+#### nil destroy_grid(float x, float y, [LAYER](#LAYER) layer)
+
+Destroy the grid entity (by uid or position), and its item entities, removing them from the grid without dropping particles or gold.
+Will also destroy monsters or items that are standing on a linked floor or chain, though excludes [MASK](#MASK).PLAYER to prevent crashes
 
 ### drop
 
@@ -721,7 +754,7 @@ Get the [EntityDB](#EntityDB) behind an [ENT_TYPE](#ENT_TYPE)...
 
 > Search script examples for [kill_entity](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=kill_entity)
 
-#### nil kill_entity(int uid, optional<bool> destroy_corpse = nullopt)
+#### nil kill_entity(int uid, optional<bool> destroy_corpse)
 
 Kills an entity by uid. `destroy_corpse` defaults to `true`, if you are killing for example a caveman and want the corpse to stay make sure to pass `false`.
 
@@ -1243,16 +1276,11 @@ This will also prevent game crashing when there is no exit door when they are in
 ```lua
 set_camera_layer_control_enabled(false)
 
-g_current_timer = nil
--- default load_time 36
+-- default load_time is 36
 function change_layer(layer_to, load_time)
     
     if state.camera_layer == layer_to then
         return
-    end
-    if g_current_timer ~= nil then
-        clear_callback(g_current_timer)
-        g_current_timer = nil
     end
     -- if we don't want the load time, we can just change the actual layer
     if load_time == nil or load_time == 0 then
@@ -1506,71 +1534,6 @@ Determines whether the time jelly appears in cosmic ocean
 ## Generic functions
 
 
-### add_custom_type
-
-
-> Search script examples for [add_custom_type](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=add_custom_type)
-
-#### [ENT_TYPE](#ENT_TYPE) add_custom_type(array<[ENT_TYPE](#ENT_TYPE)> types)
-
-#### [ENT_TYPE](#ENT_TYPE) add_custom_type()
-
-Adds new custom type (group of ENT_TYPE) that can be later used in functions like get_entities_by or set_(pre/post)_entity_spawn
-Use empty array or no parameter to get new unique [ENT_TYPE](#ENT_TYPE) that can be used for custom [EntityDB](#EntityDB)
-
-### add_money
-
-
-> Search script examples for [add_money](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=add_money)
-
-#### int add_money(int amount, optional<int> display_time)
-
-Adds money to the state.money_shop_total and displays the effect on the HUD for money change
-Can be negative, default display_time = 60 (about 2s). Returns the current money after the transaction
-
-### add_money_slot
-
-
-> Search script examples for [add_money_slot](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=add_money_slot)
-
-#### int add_money_slot(int amount, int player_slot, optional<int> display_time)
-
-Adds money to the state.items.player_inventory[player_slot].money and displays the effect on the HUD for money change
-Can be negative, default display_time = 60 (about 2s). Returns the current money after the transaction
-
-### clear_cache
-
-
-> Search script examples for [clear_cache](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=clear_cache)
-
-#### nil clear_cache()
-
-Clear cache for a file path or the whole directory
-
-### clear_state
-
-
-> Search script examples for [clear_state](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=clear_state)
-
-#### nil clear_state(int slot)
-
-Clear save state from slot 1..4.
-
-### create_fmod_guid_map
-
-
-> Search script examples for [create_fmod_guid_map](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=create_fmod_guid_map)
-
-#### optional&lt;[FMODguidMap](#FMODguidMap)&gt; create_fmod_guid_map(string path)
-
-An `FMODguidMap` can be used to resolve FMOD GUIDs for events and snapshots from paths using the GUIDs.txt exported
-from an FMOD Studio Project. By default FMOD studio uses a strings bank to do this, however the games master bank and
-strings bank cannot be rebuilt to include the names and paths of new events or snapshots. `FMODguidMap` is a
-workaround for this, and allows you to get a `CustomEventDescription` from a path with `FMODguidMap:get_event()`.
-`FMODguidMap:get_event()` expects the path to be formatted similarly to event:/UI/Cancel or snapshot:/IngamePause.
-Creates an `FMODguidMap` by parsing a GUIDs.txt exported from FMOD Studio from disk relative to this script. This is useful
-if you want to use a human readable FMOD event path to create a `CustomEventDescription` instead of using an FMOD GUID string.
-
 ### create_image
 
 
@@ -1591,90 +1554,6 @@ Depending on the image size, this can take a moment, preferably don't create the
 Create image from file, cropped to the geometry provided. Returns a tuple containing id, width and height.
 Depending on the image size, this can take a moment, preferably don't create them dynamically, rather create all you need in global scope so it will load them as soon as the game starts
 
-### create_layer
-
-
-> Search script examples for [create_layer](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=create_layer)
-
-#### nil create_layer(int layer)
-
-Initializes an empty layer that doesn't currently exist.
-
-### create_level
-
-
-> Search script examples for [create_level](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=create_level)
-
-#### nil create_level()
-
-Initializes an empty front and back layer that don't currently exist. Does nothing(?) if layers already exist.
-
-### destroy_grid
-
-
-> Search script examples for [destroy_grid](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=destroy_grid)
-
-#### nil destroy_grid(int uid)
-
-#### nil destroy_grid(float x, float y, [LAYER](#LAYER) layer)
-
-Destroy the grid entity (by uid or position), and its item entities, removing them from the grid without dropping particles or gold.
-Will also destroy monsters or items that are standing on a linked activefloor or chain, though excludes [MASK](#MASK).PLAYER to prevent crashes
-
-### destroy_layer
-
-
-> Search script examples for [destroy_layer](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=destroy_layer)
-
-#### nil destroy_layer(int layer)
-
-Destroys a layer and all entities in it.
-
-### destroy_level
-
-
-> Search script examples for [destroy_level](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=destroy_level)
-
-#### nil destroy_level()
-
-Destroys all layers and all entities in the level. Usually a bad idea, unless you also call create_level and spawn the player back in.
-
-### force_journal
-
-
-> Search script examples for [force_journal](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=force_journal)
-
-#### nil force_journal(int chapter, int entry)
-
-Force the journal to open on a chapter and entry# when pressing the journal button. Only use even entry numbers. Set chapter to `JOURNALUI_PAGE_SHOWN.JOURNAL` to reset. (This forces the journal toggle to always read from `game_manager.save_related.journal_popup_ui.entry_to_show` etc.)
-
-### get_adventure_seed
-
-
-> Search script examples for [get_adventure_seed](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_adventure_seed)
-
-#### tuple&lt;int, int&gt; get_adventure_seed(optional<bool> run_start)
-
-Get the current adventure seed pair, or optionally what it was at the start of this run, because it changes every level.
-
-### get_bank
-
-
-> Search script examples for [get_bank](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_bank)
-
-#### optional&lt;[CustomBank](#CustomBank)&gt; get_bank(string path)
-
-Gets an existing loaded bank if a file at the same path was already loaded
-
-### get_bucket
-
-
-> Search script examples for [get_bucket](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_bucket)
-
-#### [Bucket](#Bucket) get_bucket()
-
-Returns the [Bucket](#Bucket) of data stored in shared memory between [Overlunky](#Overlunky) and Playlunky
-
 ### get_character_heart_color
 
 
@@ -1689,94 +1568,10 @@ Same as `Player.get_heart_color`
 
 > Search script examples for [get_color](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_color)
 
-#### [uColor](#Aliases) get_color(string color_name, optional<int> alpha = nullopt)
+#### [uColor](#Aliases) get_color(string color_name, optional<int> alpha)
 
 Convert a string to a color, you can use the HTML color names, or even HTML color codes, just prefix them with '#' symbol You can also convert hex string into a color, prefix it with '0x', but use it only if you need to since lua allows for hex values directly too. Default alpha value will be 0xFF, unless it's specified Format: [name], #RRGGBB, #RRGGBBAA, 0xBBGGRR, 0xAABBGGRR
 
-
-### get_current_money
-
-
-> Search script examples for [get_current_money](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_current_money)
-
-#### int get_current_money()
-
-Just convenient way of getting the current amount of money
-short for state->money_shop_total + loop[inventory.money + inventory.collected_money_total]
-
-### get_event_by_id
-
-
-> Search script examples for [get_event_by_id](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_event_by_id)
-
-#### optional&lt;[CustomEventDescription](#CustomEventDescription)&gt; get_event_by_id(string guid_string)
-
-Gets a `CustomEventDescription` if the event description is loaded using an FMOD GUID string. The string representation
-must be formatted as 32 digits separated by hyphens and enclosed in braces: {00000000-0000-0000-0000-000000000000}.
-
-### get_frame
-
-
-> Search script examples for [get_frame](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_frame)
-
-#### int get_frame()
-
-Get the current frame count since the game was started*. You can use this to make some timers yourself, the engine runs at 60fps. This counter is paused if the pause is set with flags [PAUSE](#PAUSE).[FADE](#FADE) or [PAUSE](#PAUSE).ANKH.
-
-### get_frametime
-
-
-> Search script examples for [get_frametime](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_frametime)
-
-#### double get_frametime()
-
-Get engine target frametime (1/framerate, default 1/60).
-
-### get_frametime_unfocused
-
-
-> Search script examples for [get_frametime_unfocused](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_frametime_unfocused)
-
-#### double get_frametime_unfocused()
-
-Get engine target frametime when game is unfocused (1/framerate, default 1/33).
-
-### get_global_frame
-
-
-> Search script examples for [get_global_frame](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_global_frame)
-
-#### int get_global_frame()
-
-Get the current global frame count since the game was started. You can use this to make some timers yourself, the engine runs at 60fps. This counter keeps incrementing with game loop. Never stops.
-
-### get_hud
-
-
-> Search script examples for [get_hud](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_hud)
-
-#### [HudData](#HudData) get_hud()
-
-Get the [HudData](#HudData) the game draws the vanilla HUD from.
-
-
-### get_id
-
-
-> Search script examples for [get_id](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_id)
-
-#### string get_id()
-
-Get your sanitized script id to be used in import.
-
-### get_level_config
-
-
-> Search script examples for [get_level_config](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_level_config)
-
-#### int get_level_config([LEVEL_CONFIG](#LEVEL_CONFIG) config)
-
-Gets the value for the specified config
 
 ### get_liquid_layer
 
@@ -1799,87 +1594,6 @@ Returns a pair of water and lava, in that order.
 Water blobs increase the number by 2 on the grid, while lava blobs increase it by 3. The maximum is usually 6.
 Coarse water increase the number by 3, coarse and stagnant lava by 6. Combinations of both normal and coarse can make the number higher than 6.
 
-### get_local_prng
-
-
-> Search script examples for [get_local_prng](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_local_prng)
-
-#### [PRNG](#PRNG) get_local_prng()
-
-Get the thread-local version of prng
-
-### get_local_state
-
-
-> Search script examples for [get_local_state](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_local_state)
-
-#### [StateMemory](#StateMemory) get_local_state()
-
-Get the thread-local version of state
-
-### get_ms
-
-
-> Search script examples for [get_ms](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_ms)
-
-#### nil get_ms()
-
-Get the current timestamp in milliseconds since the Unix Epoch.
-
-### get_performance_counter
-
-
-> Search script examples for [get_performance_counter](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_performance_counter)
-
-#### int get_performance_counter()
-
-Retrieves the current value of the performance counter, which is a high resolution (<1us) time stamp that can be used for time-interval measurements.
-
-### get_performance_frequency
-
-
-> Search script examples for [get_performance_frequency](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_performance_frequency)
-
-#### int get_performance_frequency()
-
-Retrieves the frequency of the performance counter. The frequency of the performance counter is fixed at system boot and is consistent across all processors. Therefore, the frequency need only be queried upon application initialization, and the result can be cached.
-
-### get_save_state
-
-
-> Search script examples for [get_save_state](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_save_state)
-
-#### [StateMemory](#StateMemory) get_save_state(int slot)
-
-Get [StateMemory](#StateMemory) from a save_state slot.
-
-### get_setting
-
-
-> Search script examples for [get_setting](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_setting)
-
-#### optional&lt;int&gt; get_setting([GAME_SETTING](#GAME_SETTING) setting)
-
-Gets the specified setting, values might need to be interpreted differently per setting
-
-### get_speedhack
-
-
-> Search script examples for [get_speedhack](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_speedhack)
-
-#### float get_speedhack()
-
-Get the current speedhack multiplier
-
-### get_start_level_paused
-
-
-> Search script examples for [get_start_level_paused](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_start_level_paused)
-
-#### bool get_start_level_paused()
-
-Returns true if the level pause hack is enabled
-
 ### god
 
 
@@ -1897,65 +1611,6 @@ Enable/disable godmode for players.
 #### nil god_companions(bool g)
 
 Enable/disable godmode for companions.
-
-### grow_chainandblocks
-
-
-> Search script examples for [grow_chainandblocks](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=grow_chainandblocks)
-
-#### bool grow_chainandblocks()
-
-#### bool grow_chainandblocks(int x, int y)
-
-Grow chains from `ENT_TYPE_FLOOR_CHAIN_CEILING` and chain with blocks on it from `ENT_TYPE_FLOOR_CHAINANDBLOCKS_CEILING`, it starts looking for the ceilings from the top left corner of a level.
-To limit it use the parameters, so x = 10 will only grow chains from ceilings with x < 10, with y = 10 it's ceilings that have y > (level bound top - 10)
-
-### grow_poles
-
-
-> Search script examples for [grow_poles](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=grow_poles)
-
-#### nil grow_poles([LAYER](#LAYER) l, int max_length, [AABB](#AABB) area, bool destroy_broken)
-
-#### nil grow_poles([LAYER](#LAYER) l, int max_length)
-
-Grow pole from `GROWABLE_CLIMBING_POLE` entities in a level, `area` default is whole level, `destroy_broken` default is false
-
-### grow_vines
-
-
-> Search script examples for [grow_vines](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=grow_vines)
-
-#### nil grow_vines([LAYER](#LAYER) l, int max_length, [AABB](#AABB) area, bool destroy_broken)
-
-#### nil grow_vines([LAYER](#LAYER) l, int max_length)
-
-Grow vines from `GROWABLE_VINE` and `VINE_TREE_TOP` entities in a level, `area` default is whole level, `destroy_broken` default is false
-
-### import
-
-
-> Search script examples for [import](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=import)
-
-#### table import(string id, optional<string> version, optional<bool> optional)
-
-Load another script by id "author/name" and import its `exports` table. Enables the imported
-script if it isn't already, except when it is unsafe and yours is not, since enabling a script
-runs it and only the user gets to make that call for an unsafe one. Returns:
-
-- `table` if the script has exports
-- `nil` if the script was found but has no exports
-- `false` if the script was not found, or is unsafe and not enabled, but optional is set to true
-- an error if the script was not found, or is unsafe and not enabled, and the optional argument was not set
-
-### inputs_to_buttons
-
-
-> Search script examples for [inputs_to_buttons](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=inputs_to_buttons)
-
-#### tuple&lt;float, float, [BUTTON](#BUTTON)&gt; inputs_to_buttons([INPUTS](#INPUTS) inputs)
-
-Converts [INPUTS](#INPUTS) to (x, y, BUTTON)
 
 ### intersection
 
@@ -2034,15 +1689,6 @@ Immediately ends the run with the death screen, also calls the [save_progress](#
 
 Immediately load a screen based on [state](#state).screen_next and stuff
 
-### load_state
-
-
-> Search script examples for [load_state](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=load_state)
-
-#### nil load_state(int slot)
-
-Load level state from slot 1..4, if a save_state was made in this level.
-
 ### lowbias32
 
 
@@ -2070,33 +1716,6 @@ Reverse of some random hash function
 
 Access the [PauseAPI](#PauseAPI), or directly call `pause(true)` to enable current `pause.pause_type`
 
-### play_adventure
-
-
-> Search script examples for [play_adventure](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=play_adventure)
-
-#### nil play_adventure()
-
-Initializes some adventure run related values and loads the character select screen, as if starting a new adventure run from the Play menu. Character select can be skipped by changing `state.screen_next` right after calling this function, maybe with `warp()`. If player isn't already selected, make sure to set `state.items.player_select` and `state.items.player_count` appropriately too.
-
-### play_seeded
-
-
-> Search script examples for [play_seeded](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=play_seeded)
-
-#### nil play_seeded(optional<int> seed)
-
-Initializes some seeded run related values and loads the character select screen, as if starting a new seeded run after entering the seed.
-
-### register_console_command
-
-
-> Search script examples for [register_console_command](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=register_console_command)
-
-#### nil register_console_command(string name, function cmd)
-
-Adds a command that can be used in the console.
-
 ### rgba
 
 
@@ -2105,42 +1724,6 @@ Adds a command that can be used in the console.
 #### [uColor](#Aliases) rgba(int r, int g, int b, int a)
 
 Converts a color to int to be used in drawing functions. Use values from `0..255`.
-
-### save_progress
-
-
-> Search script examples for [save_progress](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=save_progress)
-
-#### bool save_progress()
-
-Saves the game to savegame.sav, unless game saves are blocked in the settings. Also runs the [ON](#ON).SAVE callback. Fails and returns false, if you're trying to save too often (2s).
-
-### save_script
-
-
-> Search script examples for [save_script](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=save_script)
-
-#### bool save_script()
-
-Runs the [ON](#ON).SAVE callback. Fails and returns false, if you're trying to save too often (2s).
-
-### save_state
-
-
-> Search script examples for [save_state](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=save_state)
-
-#### nil save_state(int slot)
-
-Save current level state to slot 1..4. These save states are invalid and cleared after you exit the current level, but can be used to rollback to an earlier state in the same level. You probably definitely shouldn't use save state functions during an update, and sync them to the same event outside an update (i.e. GUIFRAME, POST_UPDATE). These slots are already allocated by the game, actually used for online rollback, and use no additional memory. Also see [SaveState](#SaveState) if you need more.
-
-### script_enabled
-
-
-> Search script examples for [script_enabled](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=script_enabled)
-
-#### bool script_enabled(string id, string version = "")
-
-Check if another script is enabled by id "author/name". You should probably check this after all the other scripts have had a chance to load.
 
 ### seed_prng
 
@@ -2151,15 +1734,6 @@ Check if another script is enabled by id "author/name". You should probably chec
 
 Seed the game prng.
 
-### set_adventure_seed
-
-
-> Search script examples for [set_adventure_seed](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_adventure_seed)
-
-#### nil set_adventure_seed(int first, int second)
-
-Set the current adventure seed pair. Use just before resetting a run to recreate an adventure run.
-
 ### set_character_heart_color
 
 
@@ -2168,24 +1742,6 @@ Set the current adventure seed pair. Use just before resetting a run to recreate
 #### nil set_character_heart_color([ENT_TYPE](#ENT_TYPE) type_id, [Color](#Color) color)
 
 Same as `Player.set_heart_color`
-
-### set_frametime
-
-
-> Search script examples for [set_frametime](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_frametime)
-
-#### nil set_frametime(optional<double> frametime)
-
-Set engine target frametime (1/framerate, default 1/60). Always capped by your GPU max FPS / VSync. To run the engine faster than rendered FPS, try update_state. Set to 0 to go as fast as possible. Call without arguments to reset. Also see set_speedhack
-
-### set_frametime_unfocused
-
-
-> Search script examples for [set_frametime_unfocused](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_frametime_unfocused)
-
-#### nil set_frametime_unfocused(optional<double> frametime)
-
-Set engine target frametime when game is unfocused (1/framerate, default 1/33). Always capped by the engine frametime. Set to 0 to go as fast as possible. Call without arguments to reset.
 
 ### set_hotkey
 
@@ -2207,85 +1763,6 @@ Add callback function to be called on a hotkey, using Windows hotkey api. These 
 
 Disable the Infinite Loop Detection of 420 million instructions per frame, if you know what you're doing and need to perform some serious calculations that hang the game updates for several seconds.
 
-### set_journal_enabled
-
-
-> Search script examples for [set_journal_enabled](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_journal_enabled)
-
-#### nil set_journal_enabled(bool b)
-
-Enables or disables the journal
-
-### set_level_config
-
-
-> Search script examples for [set_level_config](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_level_config)
-
-#### nil set_level_config([LEVEL_CONFIG](#LEVEL_CONFIG) config, int value)
-
-Set the value for the specified config
-
-### set_seed
-
-
-> Search script examples for [set_seed](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_seed)
-
-#### nil set_seed(int seed)
-
-Set seed and reset run.
-
-### set_setting
-
-
-```lua
--- set some visual settings needed by your mod
--- doing this here will reapply these after visiting the options, which would reset them to real values
-
-set_callback(function()
-    if state.screen_next == SCREEN.LEVEL then
-        -- use the secret tiny hud size
-        set_setting(GAME_SETTING.HUD_SIZE, 3)
-        -- force opaque textboxes
-        set_setting(GAME_SETTING.TEXTBOX_OPACITY, 0)
-    end
-end, ON.PRE_LOAD_SCREEN)
-
-```
-
-
-> Search script examples for [set_setting](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_setting)
-
-#### bool set_setting([GAME_SETTING](#GAME_SETTING) setting, int value)
-
-Sets the specified setting temporarily. These values are not saved and might reset to the users real settings if they visit the options menu. (Check example.) All settings are available in unsafe mode and only a smaller subset [SAFE_SETTING](#SAFE_SETTING) by default for [Hud](#Hud) and other visuals. Returns false, if setting failed.
-
-### set_speedhack
-
-
-> Search script examples for [set_speedhack](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_speedhack)
-
-#### nil set_speedhack(optional<float> multiplier)
-
-Set multiplier (default 1.0) for a QueryPerformanceCounter hook based speedhack, similar to the one in Cheat Engine. Call without arguments to reset. Also see [set_frametime](#set_frametime)
-
-### show_journal
-
-
-> Search script examples for [show_journal](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=show_journal)
-
-#### nil show_journal([JOURNALUI_PAGE_SHOWN](#JOURNALUI_PAGE_SHOWN) chapter, int page)
-
-Open the journal on a chapter and page. The main Journal spread is pages 0..1, so most chapters start at 2. Use even page numbers only.
-
-### toggle_journal
-
-
-> Search script examples for [toggle_journal](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=toggle_journal)
-
-#### nil toggle_journal()
-
-Open or close the journal as if pressing the journal button. Will respect visible journal popups and [force_journal](#force_journal).
-
 ### two_lines_angle
 
 
@@ -2305,7 +1782,7 @@ Gets line1_A, intersection point and line2_B and calls the 3 parameter version o
 
 > Search script examples for [update_liquid_collision_at](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=update_liquid_collision_at)
 
-#### nil update_liquid_collision_at(float x, float y, bool add, optional<[LAYER](#LAYER)> layer = nullopt)
+#### nil update_liquid_collision_at(float x, float y, bool add, optional<[LAYER](#LAYER)> layer)
 
 Updates the floor collisions used by the liquids, set add to false to remove tile of collision, set to true to add one
 optional `layer` parameter to be used when liquid was moved to back layer using [set_liquid_layer](#set_liquid_layer)
@@ -2358,6 +1835,15 @@ Returns: [ImGuiIO](#ImGuiIO) for raw keyboard, mouse and xinput gamepad stuff.
 
 Returns [RawInput](#RawInput), a game structure for raw keyboard and controller state
 
+### inputs_to_buttons
+
+
+> Search script examples for [inputs_to_buttons](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=inputs_to_buttons)
+
+#### tuple&lt;float, float, [BUTTON](#BUTTON)&gt; inputs_to_buttons([INPUTS](#INPUTS) inputs)
+
+Converts [INPUTS](#INPUTS) to (x, y, BUTTON)
+
 ### mouse_position
 
 
@@ -2366,6 +1852,145 @@ Returns [RawInput](#RawInput), a game structure for raw keyboard and controller 
 #### tuple&lt;float, float&gt; mouse_position()
 
 Current mouse cursor position in screen coordinates.
+
+## Journal functions
+
+
+### force_journal
+
+
+> Search script examples for [force_journal](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=force_journal)
+
+#### nil force_journal(int chapter, int entry)
+
+Force the journal to open on a chapter and entry# when pressing the journal button. Only use even entry numbers. Set chapter to `JOURNALUI_PAGE_SHOWN.JOURNAL` to reset. (This forces the journal toggle to always read from `game_manager.save_related.journal_popup_ui.entry_to_show` etc.)
+
+### set_journal_enabled
+
+
+> Search script examples for [set_journal_enabled](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_journal_enabled)
+
+#### nil set_journal_enabled(bool b)
+
+Enables or disables the journal
+
+### show_journal
+
+
+> Search script examples for [show_journal](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=show_journal)
+
+#### nil show_journal([JOURNALUI_PAGE_SHOWN](#JOURNALUI_PAGE_SHOWN) chapter, int page)
+
+Open the journal on a chapter and page. The main Journal spread is pages 0..1, so most chapters start at 2. Use even page numbers only.
+
+### toggle_journal
+
+
+> Search script examples for [toggle_journal](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=toggle_journal)
+
+#### nil toggle_journal()
+
+Open or close the journal as if pressing the journal button. Will respect visible journal popups and [force_journal](#force_journal).
+
+## Level functions
+
+
+### create_layer
+
+
+> Search script examples for [create_layer](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=create_layer)
+
+#### nil create_layer(int layer)
+
+Initializes an empty layer that doesn't currently exist.
+
+### create_level
+
+
+> Search script examples for [create_level](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=create_level)
+
+#### nil create_level()
+
+Initializes an empty front and back layer that don't currently exist. Does nothing(?) if layers already exist.
+
+### destroy_layer
+
+
+> Search script examples for [destroy_layer](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=destroy_layer)
+
+#### nil destroy_layer(int layer)
+
+Destroys a layer and all entities in it.
+
+### destroy_level
+
+
+> Search script examples for [destroy_level](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=destroy_level)
+
+#### nil destroy_level()
+
+Destroys all layers and all entities in the level. Usually a bad idea, unless you also call create_level and spawn the player back in.
+
+### get_level_config
+
+
+> Search script examples for [get_level_config](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_level_config)
+
+#### int get_level_config([LEVEL_CONFIG](#LEVEL_CONFIG) config)
+
+Gets the value for the specified config
+
+### get_start_level_paused
+
+
+> Search script examples for [get_start_level_paused](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_start_level_paused)
+
+#### bool get_start_level_paused()
+
+Returns true if the level pause hack is enabled
+
+### grow_chainandblocks
+
+
+> Search script examples for [grow_chainandblocks](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=grow_chainandblocks)
+
+#### bool grow_chainandblocks()
+
+#### bool grow_chainandblocks(int x, int y)
+
+Grow chains from `ENT_TYPE_FLOOR_CHAIN_CEILING` and chain with blocks on it from `ENT_TYPE_FLOOR_CHAINANDBLOCKS_CEILING`, it starts looking for the ceilings from the top left corner of a level.
+To limit it use the parameters, so x = 10 will only grow chains from ceilings with x < 10, with y = 10 it's ceilings that have y > (level bound top - 10)
+
+### grow_poles
+
+
+> Search script examples for [grow_poles](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=grow_poles)
+
+#### nil grow_poles([LAYER](#LAYER) l, int max_length, [AABB](#AABB) area, bool destroy_broken)
+
+#### nil grow_poles([LAYER](#LAYER) l, int max_length)
+
+Grow pole from `GROWABLE_CLIMBING_POLE` entities in a level, `area` default is whole level, `destroy_broken` default is false
+
+### grow_vines
+
+
+> Search script examples for [grow_vines](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=grow_vines)
+
+#### nil grow_vines([LAYER](#LAYER) l, int max_length, [AABB](#AABB) area, bool destroy_broken)
+
+#### nil grow_vines([LAYER](#LAYER) l, int max_length)
+
+Grow vines from `GROWABLE_VINE` and `VINE_TREE_TOP` entities in a level, `area` default is whole level, `destroy_broken` default is false
+
+### set_level_config
+
+
+> Search script examples for [set_level_config](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_level_config)
+
+#### nil set_level_config([LEVEL_CONFIG](#LEVEL_CONFIG) config, int value)
+
+Set the value for the specified config
 
 ## Lighting functions
 
@@ -2392,6 +2017,80 @@ Warning: this is only valid for current level!
 #### nil refresh_illumination([Illumination](#Illumination) illumination)
 
 Refreshes an [Illumination](#Illumination), keeps it from fading out, short for `illumination.timer = get_frame()`
+
+## Main data functions
+
+
+### get_bucket
+
+
+> Search script examples for [get_bucket](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_bucket)
+
+#### [Bucket](#Bucket) get_bucket()
+
+Returns the [Bucket](#Bucket) of data stored in shared memory between [Overlunky](#Overlunky) and Playlunky
+
+### get_hud
+
+
+> Search script examples for [get_hud](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_hud)
+
+#### [HudData](#HudData) get_hud()
+
+Get the [HudData](#HudData) the game draws the vanilla HUD from.
+
+
+### get_local_prng
+
+
+> Search script examples for [get_local_prng](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_local_prng)
+
+#### [PRNG](#PRNG) get_local_prng()
+
+Get the thread-local version of prng
+
+### get_local_state
+
+
+> Search script examples for [get_local_state](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_local_state)
+
+#### [StateMemory](#StateMemory) get_local_state()
+
+Get the thread-local version of state
+
+### get_setting
+
+
+> Search script examples for [get_setting](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_setting)
+
+#### optional&lt;int&gt; get_setting([GAME_SETTING](#GAME_SETTING) setting)
+
+Gets the specified setting, values might need to be interpreted differently per setting
+
+### set_setting
+
+
+```lua
+-- set some visual settings needed by your mod
+-- doing this here will reapply these after visiting the options, which would reset them to real values
+
+set_callback(function()
+    if state.screen_next == SCREEN.LEVEL then
+        -- use the secret tiny hud size
+        set_setting(GAME_SETTING.HUD_SIZE, 3)
+        -- force opaque textboxes
+        set_setting(GAME_SETTING.TEXTBOX_OPACITY, 0)
+    end
+end, ON.PRE_LOAD_SCREEN)
+
+```
+
+
+> Search script examples for [set_setting](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_setting)
+
+#### bool set_setting([GAME_SETTING](#GAME_SETTING) setting, int value)
+
+Sets the specified setting temporarily. These values are not saved and might reset to the users real settings if they visit the options menu. (Check example.) All settings are available in unsafe mode and only a smaller subset [SAFE_SETTING](#SAFE_SETTING) by default for [Hud](#Hud) and other visuals. Returns false, if setting failed.
 
 ## Message functions
 
@@ -2541,6 +2240,39 @@ Show a message that looks like a level feeling.
 #### bool toast_visible()
 
 Returns true while a toast message is on screen.
+
+## Money functions
+
+
+### add_money
+
+
+> Search script examples for [add_money](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=add_money)
+
+#### int add_money(int amount, optional<int> display_time)
+
+Adds money to the state.money_shop_total and displays the effect on the HUD for money change
+Can be negative, default display_time = 60 (about 2s). Returns the current money after the transaction
+
+### add_money_slot
+
+
+> Search script examples for [add_money_slot](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=add_money_slot)
+
+#### int add_money_slot(int amount, int player_slot, optional<int> display_time)
+
+Adds money to the state.items.player_inventory[player_slot].money and displays the effect on the HUD for money change
+Can be negative, default display_time = 60 (about 2s). Returns the current money after the transaction
+
+### get_current_money
+
+
+> Search script examples for [get_current_money](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_current_money)
+
+#### int get_current_money()
+
+Just convenient way of getting the current amount of money
+short for state->money_shop_total + loop[inventory.money + inventory.collected_money_total]
 
 ## Movable Behavior functions
 
@@ -3105,6 +2837,184 @@ end, "pet_shop_boys")
 
 Spawn a [RoomOwner](#RoomOwner) (or a few other like [CavemanShopkeeper](#CavemanShopkeeper)) in the coordinates and make them own the room, optionally changing the room template. Returns the [RoomOwner](#RoomOwner) uid.
 
+## Save states functions
+
+
+### clear_state
+
+
+> Search script examples for [clear_state](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=clear_state)
+
+#### nil clear_state(int slot)
+
+Clear save state from slot 1..4.
+
+### get_save_state
+
+
+> Search script examples for [get_save_state](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_save_state)
+
+#### [StateMemory](#StateMemory) get_save_state(int slot)
+
+Get [StateMemory](#StateMemory) from a save_state slot.
+
+### load_state
+
+
+> Search script examples for [load_state](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=load_state)
+
+#### nil load_state(int slot)
+
+Load level state from slot 1..4, if a save_state was made in this level.
+
+### save_state
+
+
+> Search script examples for [save_state](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=save_state)
+
+#### nil save_state(int slot)
+
+Save current level state to slot 1..4. These save states are invalid and cleared after you exit the current level, but can be used to rollback to an earlier state in the same level. You probably definitely shouldn't use save state functions during an update, and sync them to the same event outside an update (i.e. GUIFRAME, POST_UPDATE). These slots are already allocated by the game, actually used for online rollback, and use no additional memory. Also see [SaveState](#SaveState) if you need more.
+
+## Script functions
+
+
+### clear_cache
+
+
+> Search script examples for [clear_cache](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=clear_cache)
+
+#### nil clear_cache()
+
+Clear cache for a file path or the whole directory
+
+### get_id
+
+
+> Search script examples for [get_id](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_id)
+
+#### string get_id()
+
+Get your sanitized script id to be used in import.
+
+### import
+
+
+> Search script examples for [import](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=import)
+
+#### table import(string id, optional<string> version, optional<bool> optional)
+
+Load another script by id "author/name" and import its `exports` table. Enables the imported
+script if it isn't already, except when it is unsafe and yours is not, since enabling a script
+runs it and only the user gets to make that call for an unsafe one. Returns:
+
+- `table` if the script has exports
+- `nil` if the script was found but has no exports
+- `false` if the script was not found, or is unsafe and not enabled, but optional is set to true
+- an error if the script was not found, or is unsafe and not enabled, and the optional argument was not set
+
+### list_char_mods
+
+
+> Search script examples for [list_char_mods](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=list_char_mods)
+
+#### nil list_char_mods()
+
+List all char_*.png files recursively from Mods/Packs. Returns table of file paths.
+
+### list_data_dir
+
+
+> Search script examples for [list_data_dir](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=list_data_dir)
+
+#### nil list_data_dir(optional<string> dir)
+
+List files in directory relative to the mods data directory (Mods/Data/...). Returns table of file/directory names or nil if not found.
+
+### list_dir
+
+
+> Search script examples for [list_dir](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=list_dir)
+
+#### nil list_dir(optional<string> dir)
+
+List files in directory relative to the script root. Returns table of file/directory names or nil if not found.
+
+### save_script
+
+
+> Search script examples for [save_script](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=save_script)
+
+#### bool save_script()
+
+Runs the [ON](#ON).SAVE callback. Fails and returns false, if you're trying to save too often (2s).
+
+### script_enabled
+
+
+> Search script examples for [script_enabled](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=script_enabled)
+
+#### bool script_enabled(string id, string version = "")
+
+Check if another script is enabled by id "author/name". You should probably check this after all the other scripts have had a chance to load.
+
+## Seed/Gameplay functions
+
+
+### get_adventure_seed
+
+
+> Search script examples for [get_adventure_seed](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_adventure_seed)
+
+#### tuple&lt;int, int&gt; get_adventure_seed(optional<bool> run_start)
+
+Get the current adventure seed pair, or optionally what it was at the start of this run, because it changes every level.
+
+### play_adventure
+
+
+> Search script examples for [play_adventure](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=play_adventure)
+
+#### nil play_adventure()
+
+Initializes some adventure run related values and loads the character select screen, as if starting a new adventure run from the Play menu. Character select can be skipped by changing `state.screen_next` right after calling this function, maybe with `warp()`. If player isn't already selected, make sure to set `state.items.player_select` and `state.items.player_count` appropriately too.
+
+### play_seeded
+
+
+> Search script examples for [play_seeded](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=play_seeded)
+
+#### nil play_seeded(optional<int> seed)
+
+Initializes some seeded run related values and loads the character select screen, as if starting a new seeded run after entering the seed.
+
+### save_progress
+
+
+> Search script examples for [save_progress](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=save_progress)
+
+#### bool save_progress()
+
+Saves the game to savegame.sav, unless game saves are blocked in the settings. Also runs the [ON](#ON).SAVE callback. Fails and returns false, if you're trying to save too often (2s).
+
+### set_adventure_seed
+
+
+> Search script examples for [set_adventure_seed](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_adventure_seed)
+
+#### nil set_adventure_seed(int first, int second)
+
+Set the current adventure seed pair. Use just before resetting a run to recreate an adventure run.
+
+### set_seed
+
+
+> Search script examples for [set_seed](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_seed)
+
+#### nil set_seed(int seed)
+
+Set seed and reset run.
+
 ## Shop functions
 
 
@@ -3197,6 +3107,21 @@ Spawn a [Shopkeeper](#Shopkeeper) in the coordinates and make the room their sho
 Convert [SOUNDID](#Aliases) to [VANILLA_SOUND](#VANILLA_SOUND) and vice versa
 
 
+### create_fmod_guid_map
+
+
+> Search script examples for [create_fmod_guid_map](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=create_fmod_guid_map)
+
+#### optional&lt;[FMODguidMap](#FMODguidMap)&gt; create_fmod_guid_map(string path)
+
+An `FMODguidMap` can be used to resolve FMOD GUIDs for events and snapshots from paths using the GUIDs.txt exported
+from an FMOD Studio Project. By default FMOD studio uses a strings bank to do this, however the games master bank and
+strings bank cannot be rebuilt to include the names and paths of new events or snapshots. `FMODguidMap` is a
+workaround for this, and allows you to get a `CustomEventDescription` from a path with `FMODguidMap:get_event()`.
+`FMODguidMap:get_event()` expects the path to be formatted similarly to event:/UI/Cancel or snapshot:/IngamePause.
+Creates an `FMODguidMap` by parsing a GUIDs.txt exported from FMOD Studio from disk relative to this script. This is useful
+if you want to use a human readable FMOD event path to create a `CustomEventDescription` instead of using an FMOD GUID string.
+
 ### create_sound
 
 
@@ -3206,6 +3131,25 @@ Convert [SOUNDID](#Aliases) to [VANILLA_SOUND](#VANILLA_SOUND) and vice versa
 
 Loads a sound from disk relative to this script, ownership might be shared with other code that loads the same file. Returns nil if file can't be found
 
+### get_bank
+
+
+> Search script examples for [get_bank](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_bank)
+
+#### optional&lt;[CustomBank](#CustomBank)&gt; get_bank(string path)
+
+Gets an existing loaded bank if a file at the same path was already loaded
+
+### get_event_by_id
+
+
+> Search script examples for [get_event_by_id](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_event_by_id)
+
+#### optional&lt;[CustomEventDescription](#CustomEventDescription)&gt; get_event_by_id(string guid_string)
+
+Gets a `CustomEventDescription` if the event description is loaded using an FMOD GUID string. The string representation
+must be formatted as 32 digits separated by hyphens and enclosed in braces: {00000000-0000-0000-0000-000000000000}.
+
 ### get_sound
 
 
@@ -3214,6 +3158,19 @@ Loads a sound from disk relative to this script, ownership might be shared with 
 #### optional&lt;[CustomSound](#CustomSound)&gt; get_sound(string path_or_vanilla_sound)
 
 Gets an existing sound, either if a file at the same path was already loaded or if it is already loaded by the game
+
+### load_bank
+
+
+> Search script examples for [load_bank](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=load_bank)
+
+#### optional&lt;[CustomBank](#CustomBank)&gt; load_bank(string path, FMODStudio::LoadBankFlags flags)
+
+Loads a bank from disk relative to this script, ownership might be shared with other code that loads the same file.
+Returns nil if the file can't be found. Loading a bank file will load the banks metadata, but not non-streaming
+sample data. Once a bank has finished loading, all metadata can be accessed meaning that event descriptions can
+be found with `get_event_by_id()` or using `create_fmod_guid_map()` and calling `FMODguidMap:get_event()`.
+The banks loading state can be queried using `CustomBank:get_loading_state()` which will return an `FMOD_LOADING_STATE`.
 
 ### play_sound
 
@@ -3837,6 +3794,108 @@ Add a callback for a specific tile code that is called before the game handles t
 Return true in order to stop the game or scripts loaded after this script from handling this tile code.
 For example, when returning true in this callback set for `"floor"` then no floor will spawn in the game (unless you spawn it yourself)
 <br/>The callback signature is bool pre_tile_code(float x, float y, int layer, [ROOM_TEMPLATE](#ROOM_TEMPLATE) room_template)
+
+## Time functions
+
+
+### get_frame
+
+
+> Search script examples for [get_frame](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_frame)
+
+#### int get_frame()
+
+Get the current frame count since the game was started*. You can use this to make some timers yourself, the engine runs at 60fps. This counter is paused if the pause is set with flags [PAUSE](#PAUSE).[FADE](#FADE) or [PAUSE](#PAUSE).ANKH.
+
+### get_frametime
+
+
+> Search script examples for [get_frametime](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_frametime)
+
+#### double get_frametime()
+
+Get engine target frametime (1/framerate, default 1/60).
+
+### get_frametime_unfocused
+
+
+> Search script examples for [get_frametime_unfocused](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_frametime_unfocused)
+
+#### double get_frametime_unfocused()
+
+Get engine target frametime when game is unfocused (1/framerate, default 1/33).
+
+### get_global_frame
+
+
+> Search script examples for [get_global_frame](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_global_frame)
+
+#### int get_global_frame()
+
+Get the current global frame count since the game was started. You can use this to make some timers yourself, the engine runs at 60fps. This counter keeps incrementing with game loop. Never stops.
+
+### get_ms
+
+
+> Search script examples for [get_ms](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_ms)
+
+#### nil get_ms()
+
+Get the current timestamp in milliseconds since the Unix Epoch.
+
+### get_performance_counter
+
+
+> Search script examples for [get_performance_counter](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_performance_counter)
+
+#### int get_performance_counter()
+
+Retrieves the current value of the performance counter, which is a high resolution (<1us) time stamp that can be used for time-interval measurements.
+
+### get_performance_frequency
+
+
+> Search script examples for [get_performance_frequency](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_performance_frequency)
+
+#### int get_performance_frequency()
+
+Retrieves the frequency of the performance counter. The frequency of the performance counter is fixed at system boot and is consistent across all processors. Therefore, the frequency need only be queried upon application initialization, and the result can be cached.
+
+### get_speedhack
+
+
+> Search script examples for [get_speedhack](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_speedhack)
+
+#### float get_speedhack()
+
+Get the current speedhack multiplier
+
+### set_frametime
+
+
+> Search script examples for [set_frametime](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_frametime)
+
+#### nil set_frametime(optional<double> frametime)
+
+Set engine target frametime (1/framerate, default 1/60). Always capped by your GPU max FPS / VSync. To run the engine faster than rendered FPS, try update_state. Set to 0 to go as fast as possible. Call without arguments to reset. Also see set_speedhack
+
+### set_frametime_unfocused
+
+
+> Search script examples for [set_frametime_unfocused](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_frametime_unfocused)
+
+#### nil set_frametime_unfocused(optional<double> frametime)
+
+Set engine target frametime when game is unfocused (1/framerate, default 1/33). Always capped by the engine frametime. Set to 0 to go as fast as possible. Call without arguments to reset.
+
+### set_speedhack
+
+
+> Search script examples for [set_speedhack](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_speedhack)
+
+#### nil set_speedhack(optional<float> multiplier)
+
+Set multiplier (default 1.0) for a QueryPerformanceCounter hook based speedhack, similar to the one in Cheat Engine. Call without arguments to reset. Also see [set_frametime](#set_frametime)
 
 ## Deprecated functions
 

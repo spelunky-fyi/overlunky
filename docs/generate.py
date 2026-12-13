@@ -414,6 +414,7 @@ for func in ps.funcs:
             "dump",
             "dump_string",
             "get_address",
+            "register_console_command",
         ]
     ):
         cat = "Debug functions"
@@ -468,6 +469,8 @@ for func in ps.funcs:
             "jelly",
             "ankh",
             "player",
+            "destroy_grid",
+            "add_custom_type",
         ]
     ):
         cat = "Entity functions"
@@ -477,7 +480,7 @@ for func in ps.funcs:
         cat = "Theme functions"
     elif any(subs in func["name"] for subs in ["_lut", "_texture"]):
         cat = "Texture functions"
-    elif any(subs in func["name"] for subs in ["_input", "_io", "mouse_"]):
+    elif any(subs in func["name"] for subs in ["_input", "_io", "mouse_", "inputs_"]):
         cat = "Input functions"
     elif any(
         subs in func["name"]
@@ -502,8 +505,27 @@ for func in ps.funcs:
         cat = "Network functions"
     elif any(subs in func["name"] for subs in ["illuminati"]):
         cat = "Lighting functions"
-    elif any(subs in func["name"] for subs in ["sound"]):
+    elif any(subs in func["name"] for subs in ["sound", "fmod", "get_bank", "get_event_by_id", "load_bank"]):
         cat = "Sound functions"
+    elif any(subs in func["name"] for subs in ["import", "list_", "script", "get_id", "clear_cache"]):
+        cat = "Script functions"
+    elif any(subs in func["name"] for subs in ["_journal"]):
+        cat = "Journal functions"
+    elif any(subs in func["name"] for subs in ["_money"]):
+        cat = "Money functions"
+    elif any(subs in func["name"] for subs in ["clear_state", "get_save_state", "load_state", "save_state"]):
+        cat = "Save states functions"
+    elif any(subs in func["name"] for subs in ["_level", "create_layer", "destroy_layer", "grow_"]):
+        cat = "Level functions"
+    elif any(subs in func["name"] for subs in ["_level", "create_layer", "destroy_layer", "grow_"]):
+        cat = "Level functions"
+    elif any(subs in func["name"] for subs in ["_frame", "get_ms", "_speedhack", "_performance"]):
+        cat = "Time functions"
+    elif any(subs in func["name"] for subs in ["get_bucket", "get_hud", "get_local", "_setting"]):
+        cat = "Main data functions"
+    elif any(subs in func["name"] for subs in ["_seed", "save_progress", "play_adventure"]):
+        cat = "Seed/Gameplay functions"
+
     if not cat in func_cats:
         func_cats[cat] = []
     func_cats[cat].append(func)
