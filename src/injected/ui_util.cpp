@@ -250,13 +250,39 @@ int32_t UI::spawn_entity(ENT_TYPE entity_type, float x, float y, bool s, float v
         x += state->camera->focus_x;
         y += state->camera->focus_y;
     }
+    if (entity_type == 0)
+        return -1;
 
-    return state->layers[state->camera_layer]->spawn_entity(entity_type, x, y, s, vx, vy, snap)->uid;
+    float min_speed_check = 0.01f;
+    if (!s && snap)
+    {
+        x = round(x);
+        y = round(y);
+    }
+    else if (s)
+    {
+        std::tie(x, y) = API::click_position(x, y);
+        min_speed_check = 0.04f;
+        if (snap && abs(vx) + abs(vy) <= min_speed_check)
+        {
+            x = round(x);
+            y = round(y);
+        }
+    }
+    Entity* spawned = state->layers[state->camera_layer]->spawn_entity(entity_type, x, y);
+    if (abs(vx) + abs(vy) > min_speed_check && spawned->is_movable())
+    {
+        auto movable = (Movable*)spawned;
+        movable->velocityx = vx;
+        movable->velocityy = vy;
+    }
+
+    return spawned->uid;
 }
 int32_t UI::spawn_grid(ENT_TYPE entity_type, float x, float y, uint8_t layer)
 {
     auto state = HeapBase::get().state();
-    return state->layers[layer]->spawn_entity(entity_type, x, y, false, 0, 0, false)->uid;
+    return state->layers[layer]->spawn_entity(entity_type, x, y)->uid;
 }
 int32_t UI::spawn_door(float x, float y, uint8_t w, uint8_t l, uint8_t t)
 {
@@ -265,7 +291,7 @@ int32_t UI::spawn_door(float x, float y, uint8_t w, uint8_t l, uint8_t t)
     y += state->camera->focus_y;
 
     Layer* layer = state->layers[state->camera_layer];
-    layer->spawn_entity(to_id("ENT_TYPE_BG_DOOR_BACK_LAYER"), x, y, false, 0.0, 0.0, true);
+    layer->spawn_entity_snap_to_grid(to_id("ENT_TYPE_BG_DOOR_BACK_LAYER"), x, y);
     return layer->spawn_door(x, y, w, l, t)->uid;
 }
 void UI::spawn_backdoor(float x, float y)
@@ -276,12 +302,12 @@ void UI::spawn_backdoor(float x, float y)
 
     Layer* front_layer = state->layers[0];
     Layer* back_layer = state->layers[1];
-    front_layer->spawn_entity(to_id("ENT_TYPE_FLOOR_DOOR_LAYER"), x, y, false, 0.0, 0.0, true);
-    back_layer->spawn_entity(to_id("ENT_TYPE_FLOOR_DOOR_LAYER"), x, y, false, 0.0, 0.0, true);
-    front_layer->spawn_entity(to_id("ENT_TYPE_LOGICAL_PLATFORM_SPAWNER"), x, y - 1.0f, false, 0.0, 0.0, true); // TODO: not needed if there is a floor
-    back_layer->spawn_entity(to_id("ENT_TYPE_LOGICAL_PLATFORM_SPAWNER"), x, y - 1.0f, false, 0.0, 0.0, true);
-    front_layer->spawn_entity(to_id("ENT_TYPE_BG_DOOR_BACK_LAYER"), x, y, false, 0.0, 0.0, true);
-    back_layer->spawn_entity(to_id("ENT_TYPE_BG_DOOR_BACK_LAYER"), x, y, false, 0.0, 0.0, true);
+    front_layer->spawn_entity_snap_to_grid(to_id("ENT_TYPE_FLOOR_DOOR_LAYER"), x, y);
+    back_layer->spawn_entity_snap_to_grid(to_id("ENT_TYPE_FLOOR_DOOR_LAYER"), x, y);
+    front_layer->spawn_entity_snap_to_grid(to_id("ENT_TYPE_LOGICAL_PLATFORM_SPAWNER"), x, y - 1.0f); // TODO: not needed if there is a floor
+    back_layer->spawn_entity_snap_to_grid(to_id("ENT_TYPE_LOGICAL_PLATFORM_SPAWNER"), x, y - 1.0f);
+    front_layer->spawn_entity_snap_to_grid(to_id("ENT_TYPE_BG_DOOR_BACK_LAYER"), x, y);
+    back_layer->spawn_entity_snap_to_grid(to_id("ENT_TYPE_BG_DOOR_BACK_LAYER"), x, y);
 }
 std::pair<float, float> UI::get_position(Entity* ent, bool render)
 {

@@ -15,41 +15,26 @@
 
 struct EntityFactory;
 
-Entity* Layer::spawn_entity(ENT_TYPE id, float x, float y, bool screen, float vx, float vy, bool snap)
+Entity* Layer::spawn_entity(ENT_TYPE id, float x, float y)
 {
     if (id == 0)
+        return nullptr;
+
+    static const ENT_TYPE max_type = to_id("ENT_TYPE_LIQUID_COARSE_LAVA");
+    if (id > max_type)
         return nullptr;
 
     using SpawnEntity = Entity*(Layer*, ENT_TYPE, float, float, bool);
     static auto spawn = (SpawnEntity*)get_address("spawn_entity");
 
-    float min_speed_check = 0.01f;
-    if (!screen && snap)
-    {
-        x = round(x);
-        y = round(y);
-    }
-    else if (screen)
-    {
-        std::tie(x, y) = API::click_position(x, y);
-        min_speed_check = 0.04f;
-        if (snap && abs(vx) + abs(vy) <= min_speed_check)
-        {
-            x = round(x);
-            y = round(y);
-        }
-    }
+    return spawn(this, id, x, y, false);
+}
 
-    Entity* spawned = spawn(this, id, x, y, false);
-    if (abs(vx) + abs(vy) > min_speed_check && spawned->is_movable())
-    {
-        auto movable = (Movable*)spawned;
-        movable->velocityx = vx;
-        movable->velocityy = vy;
-    }
-
-    // DEBUG("Spawned {}", fmt::ptr(spawned));
-    return spawned;
+Entity* Layer::spawn_entity_snap_to_grid(ENT_TYPE id, float x, float y)
+{
+    x = std::round(x);
+    y = std::round(y);
+    return spawn_entity(id, x, y);
 }
 
 void snap_to_floor(Entity* ent, float y)
@@ -68,7 +53,10 @@ Entity* Layer::spawn_entity_snap_to_floor(ENT_TYPE id, float x, float y)
     const EntityDB* type = get_type(id);
     const float y_center = roundf(y) - 0.5f;
     const float snapped_y = y_center + type->default_collision_info.rect.hitboxy - type->default_collision_info.rect.offsety;
-    Entity* ent = spawn_entity(id, x, snapped_y, false, 0.0f, 0.0f, false);
+    Entity* ent = spawn_entity(id, x, snapped_y);
+    if (ent == nullptr)
+        return nullptr;
+
     constexpr auto test_mask = ENTITY_MASK::FLOOR | ENTITY_MASK::BG | ENTITY_MASK::DECORATION;
     if (!(type->search_flags & test_mask))
     {
@@ -80,11 +68,11 @@ Entity* Layer::spawn_entity_snap_to_floor(ENT_TYPE id, float x, float y)
 Entity* Layer::spawn_entity_over(ENT_TYPE id, Entity* overlay, float x, float y)
 {
     using SpawnEntityFun = Entity*(EntityFactory*, ENT_TYPE, float, float, bool, Entity*, bool);
-    static auto spawn_entity_raw = (SpawnEntityFun*)get_address("create_entity");
+    static auto create_entity = (SpawnEntityFun*)get_address("create_entity");
     using AddToLayer = void(Layer*, Entity*);
     static auto add_to_layer = (AddToLayer*)get_address("add_to_layer");
 
-    Entity* ent = spawn_entity_raw(entity_factory(), id, x, y, is_back_layer, overlay, true);
+    Entity* ent = create_entity(entity_factory(), id, x, y, is_back_layer, overlay, true);
 
     if (is_layer_loading == false)
     {
@@ -134,22 +122,25 @@ Entity* Layer::spawn_door(float x, float y, uint8_t w, uint8_t l, uint8_t t)
     {
     case 11:
     {
-        door = spawn_entity(to_id("ENT_TYPE_FLOOR_DOOR_STARTING_EXIT"), round(x), round(y), false, 0.0, 0.0, true);
+        door = spawn_entity_snap_to_grid(to_id("ENT_TYPE_FLOOR_DOOR_STARTING_EXIT"), x, y);
         break;
     }
     case 12:
     {
-        door = spawn_entity(to_id("ENT_TYPE_FLOOR_DOOR_EXIT"), round(x), round(y), false, 0.0, 0.0, true);
+        door = spawn_entity_snap_to_grid(to_id("ENT_TYPE_FLOOR_DOOR_EXIT"), x, y);
         break;
     }
     default:
         return nullptr;
     };
+    if (door == nullptr)
+        return nullptr;
+
     door->as<ExitDoor>()->world = w;
     door->as<ExitDoor>()->level = l;
     door->as<ExitDoor>()->theme = t;
     door->as<ExitDoor>()->special_door = true;
-    spawn_entity(to_id("ENT_TYPE_LOGICAL_PLATFORM_SPAWNER"), round(x), round(y - 1.0f), false, 0.0, 0.0, true); // TODO: not needed if there is a floor below door
+    spawn_entity_snap_to_grid(to_id("ENT_TYPE_LOGICAL_PLATFORM_SPAWNER"), x, y - 1.0f); // TODO: not needed if there is a floor below door
     return door;
 }
 
@@ -159,7 +150,7 @@ Entity* Layer::spawn_apep(float x, float y, bool right)
     static const auto body_id = to_id("ENT_TYPE_MONS_APEP_BODY");
     constexpr auto facing_left_flag = 1 << 16;
 
-    Entity* apep_head = spawn_entity(head_id, x, y, false, 0.0f, 0.0f, true);
+    Entity* apep_head = spawn_entity_snap_to_grid(head_id, x, y); // TODO: can this return nullptr?
     const bool facing_left = apep_head->flags & facing_left_flag;
 
     // Not pointing correct direction

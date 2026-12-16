@@ -108,14 +108,14 @@ int32_t attach_ball_and_chain(uint32_t uid, float off_x, float off_y)
         auto pos = entity->abs_position();
         auto* layer_ptr = HeapBase::get().state()->layer(entity->layer);
 
-        PunishBall* ball = (PunishBall*)layer_ptr->spawn_entity(ball_entity_type, pos.x + off_x, pos.y + off_y, false, 0.0f, 0.0f, false);
+        PunishBall* ball = (PunishBall*)layer_ptr->spawn_entity(ball_entity_type, pos.x + off_x, pos.y + off_y);
 
         ball->attached_to_uid = uid;
 
         const uint8_t chain_length = 15;
         for (uint8_t i = 0; i < chain_length; i++)
         {
-            StretchChain* chain = (StretchChain*)layer_ptr->spawn_entity(chain_entity_type, pos.x, pos.y, false, 0.0f, 0.0f, false);
+            StretchChain* chain = (StretchChain*)layer_ptr->spawn_entity(chain_entity_type, pos.x, pos.y);
             chain->animation_frame -= (i % 2);
 
             chain->at_end_of_chain_uid = ball->uid;

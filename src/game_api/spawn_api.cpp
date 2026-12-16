@@ -176,7 +176,18 @@ int32_t spawn_entity_abs(ENT_TYPE entity_type, float x, float y, LAYER layer, fl
     Vec2 offset_position;
     uint8_t actual_layer = enum_to_layer(layer, offset_position);
 
-    return HeapBase::get().state()->layers[actual_layer]->spawn_entity(entity_type, x + offset_position.x, y + offset_position.y, false, vx, vy, false)->uid;
+    Layer* layer_ptr = HeapBase::get().state()->layers[actual_layer];
+    Entity* spawned = layer_ptr->spawn_entity(entity_type, x + offset_position.x, y + offset_position.y);
+    if (spawned == nullptr)
+        return -1;
+
+    if (spawned->is_movable())
+    {
+        auto movable = (Movable*)spawned;
+        movable->velocityx = vx;
+        movable->velocityy = vy;
+    }
+    return spawned->uid;
 }
 
 int32_t spawn_entity_snap_to_floor(ENT_TYPE entity_type, float x, float y, LAYER layer)
@@ -187,8 +198,12 @@ int32_t spawn_entity_snap_to_floor(ENT_TYPE entity_type, float x, float y, LAYER
 
     Vec2 offset_position;
     uint8_t actual_layer = enum_to_layer(layer, offset_position);
+    Layer* layer_ptr = HeapBase::get().state()->layers[actual_layer];
+    Entity* spawned = layer_ptr->spawn_entity_snap_to_floor(entity_type, x + offset_position.x, y + offset_position.y);
+    if (spawned == nullptr)
+        return -1;
 
-    return HeapBase::get().state()->layers[actual_layer]->spawn_entity_snap_to_floor(entity_type, x + offset_position.x, y + offset_position.y)->uid;
+    return spawned->uid;
 }
 
 int32_t spawn_entity_snap_to_grid(ENT_TYPE entity_type, float x, float y, LAYER layer)
@@ -199,8 +214,12 @@ int32_t spawn_entity_snap_to_grid(ENT_TYPE entity_type, float x, float y, LAYER 
 
     Vec2 offset_position;
     uint8_t actual_layer = enum_to_layer(layer, offset_position);
+    Layer* layer_ptr = HeapBase::get().state()->layers[actual_layer];
+    Entity* spawned = layer_ptr->spawn_entity_snap_to_grid(entity_type, x + offset_position.x, y + offset_position.y);
+    if (spawned == nullptr)
+        return -1;
 
-    return HeapBase::get().state()->layers[actual_layer]->spawn_entity(entity_type, x + offset_position.x, y + offset_position.y, false, 0.0f, 0.0f, true)->uid;
+    return spawned->uid;
 }
 
 int32_t spawn_entity_abs_nonreplaceable(ENT_TYPE entity_type, float x, float y, LAYER layer, float vx, float vy)
@@ -223,8 +242,12 @@ int32_t spawn_entity_over(ENT_TYPE entity_type, uint32_t over_uid, float x, floa
     uint8_t layer = overlay->layer;
     if (layer > 1)
         return -1;
+    Layer* layer_ptr = HeapBase::get().state()->layers[layer];
+    Entity* spawned = layer_ptr->spawn_entity_over(entity_type, overlay, x, y);
+    if (spawned == nullptr)
+        return -1;
 
-    return HeapBase::get().state()->layers[layer]->spawn_entity_over(entity_type, overlay, x, y)->uid;
+    return spawned->uid;
 }
 
 int32_t spawn_door_abs(float x, float y, LAYER layer, uint8_t w, uint8_t l, uint8_t t)
@@ -235,8 +258,12 @@ int32_t spawn_door_abs(float x, float y, LAYER layer, uint8_t w, uint8_t l, uint
 
     Vec2 offset_position;
     uint8_t actual_layer = enum_to_layer(layer, offset_position);
+    Layer* layer_ptr = HeapBase::get().state()->layers[actual_layer];
+    Entity* spawned = layer_ptr->spawn_door(x + offset_position.x, y + offset_position.y, w, l, t);
+    if (spawned == nullptr)
+        return -1;
 
-    return HeapBase::get().state()->layers[actual_layer]->spawn_door(x + offset_position.x, y + offset_position.y, w, l, t)->uid;
+    return spawned->uid;
 }
 
 void spawn_backdoor_abs(float x, float y)
@@ -249,10 +276,10 @@ void spawn_backdoor_abs(float x, float y)
     DEBUG("Spawning backdoor on {}, {}", x, y);
     Layer* front_layer = state->layers[0];
     Layer* back_layer = state->layers[1];
-    front_layer->spawn_entity(to_id("ENT_TYPE_FLOOR_DOOR_LAYER"), x, y, false, 0.0, 0.0, true);
-    back_layer->spawn_entity(to_id("ENT_TYPE_FLOOR_DOOR_LAYER"), x, y, false, 0.0, 0.0, true);
-    front_layer->spawn_entity(to_id("ENT_TYPE_LOGICAL_PLATFORM_SPAWNER"), x, y - 1.0f, false, 0.0, 0.0, true);
-    back_layer->spawn_entity(to_id("ENT_TYPE_LOGICAL_PLATFORM_SPAWNER"), x, y - 1.0f, false, 0.0, 0.0, true);
+    front_layer->spawn_entity_snap_to_grid(to_id("ENT_TYPE_FLOOR_DOOR_LAYER"), x, y);
+    back_layer->spawn_entity_snap_to_grid(to_id("ENT_TYPE_FLOOR_DOOR_LAYER"), x, y);
+    front_layer->spawn_entity_snap_to_grid(to_id("ENT_TYPE_LOGICAL_PLATFORM_SPAWNER"), x, y - 1.0f);
+    back_layer->spawn_entity_snap_to_grid(to_id("ENT_TYPE_LOGICAL_PLATFORM_SPAWNER"), x, y - 1.0f);
 }
 
 int32_t spawn_apep(float x, float y, LAYER layer, bool right)
@@ -263,8 +290,12 @@ int32_t spawn_apep(float x, float y, LAYER layer, bool right)
 
     Vec2 offset_position;
     uint8_t actual_layer = enum_to_layer(layer, offset_position);
+    Layer* layer_ptr = HeapBase::get().state()->layers[actual_layer];
+    Entity* spawned = layer_ptr->spawn_apep(x + offset_position.x, y + offset_position.y, right);
+    if (spawned == nullptr)
+        return -1;
 
-    return HeapBase::get().state()->layers[actual_layer]->spawn_apep(x + offset_position.x, y + offset_position.y, right)->uid;
+    return spawned->uid;
 }
 
 int32_t spawn_tree(float x, float y, LAYER layer, uint16_t height)
@@ -297,8 +328,8 @@ int32_t spawn_tree(float x, float y, LAYER layer, uint16_t height)
     PRNG* prng = HeapBase::get().prng();
 
     // spawn the base
-    Entity* current_piece = layer_ptr->spawn_entity(tree_base, x, y, false, 0.0f, 0.0f, true);
-    Entity* base_piece = current_piece;
+    Entity* current_piece = layer_ptr->spawn_entity_snap_to_grid(tree_base, x, y); // TODO: can this return nullptr?
+    int32_t base_uid = current_piece->uid;
 
     // spawn segments
     if (layer_ptr->get_grid_entity_at(x, y + 3.0f) == nullptr)
@@ -348,7 +379,7 @@ int32_t spawn_tree(float x, float y, LAYER layer, uint16_t height)
         current_piece = current_piece->overlay;
     } while (current_piece->overlay);
 
-    return base_piece->uid;
+    return base_uid;
 }
 
 int32_t spawn_mushroom(float x, float y, LAYER l, uint16_t height) // height relates to trunk
@@ -374,7 +405,7 @@ int32_t spawn_mushroom(float x, float y, LAYER l, uint16_t height) // height rel
         layer_ptr->grid_entities[i_y + 2][i_x] != nullptr)
         return -1;
 
-    Entity* current_ent = layer_ptr->spawn_entity(base, x, y, false, 0, 0, true);
+    Entity* current_ent = layer_ptr->spawn_entity_snap_to_grid(base, x, y);
     const auto base_uid = current_ent->uid;
     if (layer_ptr->grid_entities[i_y + 3][i_x] == nullptr)
     {
@@ -465,7 +496,7 @@ int32_t spawn_unrolled_player_rope(float x, float y, LAYER layer, TEXTURE textur
     constexpr uint16_t anim_frame_middle = 192;
     constexpr uint16_t anim_frame_bottom = 197;
 
-    ClimbableRope* top_part = layer_ptr->spawn_entity(rope_ent, g_x, g_y, false, 0, 0, true)->as<ClimbableRope>();
+    ClimbableRope* top_part = layer_ptr->spawn_entity_snap_to_grid(rope_ent, g_x, g_y)->as<ClimbableRope>();
     top_part->set_texture(texture);
     top_part->animation_frame = anim_frame_single;
     top_part->idle_counter = 5;
@@ -717,6 +748,7 @@ int32_t spawn_player(int8_t player_slot, std::optional<float> x, std::optional<f
 
 int32_t spawn_companion(ENT_TYPE companion_type, float x, float y, LAYER layer)
 {
+    // TODO: no guard against wrong type
     static auto offset = get_address("spawn_companion");
     if (offset != 0)
     {
@@ -801,7 +833,7 @@ int32_t spawn_playerghost(ENT_TYPE char_type, float x, float y, LAYER layer)
     Vec2 offset;
     const auto l = enum_to_layer(layer, offset);
     auto level_layer = HeapBase::get().state()->layers[l];
-    auto player_ghost_entity = level_layer->spawn_entity(player_ghost, x + offset.x, y + offset.y, false, 0, 0, false)->as<PlayerGhost>();
+    auto player_ghost_entity = level_layer->spawn_entity(player_ghost, x + offset.x, y + offset.y)->as<PlayerGhost>();
     if (player_ghost_entity)
     {
         player_ghost_entity->player_inputs = &dummy_player_controls;

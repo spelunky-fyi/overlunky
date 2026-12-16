@@ -170,7 +170,8 @@ struct Layer
     // uint8_t unknown16;
     // uint32_t unknown17;
 
-    Entity* spawn_entity(ENT_TYPE id, float x, float y, bool screen, float vx, float vy, bool snap);
+    Entity* spawn_entity(ENT_TYPE id, float x, float y);
+    Entity* spawn_entity_snap_to_grid(ENT_TYPE id, float x, float y);
     Entity* spawn_entity_snap_to_floor(ENT_TYPE id, float x, float y);
     Entity* spawn_entity_over(ENT_TYPE id, Entity* overlay, float x, float y);
     Entity* spawn_door(float x, float y, uint8_t w, uint8_t l, uint8_t t);
