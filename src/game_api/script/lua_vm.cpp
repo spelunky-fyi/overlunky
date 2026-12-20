@@ -745,12 +745,12 @@ end
     /// Set the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
     lua["set_flag"] = [](Flags flags, int bit_index) -> Flags
     { return flags | (1U << (bit_index - 1)); };
-    /// Deprecated
+    /// NoDoc
     lua["setflag"] = lua["set_flag"];
     /// Clears the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
     lua["clr_flag"] = [](Flags flags, int bit_index) -> Flags
     { return flags & ~(1U << (bit_index - 1)); };
-    /// Deprecated
+    /// NoDoc
     lua["clrflag"] = lua["clr_flag"];
     /// Flips the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
     lua["flip_flag"] = [](Flags flags, int bit_index) -> Flags
@@ -758,7 +758,7 @@ end
     /// Returns true if the nth bit is set in the number.
     lua["test_flag"] = [](Flags flags, int bit_index) -> bool
     { return (flags & (1U << (bit_index - 1))) > 0; };
-    /// Deprecated
+    /// NoDoc
     lua["testflag"] = lua["test_flag"];
 
     /// Set a bitmask in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.

@@ -566,10 +566,20 @@ for cat in sorted(func_cats):
                 com = link_custom_type(com)
                 print(com.replace("```lua", "\n```lua"))
 
+
+
 print("\n## Deprecated functions\n")
 print(
-    "<aside class='warning'>These functions still exist but their usage is discouraged, they all have alternatives mentioned here so please use those!</aside>"
+    "<aside class='warning'>These functions still exist but their usage is discouraged!</aside>"
 )
+print("\nMoved to [deprecated.md](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/deprecated.md)")
+
+gu.setup_stdout("extra/deprecated.md")
+
+print("## Deprecated functions\n")
+print("> [!CAUTION]")
+print("> These functions still exist but their usage is discouraged due to side effects, undefined behavior and confusing naming")
+print("> \n> They all have alternatives mentioned here so please use those!\n\n")
 
 for lf in ps.events:
     if lf["name"].startswith("on_"):
@@ -596,10 +606,7 @@ for lf in ps.deprecated_funcs:
             param = (m or m2).group(1)
         name = lf["name"]
         fun = f"{ret} {name}({param})".strip()
-        search_link = "https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=" + name
         print(f"\n### {name}\n")
-        include_example(name)
-        print(f"\n> Search script examples for [{name}]({search_link})\n")
         print(f"`{fun}`<br/>")
         for com in lf["comment"]:
             com = link_custom_type(com)
