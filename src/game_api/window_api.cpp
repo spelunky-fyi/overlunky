@@ -433,8 +433,21 @@ void hook_steam_overlay()
     {
         try
         {
-            present_offset = find_inst(steam_overlay, "\x48\x8b\x4f\x40\x48\x8d\x15"sv, code_start, code_end, "steam_overlay_present"sv, false);
-            resize_offset = find_inst(steam_overlay, "\x48\x8b\x4f\x68\x48\x8d\x15"sv, code_start, code_end, "steam_overlay_resize"sv, false);
+            // new version: 11.36.18.21
+            present_offset = find_inst(steam_overlay, "\x48\x8D\x15****\x48\x8B\x4F\x40"sv, code_start, code_end, "steam_overlay_present"sv, false);
+            resize_offset = find_inst(steam_overlay, "\x48\x8D\x15****\x48\x8B\x4F\x68"sv, code_start, code_end, "steam_overlay_resize"sv, false);
+            if (present_offset == 0 && resize_offset == 0)
+            {
+                // old version: 10.96.30.42
+                // TODO remove, out of date as of 12.2026
+                present_offset = find_inst(steam_overlay, "\x48\x8b\x4f\x40\x48\x8d\x15"sv, code_start, code_end, "steam_overlay_present"sv, false);
+                resize_offset = find_inst(steam_overlay, "\x48\x8b\x4f\x68\x48\x8d\x15"sv, code_start, code_end, "steam_overlay_resize"sv, false);
+                if (present_offset != 0 && resize_offset != 0)
+                {
+                    present_offset += 4;
+                    resize_offset += 4;
+                }
+            }
         }
         catch (const std::exception& e)
         {
@@ -452,11 +465,8 @@ void hook_steam_overlay()
     // landed in code before detouring.
     if (present_offset != 0 && resize_offset != 0)
     {
-        auto present_offset2 = *(int*)(steam_overlay + present_offset + 7);
-        auto resize_offset2 = *(int*)(steam_overlay + resize_offset + 7);
-        present_offset = present_offset + 7 + 4 + present_offset2;
-        resize_offset = resize_offset + 7 + 4 + resize_offset2;
-
+        present_offset = decode_pc(steam_overlay, present_offset);
+        resize_offset = decode_pc(steam_overlay, resize_offset);
         if (present_offset < code_start || present_offset >= code_end || resize_offset < code_start || resize_offset >= code_end)
         {
             DEBUG("Steam Overlay functions resolved outside of its code ({:#x}, {:#x})...", present_offset, resize_offset);
