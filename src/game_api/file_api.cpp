@@ -6,7 +6,7 @@
 #include <string>
 #include <string_view>
 
-#include <detours.h>
+#include "detours.hpp"
 
 #include "color.hpp"                     // for Color
 #include "containers/game_allocator.hpp" // game_malloc

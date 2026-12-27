@@ -3,7 +3,7 @@
 #include <backends/imgui_impl_dx11.h>
 #include <backends/imgui_impl_win32.h>
 #include <d3d11.h>
-#include <detours.h>
+#include "detours.hpp"
 #include <imgui.h>
 #include <imgui_internal.h>
 

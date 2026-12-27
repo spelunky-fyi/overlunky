@@ -2,7 +2,7 @@
 
 #include <Windows.h>             // for GetModuleHandleA, GetProcAddress
 #include <chrono>                // for chrono
-#include <detours.h>             // for DetourAttach, DetourTransactionBegin
+#include "detours.hpp"             // for DetourAttach, DetourTransactionBegin
 #include <new>                   // for operator new
 #include <sockpp/inet_address.h> // for inet_address
 #include <sockpp/udp_socket.h>   // for udp_socket

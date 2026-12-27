@@ -1,6 +1,6 @@
 #include "steam_lua.hpp"
 
-#include <detours.h> // for DetourAttach, DetourTransactionBegin
+#include "detours.hpp" // for DetourAttach, DetourTransactionBegin
 #include <sol/sol.hpp>
 
 #include "memory.hpp"

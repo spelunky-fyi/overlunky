@@ -13,7 +13,7 @@
 #include <thread>      // for sleep_for
 
 #include <conio.h>   // for kbhit, getche
-#include <detours.h> // DetourCreateProcessWithDlls
+#include "detours.hpp" // DetourCreateProcessWithDlls
 #include <wininet.h> // for InternetCloseHandle, InternetOpenA, InternetG...
 
 #include "cmd_line.h"  // for GetCmdLineParam, CmdLineParser

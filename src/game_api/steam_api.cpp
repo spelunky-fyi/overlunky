@@ -1,7 +1,7 @@
 #include "steam_api.hpp"
 
 #include <array>     // for array, _Array_const_iterator
-#include <detours.h> // for DetourAttach, DetourTransactionBegin
+#include "detours.hpp" // for DetourAttach, DetourTransactionBegin
 
 #include "memory.hpp" // for vtable_find
 #include "script/events.hpp"
