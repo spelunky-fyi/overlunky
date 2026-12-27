@@ -1,6 +1,6 @@
 #include "deprecated_func.hpp"
 
-#include <WinBase.h>
+#include <windows.h>
 #include <cstdint>     // for int64_t
 #include <sol/sol.hpp> //
 #include <vector>      // for vector
