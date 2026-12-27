@@ -1,5 +1,7 @@
 #include "memory.hpp"
 
+#include <fmt/format.h>
+
 #include <cstdlib>       // for exit
 #include <cstring>       // for memcpy
 #include <functional>    // for equal_to
@@ -10,6 +12,7 @@
 #include <windows.h>     // for LPVOID
 
 #include "bucket.hpp" // for Bucket
+#include "logger.h"   // for DEBUG
 #include "search.hpp" // for find_after_bundle
 
 using namespace std::string_literals;
