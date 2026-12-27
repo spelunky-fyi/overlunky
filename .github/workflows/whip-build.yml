@@ -30,8 +30,6 @@ jobs:
           fetch-depth: 1
           submodules: true
 
-      - uses: lukka/get-cmake@latest
-
       - name: Get Lua version
         id: lua-version
         uses: ./.github/actions/get-lua-version
