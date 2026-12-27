@@ -1,10 +1,10 @@
 #include "spawn_api.hpp"
 
+#include "detours.hpp" // for DetourAttach, DetourTransactionBegin
 #include <Windows.h>   // for GetCurrentThread, LONG, NO_ERROR
 #include <array>       // for array
 #include <cmath>       // for roundf, INFINITY
 #include <cstddef>     // for size_t
-#include "detours.hpp"   // for DetourAttach, DetourTransactionBegin
 #include <functional>  // for function, _Func_impl_no_alloc<>::_M...
 #include <new>         // for operator new
 #include <optional>    // for optional

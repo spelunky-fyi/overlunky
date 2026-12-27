@@ -1,10 +1,10 @@
 #include "rpc.hpp"
 
+#include "detours.hpp"      // for DetourAttach, DetourTransactionBegin
 #include <Windows.h>        // for VirtualFree, MEM_RELEASE, GetCurrent...
 #include <array>            // for array
 #include <cmath>            // for round, pow, sqrt
 #include <cstring>          // for size_t, memcpy
-#include "detours.hpp"        // for DetourAttach, DetourTransactionBegin
 #include <fmt/format.h>     // for check_format_string, format, vformat
 #include <initializer_list> // for initializer_list
 #include <iosfwd>           // for ofstream

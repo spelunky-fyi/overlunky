@@ -1,10 +1,10 @@
 #include "render_api.hpp"
 
+#include "detours.hpp"  // for DetourAttach, DetourTransactionBegin
 #include <Windows.h>    // for MultiByteToWideChar, GetCurrentThread
 #include <array>        // for array
 #include <codecvt>      // for codecvt_utf8_utf16, ...
 #include <cstddef>      // for size_t
-#include "detours.hpp"    // for DetourAttach, DetourTransactionBegin
 #include <fmt/format.h> // for check_format_string, format, vformat
 #include <list>         // for _List_iterator, _List_const_iterator
 #include <optional>     // for optional, nullopt

@@ -1,12 +1,12 @@
 #include "level_api.hpp"
 
+#include "detours.hpp"   // for DetourAttach, DetourTransactionBegin
 #include <Windows.h>     // for memchr, GetCurrentThread, LONG, NO_...
 #include <array>         // for array, _Array_iterator, _Array_cons...
 #include <assert.h>      // for assert
 #include <cmath>         // for ceil, abs
 #include <cstdlib>       // for size_t, abs
 #include <cstring>       // for memcpy, memchr
-#include "detours.hpp"     // for DetourAttach, DetourTransactionBegin
 #include <fmt/format.h>  // for check_format_string, format, vformat
 #include <iterator>      // for back_insert_iterator, back_inserter
 #include <list>          // for _List_iterator, _List_const_iterator
