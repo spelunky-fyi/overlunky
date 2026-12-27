@@ -1,7 +1,5 @@
 #include "prng.hpp"
 
-#include <array>
-
 void PRNG::seed(int64_t seed)
 {
     auto next_pair = [useed = static_cast<uint64_t>(seed)]() mutable
