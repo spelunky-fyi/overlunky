@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cassert>    // for assert
 #include <cstdint>    // for uint32_t
 #include <functional> // function
 #include <vector>     // vector

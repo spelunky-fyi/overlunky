@@ -1,6 +1,7 @@
 #pragma once
 
 #include <algorithm> // for copy
+#include <cassert>   // for assert
 #include <cstddef>   // for size_t
 #include <cstdint>   // for uint32_t
 
