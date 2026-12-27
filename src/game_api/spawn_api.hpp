@@ -1,6 +1,7 @@
 #pragma once
 
-#include <cstdint> // for int32_t, uint32_t, uint8_t, uint16_t, int16_t
+#include <cstdint>  // for int32_t, uint32_t, uint8_t, uint16_t, int16_t
+#include <optional> // for optional
 
 #include "aliases.hpp" // for LAYER, ENT_TYPE, SPAWN_TYPE, ROOM_TEMPLATE
 
