@@ -2,4 +2,4 @@
 
 #include <windows.h>
 
-#include "detours.hpp"
+#include "detours.h"
