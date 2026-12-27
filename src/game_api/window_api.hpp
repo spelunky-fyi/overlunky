@@ -1,7 +1,7 @@
 #pragma once
 
 #include <cstdint>
-#include <minwindef.h> // for UINT, WPARAM, LPARAM
+#include <windows.h> // for UINT, WPARAM, LPARAM
 
 bool detect_wine();
 
