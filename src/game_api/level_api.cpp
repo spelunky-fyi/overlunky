@@ -4,7 +4,6 @@
 #include <array>         // for array, _Array_iterator, _Array_cons...
 #include <assert.h>      // for assert
 #include <cmath>         // for ceil, abs
-#include <cstddef>       // for byte
 #include <cstdlib>       // for size_t, abs
 #include <cstring>       // for memcpy, memchr
 #include <detours.h>     // for DetourAttach, DetourTransactionBegin
@@ -1182,9 +1181,9 @@ void generate_room(LevelGenSystem* level_gen, int32_t room_idx_x, int32_t room_i
     }
 }
 
-using GatherRoomData = void(LevelGenData*, byte, int room_x, int, bool, uint8_t*, uint8_t*, size_t, uint8_t*, uint8_t*, uint8_t*, uint8_t*);
+using GatherRoomData = void(LevelGenData*, uint8_t, int room_x, int, bool, uint8_t*, uint8_t*, size_t, uint8_t*, uint8_t*, uint8_t*, uint8_t*);
 GatherRoomData* g_gather_room_data_trampoline{nullptr};
-void gather_room_data(LevelGenData* tile_storage, byte param_2, int room_idx_x, int room_idx_y, bool hard_level, uint8_t* param_6, uint8_t* param_7, size_t param_8, uint8_t* param_9, uint8_t* param_10, uint8_t* out_room_width, uint8_t* out_room_height)
+void gather_room_data(LevelGenData* tile_storage, uint8_t param_2, int room_idx_x, int room_idx_y, bool hard_level, uint8_t* param_6, uint8_t* param_7, size_t param_8, uint8_t* param_9, uint8_t* param_10, uint8_t* out_room_width, uint8_t* out_room_height)
 {
     const auto* level_gen = HeapBase::get().level_gen();
     for (size_t j = 0; j < 2; j++)

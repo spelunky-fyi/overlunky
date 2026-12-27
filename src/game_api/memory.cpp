@@ -3,11 +3,11 @@
 #include <cstdlib>       // for exit
 #include <cstring>       // for memcpy
 #include <functional>    // for equal_to
-#include <minwindef.h>   // for LPVOID
 #include <new>           // for operator new
 #include <unordered_map> // for unordered_map, _Umap_traits<>::allocator_type
 #include <utility>       // for min, max
 #include <vector>        // for vector, _Vector_iterator, _Vector_const_ite...
+#include <windows.h>     // for LPVOID
 
 #include "bucket.hpp" // for Bucket
 #include "search.hpp" // for find_after_bundle
