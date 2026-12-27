@@ -28,7 +28,6 @@ jobs:
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v7
-      - uses: lukka/get-cmake@latest
     
       - name: Get Lua version
         id: lua-version
@@ -128,6 +127,9 @@ jobs:
                 ${{ matrix.toolset }} `
                 ${{ matrix.additional_opts }} `
                 ${{ matrix.cmake_opts }} `
+                -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON `
+                -DCMAKE_C_COMPILER_LAUNCHER=ccache `
+                -DCMAKE_CXX_COMPILER_LAUNCHER=ccache `
                 "-DLUA_LOCAL_DIR=$luaSource"
           }
           else {
@@ -135,7 +137,10 @@ jobs:
               cmake .. -Wno-dev `
                 ${{ matrix.toolset }} `
                 ${{ matrix.additional_opts }} `
-                ${{ matrix.cmake_opts }}
+                ${{ matrix.cmake_opts }} `
+                -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON `
+                -DCMAKE_C_COMPILER_LAUNCHER=ccache `
+                -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           }
 
       - name: ccache
@@ -149,4 +154,4 @@ jobs:
       - name: Build
         run: |
           cd build
-          cmake --build . --config ${{ matrix.build_type }} -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+          cmake --build . --config ${{ matrix.build_type }}
