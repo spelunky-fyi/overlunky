@@ -28,6 +28,7 @@
 #include <unordered_set> // for unordered_set
 #include <utility>       // for min, max, pair, get
 #include <vector>        // for vector, _Vector_i...
+#include <windows.h>     // for LARGE_INTEGER
 
 #include "aliases.hpp"                             // for CallbackId, ENT_TYPE
 #include "color.hpp"                               // for Color
