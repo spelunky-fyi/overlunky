@@ -16,6 +16,8 @@
 #include "state.hpp"         // for StateMemory
 #include "virtual_table.hpp" // for get_virtual_function_address
 
+#include <windows.h>         // for VirtualFree, ...
+
 void patch_orbs_limit()
 {
     /*

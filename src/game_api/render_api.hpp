@@ -6,6 +6,7 @@
 #include <functional>    // for equal_to
 #include <mutex>         // for mutex
 #include <new>           // for operator new
+#include <span>          // for span
 #include <string>        // for allocator, string
 #include <type_traits>   // for hash
 #include <unordered_map> // for _Umap_traits<>::allocator_type, unordered_map
