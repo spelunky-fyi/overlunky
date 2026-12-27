@@ -4,6 +4,7 @@
 #include <algorithm> // for clamp
 #include <cstdint>   // for uint32_t
 #include <exception> // for exception
+#include <fstream>   // for ifstream
 #include <memory>    // for remove_if, unique_ptr
 #include <mutex>     // for lock_guard, mutex
 #include <regex>     // for regex, regex_constants, regex_search
