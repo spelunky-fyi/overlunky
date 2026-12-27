@@ -16,7 +16,6 @@
 #include <imgui.h>       // for GetIO, ImVec4
 #include <lauxlib.h>     // for luaL_error
 #include <list>          // for _List_const_iterator
-#include <lua.h>         // for lua_Debug, lua_State
 #include <map>           // for map, map<>::mappe...
 #include <new>           // for operator new
 #include <optional>      // for nullopt, optional
@@ -29,6 +28,11 @@
 #include <utility>       // for min, max, pair, get
 #include <vector>        // for vector, _Vector_i...
 #include <windows.h>     // for LARGE_INTEGER
+
+extern "C"
+{
+    #include <lua.h> // for lua_Debug, lua_State
+}
 
 #include "aliases.hpp"                             // for CallbackId, ENT_TYPE
 #include "color.hpp"                               // for Color
