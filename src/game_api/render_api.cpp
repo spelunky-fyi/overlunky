@@ -11,8 +11,8 @@
 #include <string_view>  // for string_view
 #include <vector>       // for vector
 
-#include "entity.hpp"             // for Entity, EntityDB
 #include "detours.hpp"            // for DetourAttach, DetourTransactionBegin
+#include "entity.hpp"             // for Entity, EntityDB
 #include "game_api.hpp"           //
 #include "level_api.hpp"          // for ThemeInfo
 #include "logger.h"               // for DEBUG
