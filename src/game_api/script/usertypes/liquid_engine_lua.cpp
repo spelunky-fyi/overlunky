@@ -1,5 +1,7 @@
 #include "liquid_engine_lua.hpp"
 
+#include <sol/state.hpp>
+
 #include "heap_base.hpp"
 #include "liquid_engine.hpp" // for LiquidPhysicsEngine
 
