@@ -12,11 +12,11 @@
 #include <string_view> // for string_view
 #include <thread>      // for sleep_for
 
-#include "detours.hpp" // DetourCreateProcessWithDlls
-#include <conio.h>     // for kbhit, getche
-#include <wininet.h>   // for InternetCloseHandle, InternetOpenA, InternetG...
+#include <conio.h>   // for kbhit, getche
+#include <wininet.h> // for InternetCloseHandle, InternetOpenA, InternetG...
 
 #include "cmd_line.h"  // for GetCmdLineParam, CmdLineParser
+#include "detours.hpp" // DetourCreateProcessWithDlls
 #include "injector.h"  // for Process, inject_dll, find_process, find_dll_in_process
 #include "logger.h"    // for INFO, PANIC
 #include "version.hpp" // for get_version

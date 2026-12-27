@@ -1,6 +1,5 @@
 #include "rpc.hpp"
 
-#include "detours.hpp"      // for DetourAttach, DetourTransactionBegin
 #include <Windows.h>        // for VirtualFree, MEM_RELEASE, GetCurrent...
 #include <array>            // for array
 #include <cmath>            // for round, pow, sqrt
@@ -24,6 +23,7 @@
 #include "bucket.hpp"
 #include "containers/custom_vector.hpp" //
 #include "custom_types.hpp"             // for get_custom_entity_types, CUSTOM_TYPE
+#include "detours.hpp"                  // for DetourAttach, DetourTransactionBegin
 #include "entities_chars.hpp"           // for Player (ptr only), PowerupCapable
 #include "entities_floors.hpp"          // for ExitDoor, Door
 #include "entities_items.hpp"           // for StretchChain, PunishBall, Container

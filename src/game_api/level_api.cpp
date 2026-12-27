@@ -1,6 +1,5 @@
 #include "level_api.hpp"
 
-#include "detours.hpp"   // for DetourAttach, DetourTransactionBegin
 #include <Windows.h>     // for memchr, GetCurrentThread, LONG, NO_...
 #include <array>         // for array, _Array_iterator, _Array_cons...
 #include <assert.h>      // for assert
@@ -18,6 +17,7 @@
 #include <unordered_map> // for unordered_map, _Umap_traits<>::allo...
 
 #include "bucket.hpp"                // for Bucket
+#include "detours.hpp"               // for DetourAttach, DetourTransactionBegin
 #include "entities_activefloors.hpp" //
 #include "entities_items.hpp"        //
 #include "entities_monsters.hpp"     // for GHOST_BEHAVIOR, GHOST_BEHAVIOR::MED...

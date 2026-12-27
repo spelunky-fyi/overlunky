@@ -1,6 +1,5 @@
 #include "state.hpp"
 
-#include "detours.hpp"     // for DetourAttach, DetourTransactionBegin
 #include <Windows.h>       // for GetCurrentThread, LONG, NO_ERROR
 #include <cmath>           // for abs
 #include <cstdlib>         // for size_t, abs
@@ -12,6 +11,7 @@
 
 #include "bucket.hpp"                            // for Bucket
 #include "containers/custom_allocator.hpp"       //
+#include "detours.hpp"                           // for DetourAttach, DetourTransactionBegin
 #include "drops.hpp"                             // for resolve_drop_addresses
 #include "entities_chars.hpp"                    // for Player
 #include "entity.hpp"                            // for to_id, Entity, HookWithId, EntityDB

@@ -1,6 +1,5 @@
 #include "spawn_api.hpp"
 
-#include "detours.hpp" // for DetourAttach, DetourTransactionBegin
 #include <Windows.h>   // for GetCurrentThread, LONG, NO_ERROR
 #include <array>       // for array
 #include <cmath>       // for roundf, INFINITY
@@ -13,6 +12,7 @@
 #include <vector>      // for vector, allocator, _Vector_iterator
 
 #include "containers/custom_vector.hpp" //
+#include "detours.hpp"                  // for DetourAttach, DetourTransactionBegin
 #include "entities_chars.hpp"           // for Player
 #include "entities_items.hpp"           // for ClimbableRope
 #include "entities_liquids.hpp"         // for Lava

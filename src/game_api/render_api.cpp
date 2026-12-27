@@ -1,6 +1,5 @@
 #include "render_api.hpp"
 
-#include "detours.hpp"  // for DetourAttach, DetourTransactionBegin
 #include <Windows.h>    // for MultiByteToWideChar, GetCurrentThread
 #include <array>        // for array
 #include <codecvt>      // for codecvt_utf8_utf16, ...
@@ -13,6 +12,7 @@
 #include <vector>       // for vector
 
 #include "entity.hpp"             // for Entity, EntityDB
+#include "detours.hpp"            // for DetourAttach, DetourTransactionBegin
 #include "game_api.hpp"           //
 #include "level_api.hpp"          // for ThemeInfo
 #include "logger.h"               // for DEBUG

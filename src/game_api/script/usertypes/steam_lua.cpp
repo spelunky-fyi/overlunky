@@ -1,8 +1,8 @@
 #include "steam_lua.hpp"
 
-#include "detours.hpp" // for DetourAttach, DetourTransactionBegin
 #include <sol/sol.hpp>
 
+#include "detours.hpp" // for DetourAttach, DetourTransactionBegin
 #include "memory.hpp"
 #include "steam_api.hpp"
 #include "vtable_hook.hpp" // for get_hook_function, register_hook_function
