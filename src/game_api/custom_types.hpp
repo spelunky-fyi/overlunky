@@ -4,6 +4,7 @@
 #include <map>         // for map
 #include <span>        // for span
 #include <string_view> // for string_view
+#include <vector>      // for vector
 
 #include "aliases.hpp" // for ENT_TYPE
 
