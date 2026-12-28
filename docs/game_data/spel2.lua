@@ -1198,7 +1198,7 @@ function get_sound(path_or_vanilla_sound) end
 ---be found with `get_event_by_id()` or using `create_fmod_guid_map()` and calling `FMODguidMap:get_event()`.
 ---The banks loading state can be queried using `CustomBank:get_loading_state()` which will return an `FMOD_LOADING_STATE`.
 ---@param path string
----@param flags FMODStudio::LoadBankFlags
+---@param flags FMOD_LOAD_BANK_FLAGS
 ---@return CustomBank?
 function load_bank(path, flags) end
 ---Gets an existing loaded bank if a file at the same path was already loaded
@@ -5578,24 +5578,24 @@ function CustomTheme:override(index, func_) end
     ---@field x number
     ---@field y number
 
----@class ParameterId
+---@class FMODParameterId
     ---@field data1 integer
     ---@field data2 integer
 
----@class ParameterDescription
+---@class FMODParameterDescription
     ---@field name string
-    ---@field id ParameterId
+    ---@field id FMODParameterId
     ---@field minimum number
     ---@field maximum number
     ---@field defaultvalue number
-    ---@field type integer
-    ---@field flags integer
+    ---@field type FMOD_PARAMETER_TYPE
+    ---@field flags FMOD_PARAMETER_FLAGS
 
 ---@class CustomBank
-    ---@field get_loading_state fun(self): FMODStudio::LoadingState?
+    ---@field get_loading_state fun(self): FMOD_LOADING_STATE?
     ---@field load_sample_data fun(self): boolean
     ---@field unload_sample_data fun(self): boolean
-    ---@field get_sample_loading_state fun(self): FMODStudio::LoadingState?
+    ---@field get_sample_loading_state fun(self): FMOD_LOADING_STATE?
     ---@field unload fun(self): boolean
     ---@field is_valid fun(self): boolean
 
@@ -5604,16 +5604,16 @@ function CustomTheme:override(index, func_) end
     ---@field release_all_instances fun(self): boolean
     ---@field load_sample_data fun(self): boolean
     ---@field unload_sample_data fun(self): boolean
-    ---@field get_sample_loading_state fun(self): FMODStudio::LoadingState?
+    ---@field get_sample_loading_state fun(self): FMOD_LOADING_STATE?
     ---@field get_parameter_description_count fun(self): integer?
-    ---@field get_parameter_description_by_name fun(self, name: string): FMODStudio::ParameterDescription?
-    ---@field get_parameter_description_by_index fun(self, index: integer): FMODStudio::ParameterDescription?
-    ---@field get_parameter_id_by_name fun(self, name: string): FMODStudio::ParameterId?
+    ---@field get_parameter_description_by_name fun(self, name: string): FMODParameterDescription?
+    ---@field get_parameter_description_by_index fun(self, index: integer): FMODParameterDescription?
+    ---@field get_parameter_id_by_name fun(self, name: string): FMODParameterId?
     ---@field is_valid fun(self): boolean
 
 ---@class CustomEventInstance
     ---@field start fun(self): boolean
-    ---@field get_playback_state fun(self): FMODStudio::PlaybackState?
+    ---@field get_playback_state fun(self): FMOD_PLAYBACK_STATE?
     ---@field set_pause fun(self, pause: boolean): boolean
     ---@field get_pause fun(self): boolean?
     ---@field key_off fun(self): boolean
@@ -5624,13 +5624,13 @@ function CustomTheme:override(index, func_) end
     ---@field set_volume fun(self, volume: number): boolean
     ---@field get_volume fun(self): number?
     ---@field get_parameter_by_name fun(self, name: string): number?
-    ---@field get_parameter_by_id fun(self, id: FMODStudio::ParameterId): number?
+    ---@field get_parameter_by_id fun(self, id: FMODParameterId): number?
     ---@field release fun(self): boolean
     ---@field is_valid fun(self): boolean
 local CustomEventInstance = nil
 ---@return boolean
 function CustomEventInstance:stop() end
----@param mode FMODStudio::StopMode
+---@param mode FMOD_STOP_MODE
 ---@return boolean
 function CustomEventInstance:stop(mode) end
 ---@param name string
@@ -5651,20 +5651,20 @@ function CustomEventInstance:set_parameter_by_name_with_label(name, label) end
 ---@param ignoreseekspeed boolean
 ---@return boolean
 function CustomEventInstance:set_parameter_by_name_with_label(name, label, ignoreseekspeed) end
----@param id FMODStudio::ParameterId
+---@param id FMODParameterId
 ---@param value number
 ---@return boolean
 function CustomEventInstance:set_parameter_by_id(id, value) end
----@param id FMODStudio::ParameterId
+---@param id FMODParameterId
 ---@param value number
 ---@param ignoreseekspeed boolean
 ---@return boolean
 function CustomEventInstance:set_parameter_by_id(id, value, ignoreseekspeed) end
----@param id FMODStudio::ParameterId
+---@param id FMODParameterId
 ---@param label string
 ---@return boolean
 function CustomEventInstance:set_parameter_by_id_with_label(id, label) end
----@param id FMODStudio::ParameterId
+---@param id FMODParameterId
 ---@param label string
 ---@param ignoreseekspeed boolean
 ---@return boolean

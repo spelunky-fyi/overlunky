@@ -410,6 +410,93 @@ Name | Data | Description
 [BOTTOM_LEFT](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FLOOR_SIDE.BOTTOM_LEFT) | FLOOR_SIDE::BOTTOM_LEFT | 
 [BOTTOM_RIGHT](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FLOOR_SIDE.BOTTOM_RIGHT) | FLOOR_SIDE::BOTTOM_RIGHT | 
 
+## FMOD_LOADING_STATE
+
+
+> Search script examples for [FMOD_LOADING_STATE](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_LOADING_STATE)
+
+The loading state of various FMOD Studio objects, such as banks and non-streaming sample data.
+
+Name | Data | Description
+---- | ---- | -----------
+[UNLOADING](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_LOADING_STATE.UNLOADING) | FMODStudio::LoadingState::Unloading | 
+[UNLOADED](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_LOADING_STATE.UNLOADED) | FMODStudio::LoadingState::Unloaded | 
+[LOADING](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_LOADING_STATE.LOADING) | FMODStudio::LoadingState::Loading | 
+[LOADED](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_LOADING_STATE.LOADED) | FMODStudio::LoadingState::Loaded | 
+[ERROR](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_LOADING_STATE.ERROR) | FMODStudio::LoadingState::Error | 
+
+## FMOD_LOAD_BANK_FLAGS
+
+
+> Search script examples for [FMOD_LOAD_BANK_FLAGS](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_LOAD_BANK_FLAGS)
+
+Parameter to `load_bank()`, used to control bank loading.
+
+Name | Data | Description
+---- | ---- | -----------
+[NORMAL](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_LOAD_BANK_FLAGS.NORMAL) | FMODStudio::LoadBankFlags::Normal | Standard behavior. The function will not return until the bank has finished loading.<br/>
+[NONBLOCKING](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_LOAD_BANK_FLAGS.NONBLOCKING) | FMODStudio::LoadBankFlags::Nonblocking | Loading occurs asynchronously rather than immediately. Minimal performance impact. Probably the flag you should use in most cases.<br/>
+[DECOMPRESS_SAMPLES](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_LOAD_BANK_FLAGS.DECOMPRESS_SAMPLES) | FMODStudio::LoadBankFlags::DecompressSamples | Force samples to decompress into memory when loaded, instead of staying compressed. Use NORMAL or NONBLOCKING instead.<br/>
+[UNENCRYPTED](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_LOAD_BANK_FLAGS.UNENCRYPTED) | FMODStudio::LoadBankFlags::Unencrypted | Ignore the encryption key specified by Studio::System::setAdvancedSettings when loading this bank. Use NORMAL or NONBLOCKING instead.<br/>
+
+## FMOD_PARAMETER_FLAGS
+
+
+> Search script examples for [FMOD_PARAMETER_FLAGS](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PARAMETER_FLAGS)
+
+FMOD Studio flags describing the behavior of a parameter.
+
+Name | Data | Description
+---- | ---- | -----------
+[READ_ONLY](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PARAMETER_FLAGS.READ_ONLY) | FMODStudio::ParameterFlags::ReadOnly | 
+[AUTOMATIC](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PARAMETER_FLAGS.AUTOMATIC) | FMODStudio::ParameterFlags::Automatic | 
+[GLOBAL](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PARAMETER_FLAGS.GLOBAL) | FMODStudio::ParameterFlags::Global | 
+
+## FMOD_PARAMETER_TYPE
+
+
+> Search script examples for [FMOD_PARAMETER_TYPE](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PARAMETER_TYPE)
+
+FMOD Studio event parameter types.
+
+Name | Data | Description
+---- | ---- | -----------
+[GAME_CONTROLLED](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PARAMETER_TYPE.GAME_CONTROLLED) | FMODStudio::ParameterType::GameControlled | 
+[AUTOMATIC_DISTANCE](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PARAMETER_TYPE.AUTOMATIC_DISTANCE) | FMODStudio::ParameterType::AutomaticDistance | 
+[AUTOMATIC_EVENT_CONE_ANGLE](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PARAMETER_TYPE.AUTOMATIC_EVENT_CONE_ANGLE) | FMODStudio::ParameterType::AutomaticEventConeAngle | 
+[AUTOMATIC_EVENT_ORIENTATION](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PARAMETER_TYPE.AUTOMATIC_EVENT_ORIENTATION) | FMODStudio::ParameterType::AutomaticEventOrientation | 
+[AUTOMATIC_DIRECTION](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PARAMETER_TYPE.AUTOMATIC_DIRECTION) | FMODStudio::ParameterType::AutomaticDirection | 
+[AUTOMATIC_ELEVATION](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PARAMETER_TYPE.AUTOMATIC_ELEVATION) | FMODStudio::ParameterType::AutomaticElevation | 
+[AUTOMATIC_LISTENER_ORIENTATION](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PARAMETER_TYPE.AUTOMATIC_LISTENER_ORIENTATION) | FMODStudio::ParameterType::AutomaticListenerOrientation | 
+[AUTOMATIC_SPEED](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PARAMETER_TYPE.AUTOMATIC_SPEED) | FMODStudio::ParameterType::AutomaticSpeed | 
+
+## FMOD_PLAYBACK_STATE
+
+
+> Search script examples for [FMOD_PLAYBACK_STATE](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PLAYBACK_STATE)
+
+The playback state of various FMOD Studio objects, used for `CustomEventInstance:get_playback_state()`.
+
+Name | Data | Description
+---- | ---- | -----------
+[PLAYING](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PLAYBACK_STATE.PLAYING) | FMODStudio::PlaybackState::Playing | 
+[STARTING](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PLAYBACK_STATE.STARTING) | FMODStudio::PlaybackState::Starting | 
+[STOPPED](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PLAYBACK_STATE.STOPPED) | FMODStudio::PlaybackState::Stopped | 
+[STOPPING](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PLAYBACK_STATE.STOPPING) | FMODStudio::PlaybackState::Stopping | 
+[SUSTAINING](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_PLAYBACK_STATE.SUSTAINING) | FMODStudio::PlaybackState::Sustaining | 
+
+## FMOD_STOP_MODE
+
+
+> Search script examples for [FMOD_STOP_MODE](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_STOP_MODE)
+
+Stop modes for an event instance.
+
+Name | Data | Description
+---- | ---- | -----------
+[ALLOW_FADE_OUT](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_STOP_MODE.ALLOW_FADE_OUT) | FMODStudio::StopMode::AllowFadeOut | Allow the events AHDSR modulators to complete their release, and DSP effect tails to play out.<br/>
+[IMMEDIATE](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=FMOD_STOP_MODE.IMMEDIATE) | FMODStudio::StopMode::Immediate | Stops the event instance immediately.<br/>
+
 ## GAMEPAD
 
 

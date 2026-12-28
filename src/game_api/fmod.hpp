@@ -469,12 +469,12 @@ struct ParameterId
 struct ParameterDescription
 {
     const char* name;
-    ParameterId id;
+    FMODStudio::ParameterId id;
     float minimum;
     float maximum;
     float defaultvalue;
-    ParameterType type;
-    ParameterFlags flags;
+    FMODStudio::ParameterType type;
+    FMODStudio::ParameterFlags flags;
     FMOD_GUID guid;
 };
 
