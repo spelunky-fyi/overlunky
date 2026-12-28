@@ -4,7 +4,6 @@
 #include <array>       // for array
 #include <cmath>       // for roundf, INFINITY
 #include <cstddef>     // for size_t
-#include <detours.h>   // for DetourAttach, DetourTransactionBegin
 #include <functional>  // for function, _Func_impl_no_alloc<>::_M...
 #include <new>         // for operator new
 #include <optional>    // for optional
@@ -13,6 +12,7 @@
 #include <vector>      // for vector, allocator, _Vector_iterator
 
 #include "containers/custom_vector.hpp" //
+#include "detours.hpp"                  // for DetourAttach, DetourTransactionBegin
 #include "entities_chars.hpp"           // for Player
 #include "entities_items.hpp"           // for ClimbableRope
 #include "entities_liquids.hpp"         // for Lava

@@ -4,7 +4,6 @@
 #include <array>            // for array
 #include <cmath>            // for round, pow, sqrt
 #include <cstring>          // for size_t, memcpy
-#include <detours.h>        // for DetourAttach, DetourTransactionBegin
 #include <fmt/format.h>     // for check_format_string, format, vformat
 #include <initializer_list> // for initializer_list
 #include <iosfwd>           // for ofstream
@@ -24,6 +23,7 @@
 #include "bucket.hpp"
 #include "containers/custom_vector.hpp" //
 #include "custom_types.hpp"             // for get_custom_entity_types, CUSTOM_TYPE
+#include "detours.hpp"                  // for DetourAttach, DetourTransactionBegin
 #include "entities_chars.hpp"           // for Player (ptr only), PowerupCapable
 #include "entities_floors.hpp"          // for ExitDoor, Door
 #include "entities_items.hpp"           // for StretchChain, PunishBall, Container

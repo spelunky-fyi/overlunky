@@ -3,6 +3,7 @@
 #include <cstddef>     // for size_t
 #include <cstdint>     // for uint32_t, uint8_t, int32_t
 #include <span>        // for span
+#include <stdexcept>   // for out_of_range
 #include <string_view> // for string_view
 
 #include "aliases.hpp"       // for ENT_TYPE

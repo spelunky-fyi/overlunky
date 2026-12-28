@@ -3,7 +3,6 @@
 #include <backends/imgui_impl_dx11.h>
 #include <backends/imgui_impl_win32.h>
 #include <d3d11.h>
-#include <detours.h>
 #include <imgui.h>
 #include <imgui_internal.h>
 
@@ -13,6 +12,7 @@
 #include <utility>
 
 #include "bucket.hpp"
+#include "detours.hpp"
 #include "logger.h"
 #include "script/lua_backend.hpp"
 #include "search.hpp"

@@ -2,13 +2,14 @@
 
 #include <atomic>
 #include <chrono>
+#include <filesystem>
 #include <string>
 #include <string_view>
 
-#include <detours.h>
-
 #include "color.hpp"                     // for Color
 #include "containers/game_allocator.hpp" // game_malloc
+#include "detours.hpp"                   // for DetourTransactionBegin, ...
+#include "logger.h"                      // for DEBUG
 #include "render_api.hpp"                // for RenderAPI
 #include "search.hpp"                    // for get_address
 #include "util.hpp"                      // for OnScopeExit

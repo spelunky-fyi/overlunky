@@ -1,5 +1,7 @@
 #include "bucket_lua.hpp"
 
+#include <sol/state.hpp>
+
 #include "bucket.hpp"
 
 namespace NBucket

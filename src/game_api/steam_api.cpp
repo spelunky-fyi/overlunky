@@ -1,13 +1,13 @@
 #include "steam_api.hpp"
 
-#include <array>     // for array, _Array_const_iterator
-#include <detours.h> // for DetourAttach, DetourTransactionBegin
+#include <array> // for array, _Array_const_iterator
 
-#include "memory.hpp" // for vtable_find
-#include "script/events.hpp"
-#include "search.hpp" // for get_address
-#include "strings.hpp"
-#include "vtable_hook.hpp" // for get_hook_function, register_hook_function
+#include "detours.hpp"       // for DetourAttach, DetourTransactionBegin
+#include "memory.hpp"        // for vtable_find
+#include "script/events.hpp" //
+#include "search.hpp"        // for get_address
+#include "strings.hpp"       //
+#include "vtable_hook.hpp"   // for get_hook_function, register_hook_function
 
 class ISteamUserStats;
 

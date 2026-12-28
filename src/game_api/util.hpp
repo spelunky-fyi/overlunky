@@ -3,6 +3,8 @@
 #include <mutex>       // for recursive_mutex
 #include <type_traits> // for true_type, is_invocable_r_v
 
+#include <sol/optional.hpp> // or sol::optional
+
 template <class CallableT, class Signature>
 requires(std::is_function_v<Signature>)
 struct is_invocable_as : std::false_type

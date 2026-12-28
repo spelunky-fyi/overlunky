@@ -14,9 +14,8 @@
 #include <fmt/format.h>  // for format_error
 #include <functional>    // for _Func_impl_no_all...
 #include <imgui.h>       // for GetIO, ImVec4
-#include <lauxlib.h>     // for luaL_error
 #include <list>          // for _List_const_iterator
-#include <lua.h>         // for lua_Debug, lua_State
+#include <lua.hpp>       // for lua_Debug, lua_State
 #include <map>           // for map, map<>::mappe...
 #include <new>           // for operator new
 #include <optional>      // for nullopt, optional
@@ -28,6 +27,7 @@
 #include <unordered_set> // for unordered_set
 #include <utility>       // for min, max, pair, get
 #include <vector>        // for vector, _Vector_i...
+#include <windows.h>     // for LARGE_INTEGER
 
 #include "aliases.hpp"                             // for CallbackId, ENT_TYPE
 #include "color.hpp"                               // for Color

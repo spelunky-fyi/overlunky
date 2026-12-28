@@ -2,7 +2,6 @@
 
 #include <Windows.h>             // for GetModuleHandleA, GetProcAddress
 #include <chrono>                // for chrono
-#include <detours.h>             // for DetourAttach, DetourTransactionBegin
 #include <new>                   // for operator new
 #include <sockpp/inet_address.h> // for inet_address
 #include <sockpp/udp_socket.h>   // for udp_socket
@@ -12,6 +11,9 @@
 #include <wininet.h>             // for InternetCloseHandle, InternetOpenA, InternetG...
 #include <winsock2.h>            // for sockaddr_in, SOCKET
 #include <ws2tcpip.h>            // for inet_ntop
+
+#include "detours.hpp" // for DetourAttach, DetourTransactionBegin
+#include "logger.h"    // for DEBUG, ByteStr
 
 #pragma comment(lib, "wininet.lib")
 

@@ -3,7 +3,10 @@
 #include <algorithm>   // for transform
 #include <cctype>      // for toupper
 #include <functional>  // for function, _Func_impl_no_alloc<>::_Mybase
+#include <iomanip>     // for setw, ...
+#include <ios>         // for uppercase, hex, ...
 #include <new>         // for operator new
+#include <sstream>     // for wstringstream
 #include <type_traits> // for move
 #include <utility>     // for find_if, min
 #include <vector>      // for vector, _Vector_iterator, allocator, era...

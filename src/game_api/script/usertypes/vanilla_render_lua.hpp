@@ -3,6 +3,7 @@
 #include <cstdint> // for uint8_t, uint32_t
 #include <string>  // for string
 #include <utility> // for pair
+#include <vector>  // for vector
 
 #include "aliases.hpp" // for TEXTURE, WORLD_SHADER
 #include "color.hpp"   // for Color

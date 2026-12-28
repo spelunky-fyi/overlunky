@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>    // for array
 #include <cstddef>  // for size_t
 #include <cstdint>  // for int64_t, uint64_t
 #include <limits>   // for numeric_limits

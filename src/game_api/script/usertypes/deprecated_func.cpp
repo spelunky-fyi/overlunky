@@ -1,9 +1,9 @@
 #include "deprecated_func.hpp"
 
-#include <WinBase.h>
 #include <cstdint>     // for int64_t
 #include <sol/sol.hpp> //
 #include <vector>      // for vector
+#include <windows.h>
 
 #include "aliases.hpp"                    // for CallbackId
 #include "drops.hpp"                      // for replace_drop_by_name

@@ -1,13 +1,16 @@
 #include "movable_behavior.hpp"
 
-#include <detours.h> // for DetourTransactionBegin, DetourUpdateThread, ...
-#include <list>      // for _List_iterator, _List_const_ite...
-#include <map>       // for _Tree_iterator, _Tree_const_ite...
-#include <string>    // for operator""sv
-#include <utility>   // for min, max, pair
+#include <windows.h>
+
+#include <list>    // for _List_iterator, _List_const_ite...
+#include <map>     // for _Tree_iterator, _Tree_const_ite...
+#include <string>  // for operator""sv
+#include <utility> // for min, max, pair
 
 #include "containers/custom_map.hpp" // for custom_map
 #include "containers/custom_set.hpp" // for custom_set
+#include "detours.hpp"               // for DetourTransactionBegin, DetourUpdateThread, ...
+#include "logger.h"                  // for DEBUG
 #include "memory.hpp"                // for Memory
 #include "movable.hpp"               // for Movable
 #include "search.hpp"                // for get_address

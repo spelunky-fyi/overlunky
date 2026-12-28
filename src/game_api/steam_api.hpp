@@ -1,5 +1,9 @@
 #pragma once
 
+#include <array>
+#include <cstdint>
+#include <string_view>
+
 using FEAT = uint8_t;
 
 constexpr std::array g_AchievementNames = {
