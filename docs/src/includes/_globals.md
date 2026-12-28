@@ -412,7 +412,7 @@ Get the rva for a pattern name, used for debugging.
 
 > Search script examples for [get_virtual_rva](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_virtual_rva)
 
-#### string get_virtual_rva(VTABLE_OFFSET offset, int index)
+#### string get_virtual_rva(int offset, int index)
 
 Get the rva for a vtable offset and index, used for debugging.
 
@@ -2008,7 +2008,7 @@ List files in directory relative to the script root. Returns table of file/direc
 
 > Search script examples for [load_bank](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=load_bank)
 
-#### optional&lt;[CustomBank](#CustomBank)&gt; load_bank(string path, FMODStudio::LoadBankFlags flags)
+#### optional&lt;[CustomBank](#CustomBank)&gt; load_bank(string path, [FMOD_LOAD_BANK_FLAGS](#FMOD_LOAD_BANK_FLAGS) flags)
 
 Loads a bank from disk relative to this script, ownership might be shared with other code that loads the same file.
 Returns nil if the file can't be found. Loading a bank file will load the banks metadata, but not non-streaming

@@ -18,8 +18,6 @@ replace_table = {
     "size_t": "integer",
     "in_port_t": "integer",
     "ImU32": "integer",
-    "ParameterType": "integer",
-    "ParameterFlags": "integer",
     "vector": "Array",
     "array": "Array",
     "unordered_map": "table",
@@ -30,6 +28,13 @@ replace_table = {
     "char16_t*": "string",
     "string_view": "string",
     "std::pair": "tuple",
+    "FMODStudio::": "FMOD",
+    "FMODLoadBankFlags": "FMOD_LOAD_BANK_FLAGS",
+    "FMODLoadingState": "FMOD_LOADING_STATE",
+    "FMODStopMode": "FMOD_STOP_MODE",
+    "FMODPlaybackState": "FMOD_PLAYBACK_STATE",
+    "FMODParameterType": "FMOD_PARAMETER_TYPE",
+    "FMODParameterFlags": "FMOD_PARAMETER_FLAGS",
     "std::": "",
     "sol::": "",
     "unsigned": "",
@@ -89,15 +94,13 @@ def replace_all(text):
             else:
                 break
 
-    for repl, wth in replace_table.items():
-        pos = text.find(repl)
-        br2 = text.find("`", pos + len(repl))
-        br1 = text.rfind("`", 0, pos)
-        if pos > 0 and br1 >= 0 and br2 > 0:
-            continue
-        text = text.replace(repl, wth)
 
-    return text
+    parts = text.split("`")
+    for i in range(0, len(parts), 2):
+        for repl, wth in replace_table.items():
+            parts[i] = parts[i].replace(repl, wth)
+
+    return "`".join(parts)
 
 
 ps.configure_parse(replace_all, "emmy_lua.pickle")

@@ -12,14 +12,12 @@ if not os.path.exists("src/includes"):
 replace_table = ps.replace_table
 
 def replace_all(text):
-    for repl, wth in replace_table.items():
-        pos = text.find(repl)
-        br2 = text.find("`", pos + len(repl))
-        br1 = text.rfind("`", 0, pos)
-        if pos > 0 and br1 >= 0 and br2 > 0:
-            continue
-        text = text.replace(repl, wth)
-    return text
+    parts = text.split("`")
+    for i in range(0, len(parts), 2):
+        for repl, wth in replace_table.items():
+            parts[i] = parts[i].replace(repl, wth)
+
+    return "`".join(parts)
 
 ps.configure_parse(replace_all, "slate.pickle")
 ps.run_parse()

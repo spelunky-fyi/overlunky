@@ -679,10 +679,10 @@ control the loading state of non-streaming sample data for individual events wit
 
 Type | Name | Description
 ---- | ---- | -----------
-optional&lt;FMODStudio::LoadingState&gt; | [get_loading_state()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_loading_state) | 
+optional&lt;[FMOD_LOADING_STATE](#FMOD_LOADING_STATE)&gt; | [get_loading_state()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_loading_state) | 
 bool | [load_sample_data()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=load_sample_data) | 
 bool | [unload_sample_data()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=unload_sample_data) | 
-optional&lt;FMODStudio::LoadingState&gt; | [get_sample_loading_state()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_sample_loading_state) | 
+optional&lt;[FMOD_LOADING_STATE](#FMOD_LOADING_STATE)&gt; | [get_sample_loading_state()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_sample_loading_state) | 
 bool | [unload()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=unload) | 
 bool | [is_valid()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=is_valid) | 
 
@@ -699,11 +699,11 @@ Type | Name | Description
 bool | [release_all_instances()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=release_all_instances) | 
 bool | [load_sample_data()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=load_sample_data) | 
 bool | [unload_sample_data()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=unload_sample_data) | 
-optional&lt;FMODStudio::LoadingState&gt; | [get_sample_loading_state()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_sample_loading_state) | 
+optional&lt;[FMOD_LOADING_STATE](#FMOD_LOADING_STATE)&gt; | [get_sample_loading_state()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_sample_loading_state) | 
 optional&lt;int&gt; | [get_parameter_description_count()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_parameter_description_count) | 
-optional&lt;FMODStudio::[ParameterDescription](#ParameterDescription)&gt; | [get_parameter_description_by_name(string name)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_parameter_description_by_name) | 
-optional&lt;FMODStudio::[ParameterDescription](#ParameterDescription)&gt; | [get_parameter_description_by_index(int index)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_parameter_description_by_index) | 
-optional&lt;FMODStudio::[ParameterId](#ParameterId)&gt; | [get_parameter_id_by_name(string name)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_parameter_id_by_name) | 
+optional&lt;[FMODParameterDescription](#FMODParameterDescription)&gt; | [get_parameter_description_by_name(string name)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_parameter_description_by_name) | 
+optional&lt;[FMODParameterDescription](#FMODParameterDescription)&gt; | [get_parameter_description_by_index(int index)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_parameter_description_by_index) | 
+optional&lt;[FMODParameterId](#FMODParameterId)&gt; | [get_parameter_id_by_name(string name)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_parameter_id_by_name) | 
 bool | [is_valid()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=is_valid) | 
 
 ### CustomEventInstance
@@ -718,8 +718,8 @@ Type | Name | Description
 ---- | ---- | -----------
 bool | [start()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=start) | 
 bool | [stop()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=stop) | 
-bool | [stop(FMODStudio::StopMode mode)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=stop) | 
-optional&lt;FMODStudio::PlaybackState&gt; | [get_playback_state()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_playback_state) | 
+bool | [stop(FMOD_STOP_MODE mode)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=stop) | 
+optional&lt;[FMOD_PLAYBACK_STATE](#FMOD_PLAYBACK_STATE)&gt; | [get_playback_state()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_playback_state) | 
 bool | [set_pause(bool pause)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_pause) | 
 optional&lt;bool&gt; | [get_pause()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_pause) | 
 bool | [key_off()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=key_off) | 
@@ -734,11 +734,11 @@ bool | [set_parameter_by_name(string name, float value)](https://github.com/spel
 bool | [set_parameter_by_name(string name, float value, bool ignoreseekspeed)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_parameter_by_name) | 
 bool | [set_parameter_by_name_with_label(string name, string label)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_parameter_by_name_with_label) | 
 bool | [set_parameter_by_name_with_label(string name, string label, bool ignoreseekspeed)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_parameter_by_name_with_label) | 
-optional&lt;float&gt; | [get_parameter_by_id(FMODStudio::ParameterId id)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_parameter_by_id) | 
-bool | [set_parameter_by_id(FMODStudio::ParameterId id, float value)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_parameter_by_id) | 
-bool | [set_parameter_by_id(FMODStudio::ParameterId id, float value, bool ignoreseekspeed)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_parameter_by_id) | 
-bool | [set_parameter_by_id_with_label(FMODStudio::ParameterId id, string label)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_parameter_by_id_with_label) | 
-bool | [set_parameter_by_id_with_label(FMODStudio::ParameterId id, string label, bool ignoreseekspeed)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_parameter_by_id_with_label) | 
+optional&lt;float&gt; | [get_parameter_by_id(FMODParameterId id)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_parameter_by_id) | 
+bool | [set_parameter_by_id(FMODParameterId id, float value)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_parameter_by_id) | 
+bool | [set_parameter_by_id(FMODParameterId id, float value, bool ignoreseekspeed)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_parameter_by_id) | 
+bool | [set_parameter_by_id_with_label(FMODParameterId id, string label)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_parameter_by_id_with_label) | 
+bool | [set_parameter_by_id_with_label(FMODParameterId id, string label, bool ignoreseekspeed)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_parameter_by_id_with_label) | 
 bool | [release()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=release) | 
 bool | [is_valid()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=is_valid) | 
 
@@ -747,6 +747,44 @@ bool | [is_valid()](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=is_
 
 Type | Name | Description
 ---- | ---- | -----------
+
+### FMODParameterDescription
+
+FMOD Studio descriptor for an event parameter. The descriptor
+includes metadata about the event parameter including
+name, behavior flags, parameter type, and information about
+the default, minimum, and maximum values for the event
+parameter. It also contains the event parameter identifier
+which can be useful if you need to update the value of the
+event parameter at a high frequency.
+
+Type | Name | Description
+---- | ---- | -----------
+string | [name](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=name) | 
+[FMODParameterId](#FMODParameterId) | [id](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=id) | 
+float | [minimum](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=minimum) | 
+float | [maximum](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=maximum) | 
+float | [defaultvalue](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=defaultvalue) | 
+[FMOD_PARAMETER_TYPE](#FMOD_PARAMETER_TYPE) | [type](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=type) | 
+[FMOD_PARAMETER_FLAGS](#FMOD_PARAMETER_FLAGS) | [flags](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=flags) | 
+
+### FMODParameterId
+
+FMOD Studio event parameter identifier. Can be retrieved with
+`CustomEventDescription:get_parameter_description_by_name().id`, or
+directly by using `CustomEventDescription:get_parameter_id_by_name()`.
+Can be used with `CustomEventInstance:set_parameter_by_id()`,
+`CustomEventInstance:set_parameter_by_id_with_label()`, and
+`CustomEventInstance:get_parameter_by_id()`. This is useful
+if you need to get or update an event parameter at a high
+frequency, since setting and getting parameters by ID do
+not require FMOD to perform a name to ID lookup internally
+like FMOD does when setting or getting parameters by name.
+
+Type | Name | Description
+---- | ---- | -----------
+int | [data1](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=data1) | 
+int | [data2](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=data2) | 
 
 ### FMODguidMap
 
@@ -958,44 +996,6 @@ optional&lt;int&gt; | [random(int i)](https://github.com/spelunky-fyi/overlunky/
 int | [random(int min, int max)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=random) | Drop-in replacement for `math.random(min, max)`
 tuple&lt;int, int&gt; | [get_pair(PRNG_CLASS type)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_pair) | 
 nil | [set_pair(PRNG_CLASS type, int first, int second)](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=set_pair) | 
-
-### ParameterDescription
-
-FMOD Studio descriptor for an event parameter. The descriptor
-includes metadata about the event parameter including
-name, behavior flags, parameter type, and information about
-the default, minimum, and maximum values for the event
-parameter. It also contains the event parameter identifier
-which can be useful if you need to update the value of the
-event parameter at a high frequency.
-
-Type | Name | Description
----- | ---- | -----------
-string | [name](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=name) | 
-[ParameterId](#ParameterId) | [id](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=id) | 
-float | [minimum](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=minimum) | 
-float | [maximum](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=maximum) | 
-float | [defaultvalue](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=defaultvalue) | 
-int | [type](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=type) | 
-int | [flags](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=flags) | 
-
-### ParameterId
-
-FMOD Studio event parameter identifier. Can be retrieved with
-`CustomEventDescription:get_parameter_description_by_name().id`, or
-directly by using `CustomEventDescription:get_parameter_id_by_name()`.
-Can be used with `CustomEventInstance:set_parameter_by_id()`,
-`CustomEventInstance:set_parameter_by_id_with_label()`, and
-`CustomEventInstance:get_parameter_by_id()`. This is useful
-if you need to get or update an event parameter at a high
-frequency, since setting and getting parameters by ID do
-not require FMOD to perform a name to ID lookup internally
-like FMOD does when setting or getting parameters by name.
-
-Type | Name | Description
----- | ---- | -----------
-int | [data1](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=data1) | 
-int | [data2](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=data2) | 
 
 ### PauseAPI
 

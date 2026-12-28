@@ -27,8 +27,6 @@ replace_table = {
     "in_port_t": "int",
     "ssize_t": "int",
     "size_t": "int",
-    "ParameterType": "int",
-    "ParameterFlags": "int",
     "char*": "string",
     "wstring": "string",
     "u16string": "string",
@@ -57,6 +55,13 @@ replace_table = {
     "sol::object": "any",
     "BucketItem": "any",
     "ENTITY_MASK": "MASK",
+    "FMODStudio::": "FMOD",
+    "FMODLoadBankFlags": "FMOD_LOAD_BANK_FLAGS",
+    "FMODLoadingState": "FMOD_LOADING_STATE",
+    "FMODStopMode": "FMOD_STOP_MODE",
+    "FMODPlaybackState": "FMOD_PLAYBACK_STATE",
+    "FMODParameterType": "FMOD_PARAMETER_TYPE",
+    "FMODParameterFlags": "FMOD_PARAMETER_FLAGS",
     # removers
     ", identity_hasher<>": "",
     "std::": "",
@@ -1026,17 +1031,31 @@ def run_parse():
     for file in api_files:
         comment = []
         with open(file, "r", encoding="utf-8") as f:
-            for line in f:
+            while True:
+                line = f.readline()
+                if not line:
+                    break
                 clean_line = line.rstrip("\r\n ")
-                m = re.findall(r"new_usertype\<(.*?)\>", clean_line)
+                m = re.search(r'new_usertype<.*?>\("([^"]+)"', clean_line)
+                usertype_name = ""
                 if m:
-                    type = m[0]
+                    usertype_name = m.group(1)
+                elif "new_usertype" in clean_line:
+                    # get the name from next line
+                    while True:
+                        line = f.readline()
+                        if not line or line.strip():
+                            break
+                    usertype_name = line.strip('", \r\n')
+
+                if usertype_name and comment:
                     type_to_mod = next(
-                        (item for item in types if item["name"] == type), dict()
+                        (item for item in types if item["name"] == usertype_name), dict()
                     )
                     if type_to_mod:
                         type_to_mod["comment"] = comment
                     comment = []
+
                 if clean_line == "":
                     comment = []
                 c = re.search(r"/// ?(.*)$", clean_line)
