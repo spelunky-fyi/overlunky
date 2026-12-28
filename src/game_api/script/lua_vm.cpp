@@ -957,8 +957,8 @@ end
     { return fmt::format("{:X}", get_address(address_name) - Memory::get().at_exe(0)); };
 
     /// Get the rva for a vtable offset and index, used for debugging.
-    lua["get_virtual_rva"] = [](VTABLE_OFFSET offset, uint32_t index) -> std::string
-    { return fmt::format("{:X}", get_virtual_function_address(offset, index)); };
+    lua["get_virtual_rva"] = [](uint32_t offset, uint32_t index) -> std::string
+    { return fmt::format("{:X}", get_virtual_function_address((VTABLE_OFFSET)offset, index)); };
 
     /// Get memory address from a lua object
     lua["get_address"] = [&lua]([[maybe_unused]] sol::object o)

@@ -522,7 +522,7 @@ function set_adventure_seed(first, second) end
 ---@return string
 function get_rva(address_name) end
 ---Get the rva for a vtable offset and index, used for debugging.
----@param offset VTABLE_OFFSET
+---@param offset integer
 ---@param index integer
 ---@return string
 function get_virtual_rva(offset, index) end

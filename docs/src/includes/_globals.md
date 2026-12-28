@@ -412,7 +412,7 @@ Get the rva for a pattern name, used for debugging.
 
 > Search script examples for [get_virtual_rva](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=get_virtual_rva)
 
-#### string get_virtual_rva(VTABLE_OFFSET offset, int index)
+#### string get_virtual_rva(int offset, int index)
 
 Get the rva for a vtable offset and index, used for debugging.
 
