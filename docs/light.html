@@ -1852,6 +1852,12 @@
                             <a href="#CutsceneBehavior" class="toc-h3 toc-link" data-title="CutsceneBehavior">CutsceneBehavior</a>
                           </li>
                           <li>
+                            <a href="#FMODParameterDescription" class="toc-h3 toc-link" data-title="FMODParameterDescription">FMODParameterDescription</a>
+                          </li>
+                          <li>
+                            <a href="#FMODParameterId" class="toc-h3 toc-link" data-title="FMODParameterId">FMODParameterId</a>
+                          </li>
+                          <li>
                             <a href="#FMODguidMap" class="toc-h3 toc-link" data-title="FMODguidMap">FMODguidMap</a>
                           </li>
                           <li>
@@ -1892,12 +1898,6 @@
                           </li>
                           <li>
                             <a href="#PRNG" class="toc-h3 toc-link" data-title="PRNG">PRNG</a>
-                          </li>
-                          <li>
-                            <a href="#ParameterDescription" class="toc-h3 toc-link" data-title="ParameterDescription">ParameterDescription</a>
-                          </li>
-                          <li>
-                            <a href="#ParameterId" class="toc-h3 toc-link" data-title="ParameterId">ParameterId</a>
                           </li>
                           <li>
                             <a href="#PauseAPI" class="toc-h3 toc-link" data-title="PauseAPI">PauseAPI</a>
@@ -3804,6 +3804,24 @@
                     <a href="#FLOOR_SIDE" class="toc-h2 toc-link" data-title="FLOOR_SIDE">FLOOR_SIDE</a>
                   </li>
                   <li>
+                    <a href="#FMOD_LOADING_STATE" class="toc-h2 toc-link" data-title="FMOD_LOADING_STATE">FMOD_LOADING_STATE</a>
+                  </li>
+                  <li>
+                    <a href="#FMOD_LOAD_BANK_FLAGS" class="toc-h2 toc-link" data-title="FMOD_LOAD_BANK_FLAGS">FMOD_LOAD_BANK_FLAGS</a>
+                  </li>
+                  <li>
+                    <a href="#FMOD_PARAMETER_FLAGS" class="toc-h2 toc-link" data-title="FMOD_PARAMETER_FLAGS">FMOD_PARAMETER_FLAGS</a>
+                  </li>
+                  <li>
+                    <a href="#FMOD_PARAMETER_TYPE" class="toc-h2 toc-link" data-title="FMOD_PARAMETER_TYPE">FMOD_PARAMETER_TYPE</a>
+                  </li>
+                  <li>
+                    <a href="#FMOD_PLAYBACK_STATE" class="toc-h2 toc-link" data-title="FMOD_PLAYBACK_STATE">FMOD_PLAYBACK_STATE</a>
+                  </li>
+                  <li>
+                    <a href="#FMOD_STOP_MODE" class="toc-h2 toc-link" data-title="FMOD_STOP_MODE">FMOD_STOP_MODE</a>
+                  </li>
+                  <li>
                     <a href="#GAMEPAD" class="toc-h2 toc-link" data-title="GAMEPAD">GAMEPAD</a>
                   </li>
                   <li>
@@ -4558,7 +4576,7 @@ If you set such a callback and then play the same sound yourself you have to wai
 <blockquote>
 <p>Search script examples for <a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=get_virtual_rva">get_virtual_rva</a></p>
 </blockquote>
-<h4 id='string-get_virtual_rva-VTABLE_OFFSET-offset-int-index'>string get_virtual_rva(VTABLE_OFFSET offset, int index)</h4>
+<h4 id='string-get_virtual_rva-int-offset-int-index'>string get_virtual_rva(int offset, int index)</h4>
 <p>Get the rva for a vtable offset and index, used for debugging.</p>
 <h3 id='raise'>raise</h3>
 <blockquote>
@@ -5639,7 +5657,7 @@ runs it and only the user gets to make that call for an unsafe one. Returns:</p>
 <blockquote>
 <p>Search script examples for <a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=load_bank">load_bank</a></p>
 </blockquote>
-<h4 id='optional-lt-CustomBank-gt-load_bank-string-path-FMODStudio-LoadBankFlags-flags'>optional&lt;<a href="#CustomBank">CustomBank</a>&gt; load_bank(string path, FMODStudio::LoadBankFlags flags)</h4>
+<h4 id='optional-lt-CustomBank-gt-load_bank-string-path-FMOD_LOAD_BANK_FLAGS-flags'>optional&lt;<a href="#CustomBank">CustomBank</a>&gt; load_bank(string path, <a href="#FMOD_LOAD_BANK_FLAGS">FMOD_LOAD_BANK_FLAGS</a> flags)</h4>
 <p>Loads a bank from disk relative to this script, ownership might be shared with other code that loads the same file.
 Returns nil if the file can&#39;t be found. Loading a bank file will load the banks metadata, but not non-streaming
 sample data. Once a bank has finished loading, all metadata can be accessed meaning that event descriptions can
@@ -9724,7 +9742,7 @@ control the loading state of non-streaming sample data for individual events wit
 </tr>
 </thead><tbody>
 <tr>
-<td>optional&lt;FMODStudio::LoadingState&gt;</td>
+<td>optional&lt;<a href="#FMOD_LOADING_STATE">FMOD_LOADING_STATE</a>&gt;</td>
 <td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=get_loading_state">get_loading_state()</a></td>
 <td></td>
 </tr>
@@ -9739,7 +9757,7 @@ control the loading state of non-streaming sample data for individual events wit
 <td></td>
 </tr>
 <tr>
-<td>optional&lt;FMODStudio::LoadingState&gt;</td>
+<td>optional&lt;<a href="#FMOD_LOADING_STATE">FMOD_LOADING_STATE</a>&gt;</td>
 <td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=get_sample_loading_state">get_sample_loading_state()</a></td>
 <td></td>
 </tr>
@@ -9788,7 +9806,7 @@ IDs using <code>CustomEventDescription:get_parameter_description_by_name()</code
 <td></td>
 </tr>
 <tr>
-<td>optional&lt;FMODStudio::LoadingState&gt;</td>
+<td>optional&lt;<a href="#FMOD_LOADING_STATE">FMOD_LOADING_STATE</a>&gt;</td>
 <td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=get_sample_loading_state">get_sample_loading_state()</a></td>
 <td></td>
 </tr>
@@ -9798,17 +9816,17 @@ IDs using <code>CustomEventDescription:get_parameter_description_by_name()</code
 <td></td>
 </tr>
 <tr>
-<td>optional&lt;FMODStudio::<a href="#ParameterDescription">ParameterDescription</a>&gt;</td>
+<td>optional&lt;<a href="#FMODParameterDescription">FMODParameterDescription</a>&gt;</td>
 <td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=get_parameter_description_by_name">get_parameter_description_by_name(string name)</a></td>
 <td></td>
 </tr>
 <tr>
-<td>optional&lt;FMODStudio::<a href="#ParameterDescription">ParameterDescription</a>&gt;</td>
+<td>optional&lt;<a href="#FMODParameterDescription">FMODParameterDescription</a>&gt;</td>
 <td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=get_parameter_description_by_index">get_parameter_description_by_index(int index)</a></td>
 <td></td>
 </tr>
 <tr>
-<td>optional&lt;FMODStudio::<a href="#ParameterId">ParameterId</a>&gt;</td>
+<td>optional&lt;<a href="#FMODParameterId">FMODParameterId</a>&gt;</td>
 <td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=get_parameter_id_by_name">get_parameter_id_by_name(string name)</a></td>
 <td></td>
 </tr>
@@ -9844,11 +9862,11 @@ unless you want to play the event instance multiple times or explicitly start an
 </tr>
 <tr>
 <td>bool</td>
-<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=stop">stop(FMODStudio::StopMode mode)</a></td>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=stop">stop(FMOD_STOP_MODE mode)</a></td>
 <td></td>
 </tr>
 <tr>
-<td>optional&lt;FMODStudio::PlaybackState&gt;</td>
+<td>optional&lt;<a href="#FMOD_PLAYBACK_STATE">FMOD_PLAYBACK_STATE</a>&gt;</td>
 <td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=get_playback_state">get_playback_state()</a></td>
 <td></td>
 </tr>
@@ -9924,27 +9942,27 @@ unless you want to play the event instance multiple times or explicitly start an
 </tr>
 <tr>
 <td>optional&lt;float&gt;</td>
-<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=get_parameter_by_id">get_parameter_by_id(FMODStudio::ParameterId id)</a></td>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=get_parameter_by_id">get_parameter_by_id(FMODParameterId id)</a></td>
 <td></td>
 </tr>
 <tr>
 <td>bool</td>
-<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=set_parameter_by_id">set_parameter_by_id(FMODStudio::ParameterId id, float value)</a></td>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=set_parameter_by_id">set_parameter_by_id(FMODParameterId id, float value)</a></td>
 <td></td>
 </tr>
 <tr>
 <td>bool</td>
-<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=set_parameter_by_id">set_parameter_by_id(FMODStudio::ParameterId id, float value, bool ignoreseekspeed)</a></td>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=set_parameter_by_id">set_parameter_by_id(FMODParameterId id, float value, bool ignoreseekspeed)</a></td>
 <td></td>
 </tr>
 <tr>
 <td>bool</td>
-<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=set_parameter_by_id_with_label">set_parameter_by_id_with_label(FMODStudio::ParameterId id, string label)</a></td>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=set_parameter_by_id_with_label">set_parameter_by_id_with_label(FMODParameterId id, string label)</a></td>
 <td></td>
 </tr>
 <tr>
 <td>bool</td>
-<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=set_parameter_by_id_with_label">set_parameter_by_id_with_label(FMODStudio::ParameterId id, string label, bool ignoreseekspeed)</a></td>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=set_parameter_by_id_with_label">set_parameter_by_id_with_label(FMODParameterId id, string label, bool ignoreseekspeed)</a></td>
 <td></td>
 </tr>
 <tr>
@@ -9966,6 +9984,88 @@ unless you want to play the event instance multiple times or explicitly start an
 <th>Description</th>
 </tr>
 </thead><tbody>
+</tbody></table>
+<h3 id='FMODParameterDescription'>FMODParameterDescription</h3>
+<p>FMOD Studio descriptor for an event parameter. The descriptor
+includes metadata about the event parameter including
+name, behavior flags, parameter type, and information about
+the default, minimum, and maximum values for the event
+parameter. It also contains the event parameter identifier
+which can be useful if you need to update the value of the
+event parameter at a high frequency.</p>
+
+<table><thead>
+<tr>
+<th>Type</th>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>string</td>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=name">name</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#FMODParameterId">FMODParameterId</a></td>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=id">id</a></td>
+<td></td>
+</tr>
+<tr>
+<td>float</td>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=minimum">minimum</a></td>
+<td></td>
+</tr>
+<tr>
+<td>float</td>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=maximum">maximum</a></td>
+<td></td>
+</tr>
+<tr>
+<td>float</td>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=defaultvalue">defaultvalue</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#FMOD_PARAMETER_TYPE">FMOD_PARAMETER_TYPE</a></td>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=type">type</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#FMOD_PARAMETER_FLAGS">FMOD_PARAMETER_FLAGS</a></td>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=flags">flags</a></td>
+<td></td>
+</tr>
+</tbody></table>
+<h3 id='FMODParameterId'>FMODParameterId</h3>
+<p>FMOD Studio event parameter identifier. Can be retrieved with
+<code>CustomEventDescription:get_parameter_description_by_name().id</code>, or
+directly by using <code>CustomEventDescription:get_parameter_id_by_name()</code>.
+Can be used with <code>CustomEventInstance:set_parameter_by_id()</code>,
+<code>CustomEventInstance:set_parameter_by_id_with_label()</code>, and
+<code>CustomEventInstance:get_parameter_by_id()</code>. This is useful
+if you need to get or update an event parameter at a high
+frequency, since setting and getting parameters by ID do
+not require FMOD to perform a name to ID lookup internally
+like FMOD does when setting or getting parameters by name.</p>
+
+<table><thead>
+<tr>
+<th>Type</th>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>int</td>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=data1">data1</a></td>
+<td></td>
+</tr>
+<tr>
+<td>int</td>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=data2">data2</a></td>
+<td></td>
+</tr>
 </tbody></table>
 <h3 id='FMODguidMap'>FMODguidMap</h3>
 <p>An <code>FMODguidMap</code> can be used to resolve FMOD GUIDs for events and snapshots from paths using the GUIDs.txt exported
@@ -10588,88 +10688,6 @@ If you don&#39;t care what part of the game you affect just use <a href="#prng">
 <tr>
 <td>nil</td>
 <td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=set_pair">set_pair(PRNG_CLASS type, int first, int second)</a></td>
-<td></td>
-</tr>
-</tbody></table>
-<h3 id='ParameterDescription'>ParameterDescription</h3>
-<p>FMOD Studio descriptor for an event parameter. The descriptor
-includes metadata about the event parameter including
-name, behavior flags, parameter type, and information about
-the default, minimum, and maximum values for the event
-parameter. It also contains the event parameter identifier
-which can be useful if you need to update the value of the
-event parameter at a high frequency.</p>
-
-<table><thead>
-<tr>
-<th>Type</th>
-<th>Name</th>
-<th>Description</th>
-</tr>
-</thead><tbody>
-<tr>
-<td>string</td>
-<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=name">name</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="#ParameterId">ParameterId</a></td>
-<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=id">id</a></td>
-<td></td>
-</tr>
-<tr>
-<td>float</td>
-<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=minimum">minimum</a></td>
-<td></td>
-</tr>
-<tr>
-<td>float</td>
-<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=maximum">maximum</a></td>
-<td></td>
-</tr>
-<tr>
-<td>float</td>
-<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=defaultvalue">defaultvalue</a></td>
-<td></td>
-</tr>
-<tr>
-<td>int</td>
-<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=type">type</a></td>
-<td></td>
-</tr>
-<tr>
-<td>int</td>
-<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=flags">flags</a></td>
-<td></td>
-</tr>
-</tbody></table>
-<h3 id='ParameterId'>ParameterId</h3>
-<p>FMOD Studio event parameter identifier. Can be retrieved with
-<code>CustomEventDescription:get_parameter_description_by_name().id</code>, or
-directly by using <code>CustomEventDescription:get_parameter_id_by_name()</code>.
-Can be used with <code>CustomEventInstance:set_parameter_by_id()</code>,
-<code>CustomEventInstance:set_parameter_by_id_with_label()</code>, and
-<code>CustomEventInstance:get_parameter_by_id()</code>. This is useful
-if you need to get or update an event parameter at a high
-frequency, since setting and getting parameters by ID do
-not require FMOD to perform a name to ID lookup internally
-like FMOD does when setting or getting parameters by name.</p>
-
-<table><thead>
-<tr>
-<th>Type</th>
-<th>Name</th>
-<th>Description</th>
-</tr>
-</thead><tbody>
-<tr>
-<td>int</td>
-<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=data1">data1</a></td>
-<td></td>
-</tr>
-<tr>
-<td>int</td>
-<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=data2">data2</a></td>
 <td></td>
 </tr>
 </tbody></table>
@@ -32858,6 +32876,231 @@ Derived from <a href="#MovableBehavior">MovableBehavior</a></p>
 <td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FLOOR_SIDE.BOTTOM_RIGHT">BOTTOM_RIGHT</a></td>
 <td>FLOOR_SIDE::BOTTOM_RIGHT</td>
 <td></td>
+</tr>
+</tbody></table>
+<h2 id='FMOD_LOADING_STATE'>FMOD_LOADING_STATE</h2>
+<blockquote>
+<p>Search script examples for <a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_LOADING_STATE">FMOD_LOADING_STATE</a></p>
+</blockquote>
+
+<p>The loading state of various FMOD Studio objects, such as banks and non-streaming sample data.</p>
+
+<table><thead>
+<tr>
+<th>Name</th>
+<th>Data</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_LOADING_STATE.UNLOADING">UNLOADING</a></td>
+<td>FMODStudio::LoadingState::Unloading</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_LOADING_STATE.UNLOADED">UNLOADED</a></td>
+<td>FMODStudio::LoadingState::Unloaded</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_LOADING_STATE.LOADING">LOADING</a></td>
+<td>FMODStudio::LoadingState::Loading</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_LOADING_STATE.LOADED">LOADED</a></td>
+<td>FMODStudio::LoadingState::Loaded</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_LOADING_STATE.ERROR">ERROR</a></td>
+<td>FMODStudio::LoadingState::Error</td>
+<td></td>
+</tr>
+</tbody></table>
+<h2 id='FMOD_LOAD_BANK_FLAGS'>FMOD_LOAD_BANK_FLAGS</h2>
+<blockquote>
+<p>Search script examples for <a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_LOAD_BANK_FLAGS">FMOD_LOAD_BANK_FLAGS</a></p>
+</blockquote>
+
+<p>Parameter to <code>load_bank()</code>, used to control bank loading.</p>
+
+<table><thead>
+<tr>
+<th>Name</th>
+<th>Data</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_LOAD_BANK_FLAGS.NORMAL">NORMAL</a></td>
+<td>FMODStudio::LoadBankFlags::Normal</td>
+<td>Standard behavior. The function will not return until the bank has finished loading.<br/></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_LOAD_BANK_FLAGS.NONBLOCKING">NONBLOCKING</a></td>
+<td>FMODStudio::LoadBankFlags::Nonblocking</td>
+<td>Loading occurs asynchronously rather than immediately. Minimal performance impact. Probably the flag you should use in most cases.<br/></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_LOAD_BANK_FLAGS.DECOMPRESS_SAMPLES">DECOMPRESS_SAMPLES</a></td>
+<td>FMODStudio::LoadBankFlags::DecompressSamples</td>
+<td>Force samples to decompress into memory when loaded, instead of staying compressed. Use NORMAL or NONBLOCKING instead.<br/></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_LOAD_BANK_FLAGS.UNENCRYPTED">UNENCRYPTED</a></td>
+<td>FMODStudio::LoadBankFlags::Unencrypted</td>
+<td>Ignore the encryption key specified by Studio::System::setAdvancedSettings when loading this bank. Use NORMAL or NONBLOCKING instead.<br/></td>
+</tr>
+</tbody></table>
+<h2 id='FMOD_PARAMETER_FLAGS'>FMOD_PARAMETER_FLAGS</h2>
+<blockquote>
+<p>Search script examples for <a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PARAMETER_FLAGS">FMOD_PARAMETER_FLAGS</a></p>
+</blockquote>
+
+<p>FMOD Studio flags describing the behavior of a parameter.</p>
+
+<table><thead>
+<tr>
+<th>Name</th>
+<th>Data</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PARAMETER_FLAGS.READ_ONLY">READ_ONLY</a></td>
+<td>FMODStudio::ParameterFlags::ReadOnly</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PARAMETER_FLAGS.AUTOMATIC">AUTOMATIC</a></td>
+<td>FMODStudio::ParameterFlags::Automatic</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PARAMETER_FLAGS.GLOBAL">GLOBAL</a></td>
+<td>FMODStudio::ParameterFlags::Global</td>
+<td></td>
+</tr>
+</tbody></table>
+<h2 id='FMOD_PARAMETER_TYPE'>FMOD_PARAMETER_TYPE</h2>
+<blockquote>
+<p>Search script examples for <a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PARAMETER_TYPE">FMOD_PARAMETER_TYPE</a></p>
+</blockquote>
+
+<p>FMOD Studio event parameter types.</p>
+
+<table><thead>
+<tr>
+<th>Name</th>
+<th>Data</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PARAMETER_TYPE.GAME_CONTROLLED">GAME_CONTROLLED</a></td>
+<td>FMODStudio::ParameterType::GameControlled</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PARAMETER_TYPE.AUTOMATIC_DISTANCE">AUTOMATIC_DISTANCE</a></td>
+<td>FMODStudio::ParameterType::AutomaticDistance</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PARAMETER_TYPE.AUTOMATIC_EVENT_CONE_ANGLE">AUTOMATIC_EVENT_CONE_ANGLE</a></td>
+<td>FMODStudio::ParameterType::AutomaticEventConeAngle</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PARAMETER_TYPE.AUTOMATIC_EVENT_ORIENTATION">AUTOMATIC_EVENT_ORIENTATION</a></td>
+<td>FMODStudio::ParameterType::AutomaticEventOrientation</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PARAMETER_TYPE.AUTOMATIC_DIRECTION">AUTOMATIC_DIRECTION</a></td>
+<td>FMODStudio::ParameterType::AutomaticDirection</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PARAMETER_TYPE.AUTOMATIC_ELEVATION">AUTOMATIC_ELEVATION</a></td>
+<td>FMODStudio::ParameterType::AutomaticElevation</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PARAMETER_TYPE.AUTOMATIC_LISTENER_ORIENTATION">AUTOMATIC_LISTENER_ORIENTATION</a></td>
+<td>FMODStudio::ParameterType::AutomaticListenerOrientation</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PARAMETER_TYPE.AUTOMATIC_SPEED">AUTOMATIC_SPEED</a></td>
+<td>FMODStudio::ParameterType::AutomaticSpeed</td>
+<td></td>
+</tr>
+</tbody></table>
+<h2 id='FMOD_PLAYBACK_STATE'>FMOD_PLAYBACK_STATE</h2>
+<blockquote>
+<p>Search script examples for <a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PLAYBACK_STATE">FMOD_PLAYBACK_STATE</a></p>
+</blockquote>
+
+<p>The playback state of various FMOD Studio objects, used for <code>CustomEventInstance:get_playback_state()</code>.</p>
+
+<table><thead>
+<tr>
+<th>Name</th>
+<th>Data</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PLAYBACK_STATE.PLAYING">PLAYING</a></td>
+<td>FMODStudio::PlaybackState::Playing</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PLAYBACK_STATE.STARTING">STARTING</a></td>
+<td>FMODStudio::PlaybackState::Starting</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PLAYBACK_STATE.STOPPED">STOPPED</a></td>
+<td>FMODStudio::PlaybackState::Stopped</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PLAYBACK_STATE.STOPPING">STOPPING</a></td>
+<td>FMODStudio::PlaybackState::Stopping</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_PLAYBACK_STATE.SUSTAINING">SUSTAINING</a></td>
+<td>FMODStudio::PlaybackState::Sustaining</td>
+<td></td>
+</tr>
+</tbody></table>
+<h2 id='FMOD_STOP_MODE'>FMOD_STOP_MODE</h2>
+<blockquote>
+<p>Search script examples for <a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_STOP_MODE">FMOD_STOP_MODE</a></p>
+</blockquote>
+
+<p>Stop modes for an event instance.</p>
+
+<table><thead>
+<tr>
+<th>Name</th>
+<th>Data</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_STOP_MODE.ALLOW_FADE_OUT">ALLOW_FADE_OUT</a></td>
+<td>FMODStudio::StopMode::AllowFadeOut</td>
+<td>Allow the events AHDSR modulators to complete their release, and DSP effect tails to play out.<br/></td>
+</tr>
+<tr>
+<td><a href="https://github.com/spelunky-fyi/overlunky/search?l=Lua&amp;q=FMOD_STOP_MODE.IMMEDIATE">IMMEDIATE</a></td>
+<td>FMODStudio::StopMode::Immediate</td>
+<td>Stops the event instance immediately.<br/></td>
 </tr>
 </tbody></table>
 <h2 id='GAMEPAD'>GAMEPAD</h2>
