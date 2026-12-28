@@ -28,7 +28,7 @@ void move_entity_abs(uint32_t uid, float x, float y, float vx, float vy, LAYER l
 ENT_TYPE get_entity_type(uint32_t uid);
 std::tuple<float, float, float, float> screen_aabb(float x1, float y1, float x2, float y2);
 float screen_distance(float x);
-std::vector<uint32_t> filter_entities(std::vector<uint32_t> entities, std::function<bool(Entity*)> predicate);
+std::vector<uint32_t> filter_entities(const std::vector<uint32_t>& entities, std::function<bool(Entity*)> predicate);
 void set_contents(uint32_t uid, ENT_TYPE item_entity_type);
 void entity_remove_item(uint32_t uid, uint32_t item_uid, std::optional<bool> check_autokill);
 void kill_entity(uint32_t uid, std::optional<bool> destroy_corpse = std::nullopt);
@@ -44,7 +44,6 @@ void waddler_remove_entity(ENT_TYPE entity_type, uint8_t amount_to_remove = 99);
 int16_t waddler_get_entity_meta(uint8_t slot);
 void waddler_set_entity_meta(uint8_t slot, int16_t meta);
 uint32_t waddler_entity_type_in_slot(uint8_t slot);
-bool entity_type_check(const std::vector<ENT_TYPE>& types_array, const ENT_TYPE find);
 std::vector<ENT_TYPE> get_proper_types(std::vector<ENT_TYPE> ent_types);
 void poison_entity(int32_t entity_uid);
 void move_grid_entity(int32_t uid, float x, float y, LAYER layer);

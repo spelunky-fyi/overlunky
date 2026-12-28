@@ -26,6 +26,7 @@
 #include "level_api.hpp"                     // for THEME_OVERRIDE, ThemeInfo
 #include "math.hpp"                          // for AABB
 #include "savedata.hpp"                      // for SaveData, Constellation...
+#include "script/entity_push_override.hpp"   // IWYU pragma: keep
 #include "script/handle_lua_function.hpp"    // for handle_function
 #include "script/lua_backend.hpp"            // for LuaBackend, LevelGenCal...
 #include "script/safe_cb.hpp"                // for make_safe_cb

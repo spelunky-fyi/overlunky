@@ -9,13 +9,14 @@
 #include <type_traits> // for move, declval
 #include <utility>     // for min, max
 
-#include "entities_items.hpp" // for Spark, Boombox, AnkhPowerup, Arrow
-#include "entity.hpp"         // for Entity
-#include "illumination.hpp"   // IWYU pragma: keep
-#include "items.hpp"          // IWYU pragma: keep
-#include "particles.hpp"      // IWYU pragma: keep
-#include "sound_manager.hpp"  // IWYU pragma: keep
-#include "state_structs.hpp"  // IWYU pragma: keep
+#include "entities_items.hpp"              // for Spark, Boombox, AnkhPowerup, Arrow
+#include "entity.hpp"                      // for Entity
+#include "illumination.hpp"                // IWYU pragma: keep
+#include "items.hpp"                       // IWYU pragma: keep
+#include "particles.hpp"                   // IWYU pragma: keep
+#include "script/entity_push_override.hpp" // IWYU pragma: keep
+#include "sound_manager.hpp"               // IWYU pragma: keep
+#include "state_structs.hpp"               // IWYU pragma: keep
 
 class Movable;
 

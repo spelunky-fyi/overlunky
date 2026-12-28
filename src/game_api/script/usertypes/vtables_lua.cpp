@@ -9,6 +9,7 @@
 #include "member_function.hpp"                     // for MemberFun
 #include "movable.hpp"                             // for Movable
 #include "render_api.hpp"                          // for RenderInfo
+#include "script/entity_push_override.hpp"         // IWYU pragma: keep
 #include "script/usertypes/theme_vtable_lua.hpp"   // for NThemeVTables
 #include "script/usertypes/vanilla_render_lua.hpp" // for VanillaRenderContext
 #include "sound_manager.hpp"                       // for SoundMeta
