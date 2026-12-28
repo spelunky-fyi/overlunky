@@ -152,6 +152,17 @@ jobs:
           }
 
       - name: Build
+        env:
+          CCACHE_DEBUG: "1"
+          CCACHE_DEBUGDIR: ${{ github.workspace }}/ccache-debug
         run: |
           cd build
           cmake --build . --config ${{ matrix.build_type }}
+
+      - name: Print ccache hash inputs
+        if: always()
+        shell: pwsh
+        run: |
+          $file = Get-ChildItem -Path "${{ github.workspace }}/ccache-debug" -Filter "*.ccache-input-text" -Recurse | Select-Object -First 1
+          Write-Host "=== $($file.FullName) ==="
+          Get-Content $file.FullName -Head 60
