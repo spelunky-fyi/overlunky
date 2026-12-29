@@ -66,13 +66,13 @@ jobs:
     strategy:
       matrix:
         build_type: [Debug, Release]
-        toolset_name: [MSVC, Ninja]
+        toolset_name: [MSVC, Clang]
         build_dll: [false, true]
         include:
           - toolset_name: MSVC
-            toolset_opts: -A x64 -T v143
-          - toolset_name: Ninja
-            toolset_ops: -G"Ninja Multi-Config" -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+            toolset_opts: -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl
+          - toolset_name: Clang
+            toolset_opts: -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
           - build_dll: false
             target_opts: -DBUILD_OVERLUNKY=ON -DBUILD_INFO_DUMP=ON -DBUILD_SPEL2_DLL=OFF
             target_name: overlunky
@@ -131,6 +131,7 @@ jobs:
           if ((Test-Path "$luaSource/src") -and (Test-Path "$luaSource/include")) {
               Write-Host "Using cached Lua: $luaSource"
               cmake .. -Wno-dev `
+                -GNinja `
                 -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} `
                 ${{ matrix.toolset_opts }} `
                 ${{ matrix.target_opts }} `
@@ -142,6 +143,7 @@ jobs:
           else {
               Write-Host "Lua cache unavailable. Using sol2's normal download."
               cmake .. -Wno-dev `
+                -GNinja `
                 -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} `
                 ${{ matrix.toolset_opts }} `
                 ${{ matrix.target_opts }} `
