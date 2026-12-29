@@ -121,6 +121,9 @@ jobs:
           variant: ccache
           key: ${{ matrix.build_type }}-${{ matrix.toolset_name }}-${{ matrix.target_name }}-ccache
           verbose: 2
+          append-config: |
+            debug = true
+            debug_dir = ${{ github.workspace }}/ccache-debug
 
       - name: Configure
         shell: pwsh
@@ -151,9 +154,6 @@ jobs:
           }
 
       - name: Build
-        env:
-          CCACHE_DEBUG: "1"
-          CCACHE_DEBUGDIR: ${{ github.workspace }}/ccache-debug
         run: |
           cd build
           cmake --build . --config ${{ matrix.build_type }}
