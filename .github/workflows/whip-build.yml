@@ -65,7 +65,6 @@ jobs:
         continue-on-error: true
         with:
           variant: ccache
-          key: ${{ matrix.build_type }}-ccache
           verbose: 2
 
       - name: Build
