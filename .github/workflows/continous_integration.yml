@@ -82,8 +82,12 @@ jobs:
 
     steps:
       - name: Install llvm 17
-        if: matrix.toolset_name == 'Ninja'
+        if: matrix.toolset_name == 'Clang'
         run: choco install llvm --version 17.0.6 --allow-downgrade -y
+
+      - name: Setup MSVC
+        if: matrix.toolset_name == 'MSVC'
+        uses: ilammy/msvc-dev-cmd@v1
 
       - uses: actions/checkout@v7
         with:
