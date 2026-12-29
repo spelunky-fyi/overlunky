@@ -121,9 +121,6 @@ jobs:
           variant: ccache
           key: ${{ matrix.build_type }}-${{ matrix.toolset_name }}-${{ matrix.target_name }}-ccache
           verbose: 2
-          append-config: |
-            debug = true
-            debug_dir = ${{ github.workspace }}/ccache-debug
 
       - name: Configure
         shell: pwsh
@@ -157,11 +154,3 @@ jobs:
         run: |
           cd build
           cmake --build . --config ${{ matrix.build_type }}
-
-      - name: Print ccache hash inputs
-        if: always()
-        shell: pwsh
-        run: |
-          $file = Get-ChildItem -Path "${{ github.workspace }}/ccache-debug" -Filter "*.ccache-input-text" -Recurse | Select-Object -First 1
-          Write-Host "=== $($file.FullName) ==="
-          Get-Content $file.FullName -Head 60
