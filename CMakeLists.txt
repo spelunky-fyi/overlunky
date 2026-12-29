@@ -1,7 +1,12 @@
-cmake_minimum_required(VERSION 3.17)
+cmake_minimum_required(VERSION 3.25)
 project(overlunky)
 
 set(CMAKE_CXX_STANDARD 20)
+
+# Globally force /Z7 if using ccache
+if(MSVC AND (CMAKE_C_COMPILER_LAUNCHER MATCHES "ccache" OR CMAKE_CXX_COMPILER_LAUNCHER MATCHES "ccache"))
+  set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<$<CONFIG:Debug,RelWithDebInfo>:Embedded>")
+endif()
 
 include(cmake/clang-format.cmake)
 setup_format_target(format_overlunky)

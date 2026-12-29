@@ -69,9 +69,6 @@ jobs:
         toolset_name: [MSVC, Ninja]
         build_dll: [false, true]
         include:
-          - build_type: Debug
-            toolset_name: MSVC
-            config_opts: -DCMAKE_CXX_FLAGS="/Z7"
           - toolset_name: MSVC
             toolset_opts: -A x64 -T v143
           - toolset_name: Ninja
@@ -135,7 +132,6 @@ jobs:
               Write-Host "Using cached Lua: $luaSource"
               cmake .. -Wno-dev `
                 -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} `
-                ${{ matrix.config_opts }} `
                 ${{ matrix.toolset_opts }} `
                 ${{ matrix.target_opts }} `
                 -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON `
@@ -147,7 +143,6 @@ jobs:
               Write-Host "Lua cache unavailable. Using sol2's normal download."
               cmake .. -Wno-dev `
                 -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} `
-                ${{ matrix.config_opts }} `
                 ${{ matrix.toolset_opts }} `
                 ${{ matrix.target_opts }} `
                 -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON `
