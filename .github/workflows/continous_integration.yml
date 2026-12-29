@@ -119,7 +119,7 @@ jobs:
         continue-on-error: true
         with:
           variant: ccache
-          key: ${{ matrix.build_type }}-ccache
+          key: ${{ matrix.build_type }}-${{ matrix.toolset_name }}-${{ matrix.target_name }}-ccache
           verbose: 2
 
       - name: Configure
