@@ -53,7 +53,7 @@ set_property(
         APPEND PROPERTY HEADER_FILE_ONLY true)
 
 if(MSVC)
-        target_compile_options(lib_detours_overlunky PRIVATE /w /Zi /MT /Gy /Gm- /Zl /Od)
+        target_compile_options(lib_detours_overlunky PRIVATE /w /MT /Gy /Gm- /Zl)
 else()
         target_compile_options(lib_detours_overlunky PRIVATE -w)
 endif()
@@ -119,17 +119,15 @@ if(BUILD_OVERLUNKY)
         remove_arch_avx(libnyquist)
 
         if(WIN32)
-                if(NOT MSVC)
-                        # Remove other instructions that is added on Windows even if not MSVC
-                        function(remove_zi target)
-                                get_target_property(target_compile_options ${target} COMPILE_OPTIONS)
-                                list(REMOVE_ITEM target_compile_options /Zi)
-                                set_target_properties(${target} PROPERTIES COMPILE_OPTIONS "${target_compile_options}")
-                        endfunction()
+                # Remove /Zi and let cmake handle that
+                function(remove_zi target)
+                        get_target_property(target_compile_options ${target} COMPILE_OPTIONS)
+                        list(REMOVE_ITEM target_compile_options /Zi)
+                        set_target_properties(${target} PROPERTIES COMPILE_OPTIONS "${target_compile_options}")
+                endfunction()
 
-                        remove_zi(libwavpack)
-                        remove_zi(libnyquist)
-                endif()
+                remove_zi(libwavpack)
+                remove_zi(libnyquist)
         endif()
 
         # Disable error on Clang16
