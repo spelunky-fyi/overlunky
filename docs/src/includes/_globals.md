@@ -1633,46 +1633,6 @@ Find intersection point of two lines [A, B] and [C, D], returns INFINITY if the 
 
 Same as `Player.is_female`
 
-### list_char_mods
-
-
-> Search script examples for [list_char_mods](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=list_char_mods)
-
-#### nil list_char_mods()
-
-List all char_*.png files recursively from Mods/Packs. Returns table of file paths.
-
-### list_data_dir
-
-
-> Search script examples for [list_data_dir](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=list_data_dir)
-
-#### nil list_data_dir(optional<string> dir)
-
-List files in directory relative to the mods data directory (Mods/Data/...). Returns table of file/directory names or nil if not found.
-
-### list_dir
-
-
-> Search script examples for [list_dir](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=list_dir)
-
-#### nil list_dir(optional<string> dir)
-
-List files in directory relative to the script root. Returns table of file/directory names or nil if not found.
-
-### load_bank
-
-
-> Search script examples for [load_bank](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=load_bank)
-
-#### optional&lt;[CustomBank](#CustomBank)&gt; load_bank(string path, [FMOD_LOAD_BANK_FLAGS](#FMOD_LOAD_BANK_FLAGS) flags)
-
-Loads a bank from disk relative to this script, ownership might be shared with other code that loads the same file.
-Returns nil if the file can't be found. Loading a bank file will load the banks metadata, but not non-streaming
-sample data. Once a bank has finished loading, all metadata can be accessed meaning that event descriptions can
-be found with `get_event_by_id()` or using `create_fmod_guid_map()` and calling `FMODguidMap:get_event()`.
-The banks loading state can be queried using `CustomBank:get_loading_state()` which will return an `FMOD_LOADING_STATE`.
-
 ### load_death_screen
 
 
@@ -3166,7 +3126,7 @@ Gets an existing sound, either if a file at the same path was already loaded or 
 
 > Search script examples for [load_bank](https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=load_bank)
 
-#### optional&lt;[CustomBank](#CustomBank)&gt; load_bank(string path, FMODStudio::LoadBankFlags flags)
+#### optional&lt;[CustomBank](#CustomBank)&gt; load_bank(string path, [FMOD_LOAD_BANK_FLAGS](#FMOD_LOAD_BANK_FLAGS) flags)
 
 Loads a bank from disk relative to this script, ownership might be shared with other code that loads the same file.
 Returns nil if the file can't be found. Loading a bank file will load the banks metadata, but not non-streaming
