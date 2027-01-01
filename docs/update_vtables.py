@@ -1,12 +1,11 @@
 import sys
 import json
 import urllib.request
-from typing import Any
 
 # Download VirtualTableData.json from the x64dbg github repo
 url = "https://raw.githubusercontent.com/spelunky-fyi/Spelunky2X64DbgPlugin/refs/heads/master/resources/VirtualTableData.json"
 response = urllib.request.urlopen(url)
-vtables: list[dict[str, Any]] = json.loads(response.read().decode("utf-8"))
+vtables = json.loads(response.read().decode("utf-8"))
 
 sys.stdout = open(f"extra/virtual-availability.md", "w", newline="\n", encoding="utf-8")
 

@@ -683,7 +683,7 @@ Get uids of matching entities overlapping with the given hitbox. Set `entity_typ
 
 #### [Entity](#Entity) get_entity(int uid)
 
-Get the [Entity](#Entity) behind an uid, converted to the correct type. To see what type you will get, consult the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/entities-hierarchy.md)
+Get the [Entity](#Entity) behind an uid, converted to the correct type. To see what type you will get, consult the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/entities-hierarchy.md)
 
 ### get_entity_name
 
@@ -811,7 +811,7 @@ Poisons entity, to cure poison set [Movable](#Movable).`poison_tick_timer` to -1
 #### nil set_contents(int uid, [ENT_TYPE](#ENT_TYPE) item_entity_type)
 
 Set the contents of [Coffin](#Coffin), [Present](#Present), [Pot](#Pot), [Container](#Container)
-Check the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/entities-hierarchy.md) for what the exact [ENT_TYPE](#ENT_TYPE)'s can this function affect
+Check the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/entities-hierarchy.md) for what the exact [ENT_TYPE](#ENT_TYPE)'s can this function affect
 
 ### set_door
 
@@ -3004,7 +3004,7 @@ end
 
 #### nil add_item_to_shop(int item_uid, int shop_owner_uid)
 
-Adds entity as shop item, has to be of [Purchasable](#Purchasable) type, check the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/entities-hierarchy.md) to find all the [Purchasable](#Purchasable) entity types.
+Adds entity as shop item, has to be of [Purchasable](#Purchasable) type, check the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/entities-hierarchy.md) to find all the [Purchasable](#Purchasable) entity types.
 Adding other entities will result in not obtainable items or game crash, if item already is in [StateMemory](#StateMemory).room_owners.owned_items then it will just re-parent it
 
 ### is_inside_active_shop_room

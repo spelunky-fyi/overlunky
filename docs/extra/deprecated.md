@@ -294,7 +294,7 @@ Returns unique id for the callback to be used in [clear_entity_callback](#clear_
 `uid` has to be the uid of a `Movable` or else stuff will break.
 Sets a callback that is called right before the statemachine, return `true` to skip the statemachine update.
 Use this only when no other approach works, this call can be expensive if overused.
-Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
+Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
 <br/>The callback signature is bool statemachine([Entity](#Entity) self)
 
 ### set_post_statemachine
@@ -305,7 +305,7 @@ Returns unique id for the callback to be used in [clear_entity_callback](#clear_
 `uid` has to be the uid of a `Movable` or else stuff will break.
 Sets a callback that is called right after the statemachine, so you can override any values the satemachine might have set (e.g. `animation_frame`).
 Use this only when no other approach works, this call can be expensive if overused.
-Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
+Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
 <br/>The callback signature is nil statemachine([Entity](#Entity) self)
 
 ### set_on_destroy
@@ -363,7 +363,7 @@ Use `entity:set_pre_trigger_action` instead.
 Returns unique id for the callback to be used in [clear_entity_callback](#clear_entity_callback) or `nil` if uid is not valid.
 Sets a callback that is called right when a container is opened by the player (up+whip)
 Use this only when no other approach works, this call can be expensive if overused.
-Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
+Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
 <br/>The callback signature is nil on_open([Entity](#Entity) entity_self, [Entity](#Entity) opener)
 
 ### set_pre_collision1
@@ -373,7 +373,7 @@ Use `entity:set_pre_collision1` instead.
 Returns unique id for the callback to be used in [clear_entity_callback](#clear_entity_callback) or `nil` if uid is not valid.
 Sets a callback that is called right before the collision 1 event, return `true` to skip the game's collision handling.
 Use this only when no other approach works, this call can be expensive if overused.
-Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
+Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
 <br/>The callback signature is bool pre_collision1([Entity](#Entity) entity_self, [Entity](#Entity) collision_entity)
 
 ### set_pre_collision2
@@ -383,7 +383,7 @@ Use `entity:set_pre_collision2` instead.
 Returns unique id for the callback to be used in [clear_entity_callback](#clear_entity_callback) or `nil` if uid is not valid.
 Sets a callback that is called right before the collision 2 event, return `true` to skip the game's collision handling.
 Use this only when no other approach works, this call can be expensive if overused.
-Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
+Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
 <br/>The callback signature is bool pre_collision12([Entity](#Entity) self, [Entity](#Entity) collision_entity)
 
 ### set_pre_render
