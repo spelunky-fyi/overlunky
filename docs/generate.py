@@ -517,8 +517,6 @@ for func in ps.funcs:
         cat = "Save states functions"
     elif any(subs in func["name"] for subs in ["_level", "create_layer", "destroy_layer", "grow_"]):
         cat = "Level functions"
-    elif any(subs in func["name"] for subs in ["_level", "create_layer", "destroy_layer", "grow_"]):
-        cat = "Level functions"
     elif any(subs in func["name"] for subs in ["_frame", "get_ms", "_speedhack", "_performance"]):
         cat = "Time functions"
     elif any(subs in func["name"] for subs in ["get_bucket", "get_hud", "get_local", "_setting"]):
