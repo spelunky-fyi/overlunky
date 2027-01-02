@@ -31,7 +31,7 @@ jobs:
 
       - name: Checking if the generated docs are up to date
         run: |
-          if ! git diff --exit-code -- docs/game_data/spel2.lua docs/src/includes/; then
+          if ! git diff --exit-code -- docs/extra/spel2.lua docs/src/includes/; then
             echo
             echo "::error::Generated docs are out of date."
             echo "The files above are generated from src/game_api. Run the generators and commit the result:"

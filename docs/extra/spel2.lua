@@ -203,7 +203,7 @@ function zoom(level) end
 ---@return nil
 function zoom_reset() end
 ---Set the contents of [Coffin](https://spelunky-fyi.github.io/overlunky/#Coffin), [Present](https://spelunky-fyi.github.io/overlunky/#Present), [Pot](https://spelunky-fyi.github.io/overlunky/#Pot), [Container](https://spelunky-fyi.github.io/overlunky/#Container)
----Check the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/entities-hierarchy.md) for what the exact ENT_TYPE's can this function affect
+---Check the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/entities-hierarchy.md) for what the exact ENT_TYPE's can this function affect
 ---@param uid integer
 ---@param item_entity_type ENT_TYPE
 ---@return nil
@@ -341,24 +341,24 @@ function set_camera_position(cx, cy) end
 function update_camera_position() end
 ---Set the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
 ---@param flags Flags
----@param bit integer
+---@param bit_index integer
 ---@return Flags
-function set_flag(flags, bit) end
+function set_flag(flags, bit_index) end
 ---Clears the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
 ---@param flags Flags
----@param bit integer
+---@param bit_index integer
 ---@return Flags
-function clr_flag(flags, bit) end
+function clr_flag(flags, bit_index) end
 ---Flips the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
 ---@param flags Flags
----@param bit integer
+---@param bit_index integer
 ---@return Flags
-function flip_flag(flags, bit) end
+function flip_flag(flags, bit_index) end
 ---Returns true if the nth bit is set in the number.
 ---@param flags Flags
----@param bit integer
+---@param bit_index integer
 ---@return boolean
-function test_flag(flags, bit) end
+function test_flag(flags, bit_index) end
 ---Set a bitmask in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
 ---@param flags Flags
 ---@param mask Flags
@@ -369,7 +369,7 @@ function set_mask(flags, mask) end
 ---@param mask Flags
 ---@return Flags
 function clr_mask(flags, mask) end
----Flips the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
+---Flips the bitmask in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
 ---@param flags Flags
 ---@param mask Flags
 ---@return Flags
@@ -445,7 +445,7 @@ function add_custom_name(uid, name) end
 ---@param uid integer
 ---@return nil
 function clear_custom_name(uid) end
----Adds entity as shop item, has to be of [Purchasable](https://spelunky-fyi.github.io/overlunky/#Purchasable) type, check the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/entities-hierarchy.md) to find all the Purchasable entity types.
+---Adds entity as shop item, has to be of [Purchasable](https://spelunky-fyi.github.io/overlunky/#Purchasable) type, check the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/entities-hierarchy.md) to find all the Purchasable entity types.
 ---Adding other entities will result in not obtainable items or game crash, if item already is in StateMemory.room_owners.owned_items then it will just re-parent it
 ---@param item_uid integer
 ---@param shop_owner_uid integer
@@ -629,7 +629,7 @@ function create_level() end
 ---@param layer integer
 ---@return nil
 function create_layer(layer) end
----Returns true if the level pause hack is enabled
+---Returns true if the level pause hack is enabled: [set_start_level_paused](https://spelunky-fyi.github.io/overlunky/#set_start_level_paused)
 ---@return boolean
 function get_start_level_paused() end
 ---Converts INPUTS to (x, y, BUTTON)
@@ -690,7 +690,7 @@ function load_state(slot) end
 ---@param slot integer
 ---@return nil
 function clear_state(slot) end
----Get StateMemory from a save_state slot.
+---Get StateMemory from a save_state slot 1..4.
 ---@param slot integer
 ---@return StateMemory
 function get_save_state(slot) end
@@ -756,7 +756,7 @@ function seed_prng(seed) end
 ---Get the thread-local version of prng
 ---@return PRNG
 function get_local_prng() end
----Get the Entity behind an uid, converted to the correct type. To see what type you will get, consult the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/entities-hierarchy.md)
+---Get the Entity behind an uid, converted to the correct type. To see what type you will get, consult the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/entities-hierarchy.md)
 ---@param uid integer
 ---@return Entity
 function get_entity(uid) end
@@ -799,12 +799,12 @@ function move_entity(uid, x, y, vx, vy, layer) end
 ---@return nil
 function move_grid_entity(uid, x, y, layer) end
 ---Destroy the grid entity (by uid or position), and its item entities, removing them from the grid without dropping particles or gold.
----Will also destroy monsters or items that are standing on a linked activefloor or chain, though excludes MASK.PLAYER to prevent crashes
+---Will also destroy monsters or items that are standing on a linked floor or chain, though excludes MASK.PLAYER to prevent crashes
 ---@param uid integer
 ---@return nil
 function destroy_grid(uid) end
 ---Destroy the grid entity (by uid or position), and its item entities, removing them from the grid without dropping particles or gold.
----Will also destroy monsters or items that are standing on a linked activefloor or chain, though excludes MASK.PLAYER to prevent crashes
+---Will also destroy monsters or items that are standing on a linked floor or chain, though excludes MASK.PLAYER to prevent crashes
 ---@param x number
 ---@param y number
 ---@param layer LAYER
@@ -1915,6 +1915,7 @@ function set_boss_door_control_enabled(enable) end
 ---@return nil
 function set_level_logic_enabled(enable) end
 ---Setting to true will stop the state update from unpausing after a screen load, leaving you with state.pause == PAUSE.FADE on the first frame to do what you want.
+---Related function: [get_start_level_paused](https://spelunky-fyi.github.io/overlunky/#get_start_level_paused)
 ---@param enable boolean
 ---@return nil
 function set_start_level_paused(enable) end
@@ -1927,6 +1928,7 @@ function set_camera_layer_control_enabled(enable) end
 ---Change layer at which the liquid spawns in, THIS FUNCTION NEEDS TO BE CALLED BEFORE THE LEVEL IS BUILD, otherwise collisions and other stuff will be wrong for the newly spawned liquid
 ---This sadly also makes lavamanders extinct, since the logic for their spawn is hardcoded to front layer with bunch of other unrelated stuff (you can still spawn them with script or place them directly in level files)
 ---Everything should be working more or less correctly (report on community discord if you find something unusual)
+---Related function: [get_liquid_layer](https://spelunky-fyi.github.io/overlunky/#get_liquid_layer)
 ---@param l LAYER
 ---@return nil
 function set_liquid_layer(l) end
@@ -1972,21 +1974,6 @@ function add_entity_to_liquid_collision(uid, add) end
 ---@param optional boolean?
 ---@return table
 function load_script(id, version, optional) end
----@deprecated
----@param flags Flags
----@param bit integer
----@return Flags
-function setflag(flags, bit) end
----@deprecated
----@param flags Flags
----@param bit integer
----@return Flags
-function clrflag(flags, bit) end
----@deprecated
----@param flags Flags
----@param bit integer
----@return boolean
-function testflag(flags, bit) end
 ---@deprecated Use `generate_world_particles`
 ---@param particle_emitter_id PARTICLEEMITTER
 ---@param uid integer
@@ -2264,7 +2251,7 @@ function clear_entity_callback(uid, cb_id) end
 ---`uid` has to be the uid of a `Movable` or else stuff will break.
 ---Sets a callback that is called right before the statemachine, return `true` to skip the statemachine update.
 ---Use this only when no other approach works, this call can be expensive if overused.
----Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
+---Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
 ---The callback signature is bool statemachine(Entity self)
 ---@param uid integer
 ---@param fun fun(self: Entity): boolean
@@ -2275,7 +2262,7 @@ function set_pre_statemachine(uid, fun) end
 ---`uid` has to be the uid of a `Movable` or else stuff will break.
 ---Sets a callback that is called right after the statemachine, so you can override any values the satemachine might have set (e.g. `animation_frame`).
 ---Use this only when no other approach works, this call can be expensive if overused.
----Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
+---Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
 ---The callback signature is nil statemachine(Entity self)
 ---@param uid integer
 ---@param fun fun(self: Entity): nil
@@ -2333,7 +2320,7 @@ function set_post_floor_update(uid, fun) end
 ---Returns unique id for the callback to be used in [clear_entity_callback](https://spelunky-fyi.github.io/overlunky/#clear_entity_callback) or `nil` if uid is not valid.
 ---Sets a callback that is called right when a container is opened by the player (up+whip)
 ---Use this only when no other approach works, this call can be expensive if overused.
----Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
+---Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
 ---The callback signature is nil on_open(Entity entity_self, Entity opener)
 ---@param uid integer
 ---@param fun fun(entity_self: Entity, opener: Entity): nil
@@ -2343,7 +2330,7 @@ function set_on_open(uid, fun) end
 ---Returns unique id for the callback to be used in [clear_entity_callback](https://spelunky-fyi.github.io/overlunky/#clear_entity_callback) or `nil` if uid is not valid.
 ---Sets a callback that is called right before the collision 1 event, return `true` to skip the game's collision handling.
 ---Use this only when no other approach works, this call can be expensive if overused.
----Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
+---Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
 ---The callback signature is bool pre_collision1(Entity entity_self, Entity collision_entity)
 ---@param uid integer
 ---@param fun fun(entity_self: Entity, collision_entity: Entity): boolean
@@ -2353,7 +2340,7 @@ function set_pre_collision1(uid, fun) end
 ---Returns unique id for the callback to be used in [clear_entity_callback](https://spelunky-fyi.github.io/overlunky/#clear_entity_callback) or `nil` if uid is not valid.
 ---Sets a callback that is called right before the collision 2 event, return `true` to skip the game's collision handling.
 ---Use this only when no other approach works, this call can be expensive if overused.
----Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
+---Check [here](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/virtual-availability.md) to see whether you can use this callback on the entity type you intend to.
 ---The callback signature is bool pre_collision12(Entity self, Entity collision_entity)
 ---@param uid integer
 ---@param fun fun(self: Entity, collision_entity: Entity): boolean
@@ -3005,7 +2992,7 @@ function PRNG:random(min, max) end
     ---@field destroy fun(self): nil @Completely removes the entity from existence
     ---@field activate fun(self, activator: Entity): nil @Activates a button prompt (with the Use door/Buy button), e.g. buy shop item, activate drill, read sign, interact in camp, ... `get_entity(<udjat socket uid>):activate(players[1])` (make sure player 1 has the udjat eye though)
     ---@field perform_teleport fun(self, delta_x: integer, delta_y: integer): nil @Performs a teleport as if the entity had a teleporter and used it. The delta coordinates are where you want the entity to teleport to relative to its current position, in tiles (so integers, not floats). Positive numbers = to the right and up, negative left and down.
-    ---@field trigger_action fun(self, user: Entity): boolean @Triggers weapons and other held items like teleporter, mattock etc. You can check the [virtual-availability.md](https://github.com/spelunky-fyi/overlunky/blob/main/docs/virtual-availability.md), if entity has `open` in the `on_open` you can use this function, otherwise it does nothing. Returns false if action could not be performed (cooldown is not 0, no arrow loaded in etc. though the animation could still be played)
+    ---@field trigger_action fun(self, user: Entity): boolean @Triggers weapons and other held items like teleporter, mattock etc. You can check the [virtual-availability.md](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/virtual-availability.md), if entity has `open` in the `on_open` you can use this function, otherwise it does nothing. Returns false if action could not be performed (cooldown is not 0, no arrow loaded in etc. though the animation could still be played)
     ---@field get_metadata fun(self): integer @e.g. for turkey: stores health, poison/curse state, for mattock: remaining swings (returned value is transferred)
     ---@field apply_metadata fun(self, metadata: integer): nil
     ---@field set_invisible fun(self, value: boolean): nil
@@ -3060,8 +3047,8 @@ function PRNG:random(min, max) end
     ---@field set_post_remove_item fun(self, fun: fun(self: Entity, entity: Entity, autokill_check: boolean): boolean): CallbackId @Hooks after the virtual function.<br/>The callback signature is `nil remove_item(Entity self, Entity entity, boolean autokill_check)`<br/>Virtual function docs:<br/>Can be called multiple times for the same entity (for example when play throws/drops entity from it's hands)
     ---@field set_pre_get_held_entity fun(self, fun: fun(self: Entity): Entity?): CallbackId @Hooks before the virtual function.<br/>The callback signature is `optional<Entity> get_held_entity(Entity self)`
     ---@field set_post_get_held_entity fun(self, fun: fun(self: Entity): Entity?): CallbackId @Hooks after the virtual function.<br/>The callback signature is `nil get_held_entity(Entity self)`
-    ---@field set_pre_trigger_action fun(self, fun: fun(self: Entity, user: Entity): boolean?): CallbackId @Hooks before the virtual function.<br/>The callback signature is `optional<boolean> trigger_action(Entity self, Entity user)`<br/>Virtual function docs:<br/>Triggers weapons and other held items like teleporter, mattock etc. You can check the [virtual-availability.md](https://github.com/spelunky-fyi/overlunky/blob/main/docs/virtual-availability.md), if entity has `open` in the `on_open` you can use this function, otherwise it does nothing. Returns false if action could not be performed (cooldown is not 0, no arrow loaded in etc. though the animation could still be played)
-    ---@field set_post_trigger_action fun(self, fun: fun(self: Entity, user: Entity): boolean?): CallbackId @Hooks after the virtual function.<br/>The callback signature is `nil trigger_action(Entity self, Entity user)`<br/>Virtual function docs:<br/>Triggers weapons and other held items like teleporter, mattock etc. You can check the [virtual-availability.md](https://github.com/spelunky-fyi/overlunky/blob/main/docs/virtual-availability.md), if entity has `open` in the `on_open` you can use this function, otherwise it does nothing. Returns false if action could not be performed (cooldown is not 0, no arrow loaded in etc. though the animation could still be played)
+    ---@field set_pre_trigger_action fun(self, fun: fun(self: Entity, user: Entity): boolean?): CallbackId @Hooks before the virtual function.<br/>The callback signature is `optional<boolean> trigger_action(Entity self, Entity user)`<br/>Virtual function docs:<br/>Triggers weapons and other held items like teleporter, mattock etc. You can check the [virtual-availability.md](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/virtual-availability.md), if entity has `open` in the `on_open` you can use this function, otherwise it does nothing. Returns false if action could not be performed (cooldown is not 0, no arrow loaded in etc. though the animation could still be played)
+    ---@field set_post_trigger_action fun(self, fun: fun(self: Entity, user: Entity): boolean?): CallbackId @Hooks after the virtual function.<br/>The callback signature is `nil trigger_action(Entity self, Entity user)`<br/>Virtual function docs:<br/>Triggers weapons and other held items like teleporter, mattock etc. You can check the [virtual-availability.md](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/virtual-availability.md), if entity has `open` in the `on_open` you can use this function, otherwise it does nothing. Returns false if action could not be performed (cooldown is not 0, no arrow loaded in etc. though the animation could still be played)
     ---@field set_pre_activate fun(self, fun: fun(self: Entity, activator: Entity): boolean): CallbackId @Hooks before the virtual function.<br/>The callback signature is `bool activate(Entity self, Entity activator)`<br/>Virtual function docs:<br/>Activates a button prompt (with the Use door/Buy button), e.g. buy shop item, activate drill, read sign, interact in camp, ... `get_entity(<udjat socket uid>):activate(players[1])` (make sure player 1 has the udjat eye though)
     ---@field set_post_activate fun(self, fun: fun(self: Entity, activator: Entity): boolean): CallbackId @Hooks after the virtual function.<br/>The callback signature is `nil activate(Entity self, Entity activator)`<br/>Virtual function docs:<br/>Activates a button prompt (with the Use door/Buy button), e.g. buy shop item, activate drill, read sign, interact in camp, ... `get_entity(<udjat socket uid>):activate(players[1])` (make sure player 1 has the udjat eye though)
     ---@field set_pre_on_collision2 fun(self, fun: fun(self: Entity, other_entity: Entity): boolean): CallbackId @Hooks before the virtual function.<br/>The callback signature is `bool on_collision2(Entity self, Entity other_entity)`<br/>Virtual function docs:<br/>More like on_overlap, triggers when entities touch/overlap each other. Triggers for entities in it's EntityDB.collision2_mask

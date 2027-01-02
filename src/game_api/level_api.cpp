@@ -101,12 +101,12 @@ struct CommunityTileCode
 };
 void g_spawn_not_snapped_to_floor(const CommunityTileCode& self, float x, float y, Layer* layer)
 {
-    layer->spawn_entity(self.entity_id, x, y, false, 0, 0, false);
+    layer->spawn_entity(self.entity_id, x, y);
 };
 template <GHOST_BEHAVIOR behavior>
 auto g_spawn_ghost = [](const CommunityTileCode& self, float x, float y, Layer* layer)
 {
-    Ghost* ghost = layer->spawn_entity(self.entity_id, x, y, false, 0.0f, 0.0f, true)->as<Ghost>();
+    Ghost* ghost = layer->spawn_entity_snap_to_grid(self.entity_id, x, y)->as<Ghost>();
     ghost->ghost_behavior = behavior;
 };
 template <int offset_x, int offset_y, int angle_in_multiples_of_pi_halves, bool ignore_flip = false>
@@ -137,7 +137,7 @@ void g_spawn_eggsac(const CommunityTileCode& self, float x, float y, Layer* laye
 
     auto do_spawn = [=]()
     {
-        Entity* eggsac = layer->spawn_entity(self.entity_id, x, y, false, 0.0f, 0.0f, true);
+        Entity* eggsac = layer->spawn_entity_snap_to_grid(self.entity_id, x, y);
         eggsac->angle = angle_in_multiples_of_pi_halves * std::numbers::pi_v<float> / 2.0f;
         return eggsac;
     };
@@ -180,7 +180,7 @@ void g_spawn_punishball_attach(const CommunityTileCode& self, float x, float y, 
             get_entity_ptr(attach_ball_and_chain(entities_neighbour.front(), -static_cast<float>(offset_x), -static_cast<float>(offset_y)));
             return;
         }
-        layer->spawn_entity(self.entity_id, x, y, false, 0.0f, 0.0f, true);
+        layer->spawn_entity_snap_to_grid(self.entity_id, x, y);
     };
 
     if constexpr (offset_x < 0 || offset_y > 0)
@@ -199,7 +199,7 @@ std::array g_community_tile_codes{
         "ENT_TYPE_FLOOR_TOTEM_TRAP",
         [](const CommunityTileCode& self, float x, float y, Layer* layer)
         {
-            Entity* bottom = layer->spawn_entity(self.entity_id, x, y, false, 0.0f, 0.0f, true);
+            Entity* bottom = layer->spawn_entity_snap_to_grid(self.entity_id, x, y);
             layer->spawn_entity_over(self.entity_id, bottom, 0.0f, 1.0f);
             g_floor_requiring_entities.push_back({{{x, y - 1.0f}}, bottom->uid});
         },
@@ -209,7 +209,7 @@ std::array g_community_tile_codes{
         "ENT_TYPE_FLOOR_LION_TRAP",
         [](const CommunityTileCode& self, float x, float y, Layer* layer)
         {
-            Entity* bottom = layer->spawn_entity(self.entity_id, x, y, false, 0.0f, 0.0f, true);
+            Entity* bottom = layer->spawn_entity_snap_to_grid(self.entity_id, x, y);
             layer->spawn_entity_over(self.entity_id, bottom, 0.0f, 1.0f);
             g_floor_requiring_entities.push_back({{{x, y - 1.0f}}, bottom->uid});
         },
@@ -230,7 +230,7 @@ std::array g_community_tile_codes{
         "ENT_TYPE_MONS_VAMPIRE",
         [](const CommunityTileCode& self, float x, float y, Layer* layer)
         {
-            if (Movable* vampire = (Movable*)layer->spawn_entity(self.entity_id, x, y, false, 0.0f, 0.0f, true))
+            if (Movable* vampire = (Movable*)layer->spawn_entity_snap_to_grid(self.entity_id, x, y))
             {
                 vampire->move_state = 9;
             }
@@ -240,7 +240,7 @@ std::array g_community_tile_codes{
         "ENT_TYPE_MONS_VLAD",
         [](const CommunityTileCode& self, float x, float y, Layer* layer)
         {
-            if (Movable* vlad = (Movable*)layer->spawn_entity(self.entity_id, x, y, false, 0.0f, 0.0f, true))
+            if (Movable* vlad = (Movable*)layer->spawn_entity_snap_to_grid(self.entity_id, x, y))
             {
                 vlad->move_state = 9;
             }
@@ -343,7 +343,7 @@ std::array g_community_tile_codes{
         "ENT_TYPE_ITEM_EGGSAC",
         [](const CommunityTileCode& self, float x, float y, Layer* layer)
         {
-            Entity* eggsac = layer->spawn_entity(self.entity_id, x, y, false, 0.0f, 0.0f, true);
+            Entity* eggsac = layer->spawn_entity_snap_to_grid(self.entity_id, x, y);
             if (Entity* left = layer->get_grid_entity_at(x - 1.0f, y))
             {
                 attach_entity(left, eggsac);
@@ -376,10 +376,10 @@ std::array g_community_tile_codes{
             static const auto anchor_id = to_id("ENT_TYPE_ITEM_HANGANCHOR");
             static const auto strand_id = to_id("ENT_TYPE_ITEM_HANGSTRAND");
 
-            Entity* spider = layer->spawn_entity(self.entity_id, x, y, false, 0.0f, 0.0f, true);
+            Entity* spider = layer->spawn_entity_snap_to_grid(self.entity_id, x, y);
             layer->spawn_entity_over(strand_id, spider, 0.0f, 0.0f);
 
-            Entity* web = layer->spawn_entity(web_id, x, y, false, 0.0f, 0.0f, true);
+            Entity* web = layer->spawn_entity_snap_to_grid(web_id, x, y);
             HangAnchor* anchor = layer->spawn_entity_over(anchor_id, web, 0.0f, 0.0f)->as<HangAnchor>();
             anchor->spider_uid = spider->uid;
         },
@@ -397,7 +397,7 @@ std::array g_community_tile_codes{
         {
             static const auto floor_id = to_id("ENT_TYPE_FLOOR_GENERIC");
 
-            Entity* floor = layer->spawn_entity(floor_id, x, y, false, 0.0f, 0.0f, true);
+            Entity* floor = layer->spawn_entity_snap_to_grid(floor_id, x, y);
             layer->spawn_entity_over(self.entity_id, floor, 0.0f, 0.0f);
         },
     },
@@ -421,7 +421,7 @@ std::array g_community_tile_codes{
         "ENT_TYPE_ACTIVEFLOOR_SLIDINGWALL",
         [](const CommunityTileCode& self, float x, float y, Layer* layer)
         {
-            Entity* slidingwall = layer->spawn_entity(self.entity_id, x, y, false, 0.0f, 0.0f, true);
+            Entity* slidingwall = layer->spawn_entity_snap_to_grid(self.entity_id, x, y);
             // hook the function that dereferences the top part of the trap (which is nullptr right now)
             hook_vtable<void(Entity*, Entity*), 26>(
                 slidingwall, [](Entity*, Entity*, void (*)(Entity*, Entity*)) {});
@@ -433,7 +433,7 @@ std::array g_community_tile_codes{
         "ENT_TYPE_ACTIVEFLOOR_UNCHAINED_SPIKEBALL",
         [](const CommunityTileCode& self, float x, float y, Layer* layer)
         {
-            UnchainedSpikeBall* spikeball = layer->spawn_entity(self.entity_id, x, y, false, 0.0f, 0.0f, true)->as<UnchainedSpikeBall>();
+            UnchainedSpikeBall* spikeball = layer->spawn_entity_snap_to_grid(self.entity_id, x, y)->as<UnchainedSpikeBall>();
             spikeball->bounce = true;
         },
     },
@@ -486,7 +486,7 @@ std::array g_community_tile_codes{
     CommunityTileCode{"skull", "ENT_TYPE_ITEM_SKULL"},
     CommunityTileCode{"venom", "ENT_TYPE_ITEM_ACIDSPIT", [](const CommunityTileCode& self, float x, float y, Layer* layer)
                       {
-                          layer->spawn_entity(self.entity_id, x, y - 1, false, 0, 0, false);
+                          layer->spawn_entity(self.entity_id, x, y - 1);
                       }},
     CommunityTileCode{"arrow_wooden", "ENT_TYPE_ITEM_WOODEN_ARROW"},
     CommunityTileCode{"arrow_metal", "ENT_TYPE_ITEM_METAL_ARROW"},
@@ -685,7 +685,7 @@ std::array g_community_chances{
         "ENT_TYPE_ITEM_WALLTORCH",
         [](const CommunityChance& self, float x, float y, Layer* layer)
         {
-            layer->spawn_entity(self.entity_id, x, y, false, 0.0f, 0.0f, false);
+            layer->spawn_entity(self.entity_id, x, y);
         },
         []([[maybe_unused]] const CommunityChance& self, float x, float y, Layer* layer)
         {
@@ -696,7 +696,7 @@ std::array g_community_chances{
         "ENT_TYPE_ITEM_LITWALLTORCH",
         [](const CommunityChance& self, float x, float y, Layer* layer)
         {
-            layer->spawn_entity(self.entity_id, x, y, false, 0.0f, 0.0f, false);
+            layer->spawn_entity(self.entity_id, x, y);
         },
         []([[maybe_unused]] const CommunityChance& self, float x, float y, Layer* layer)
         {
@@ -851,13 +851,13 @@ void level_gen(LevelGenSystem* level_gen_sys, float param_2, size_t param_3)
     g_levels_to_load.clear();
 }
 
-using LoadScreenFun = void(StateMemory*, size_t, size_t);
+using LoadScreenFun = void(StateMemory*);
 LoadScreenFun* g_load_screen_trampoline{nullptr};
-void load_screen(StateMemory* state, size_t param_2, size_t param_3)
+void load_screen(StateMemory* state)
 {
     if (pre_load_screen())
         return;
-    g_load_screen_trampoline(state, param_2, param_3);
+    g_load_screen_trampoline(state);
     post_load_screen();
 }
 
@@ -2248,17 +2248,18 @@ void grow_poles(LAYER l, uint32_t max_length, AABB area, bool destroy_broken)
     if (start_y >= g_level_max_y) // in case of overflow when someone puts weird state->h value
         start_y = 0;
 
+    Layer* layer_ptr = state->layers[actual_layer];
     for (uint32_t i_x = start_x; i_x <= end_x; ++i_x)
     {
         for (uint32_t i_y = start_y; i_y <= end_y; ++i_y)
         {
-            auto test_ent = state->layers[actual_layer]->grid_entities[i_y][i_x];
+            auto test_ent = layer_ptr->grid_entities[i_y][i_x];
             if (!test_ent || !test_ent->type)
                 continue;
 
             if (test_ent->type->id == grow_pole)
             {
-                if (i_y + 2 >= g_level_max_y || state->layers[actual_layer]->grid_entities[i_y + 1][i_x] != nullptr || state->layers[actual_layer]->grid_entities[i_y + 2][i_x] != nullptr)
+                if (i_y + 2 >= g_level_max_y || layer_ptr->grid_entities[i_y + 1][i_x] != nullptr || layer_ptr->grid_entities[i_y + 2][i_x] != nullptr)
                 {
                     if (destroy_broken)
                         test_ent->destroy();
@@ -2266,11 +2267,11 @@ void grow_poles(LAYER l, uint32_t max_length, AABB area, bool destroy_broken)
                     continue;
                 }
                 test_ent->destroy();
-                test_ent = get_entity_ptr(spawn_entity_snap_to_grid(pole, static_cast<float>(i_x), static_cast<float>(i_y), (LAYER)actual_layer));
-                if (!test_ent)
+                Entity* spawned_pole = layer_ptr->spawn_entity_snap_to_grid(pole, static_cast<float>(i_x), static_cast<float>(i_y));
+                if (!spawned_pole)
                     continue;
 
-                test_ent->animation_frame = 40;
+                spawned_pole->animation_frame = 40;
 
                 ++i_y;
                 int32_t last_uid = -1;
@@ -2314,7 +2315,7 @@ void do_load_screen()
     const auto state = HeapBase::get().state();
     if (pre_load_screen())
         return;
-    load_screen_fun(state, 0, 0);
+    load_screen_fun(state);
     post_load_screen();
 }
 

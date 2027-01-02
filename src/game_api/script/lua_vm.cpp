@@ -635,7 +635,7 @@ end
     { API::zoom_reset(); };
 
     /// Set the contents of [Coffin](#Coffin), [Present](#Present), [Pot](#Pot), [Container](#Container)
-    /// Check the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/entities-hierarchy.md) for what the exact ENT_TYPE's can this function affect
+    /// Check the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/entities-hierarchy.md) for what the exact ENT_TYPE's can this function affect
     lua["set_contents"] = set_contents;
 
     /// Gets a grid entity, such as floor or spikes, at the given position and layer.
@@ -743,22 +743,22 @@ end
     { HeapBase::get().state()->camera->update_position(); };
 
     /// Set the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
-    lua["set_flag"] = [](Flags flags, int bit) -> Flags
-    { return flags | (1U << (bit - 1)); };
-    /// Deprecated
+    lua["set_flag"] = [](Flags flags, int bit_index) -> Flags
+    { return flags | (1U << (bit_index - 1)); };
+    /// NoDoc
     lua["setflag"] = lua["set_flag"];
     /// Clears the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
-    lua["clr_flag"] = [](Flags flags, int bit) -> Flags
-    { return flags & ~(1U << (bit - 1)); };
-    /// Deprecated
+    lua["clr_flag"] = [](Flags flags, int bit_index) -> Flags
+    { return flags & ~(1U << (bit_index - 1)); };
+    /// NoDoc
     lua["clrflag"] = lua["clr_flag"];
     /// Flips the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
-    lua["flip_flag"] = [](Flags flags, int bit) -> Flags
-    { return flags ^ (1U << (bit - 1)); };
+    lua["flip_flag"] = [](Flags flags, int bit_index) -> Flags
+    { return flags ^ (1U << (bit_index - 1)); };
     /// Returns true if the nth bit is set in the number.
-    lua["test_flag"] = [](Flags flags, int bit) -> bool
-    { return (flags & (1U << (bit - 1))) > 0; };
-    /// Deprecated
+    lua["test_flag"] = [](Flags flags, int bit_index) -> bool
+    { return (flags & (1U << (bit_index - 1))) > 0; };
+    /// NoDoc
     lua["testflag"] = lua["test_flag"];
 
     /// Set a bitmask in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
@@ -767,7 +767,7 @@ end
     /// Clears a bitmask in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
     lua["clr_mask"] = [](Flags flags, Flags mask) -> Flags
     { return (flags & ~mask); };
-    /// Flips the nth bit in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
+    /// Flips the bitmask in a number. This doesn't actually change the variable you pass, it just returns the new value you can use.
     lua["flip_mask"] = [](Flags flags, Flags mask) -> Flags
     { return (flags ^ mask); };
     /// Returns true if a bitmask is set in the number.
@@ -870,7 +870,7 @@ end
     /// Clears the name set with [add_custom_name](#add_custom_name)
     lua["clear_custom_name"] = clear_custom_name;
 
-    /// Adds entity as shop item, has to be of [Purchasable](#Purchasable) type, check the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/entities-hierarchy.md) to find all the Purchasable entity types.
+    /// Adds entity as shop item, has to be of [Purchasable](#Purchasable) type, check the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/entities-hierarchy.md) to find all the Purchasable entity types.
     /// Adding other entities will result in not obtainable items or game crash, if item already is in StateMemory.room_owners.owned_items then it will just re-parent it
     lua["add_item_to_shop"] = add_item_to_shop;
 
@@ -1157,7 +1157,7 @@ end
     /// Initializes an empty layer that doesn't currently exist.
     lua["create_layer"] = create_layer;
 
-    /// Returns true if the level pause hack is enabled
+    /// Returns true if the level pause hack is enabled: [set_start_level_paused](#set_start_level_paused)
     lua["get_start_level_paused"] = get_start_level_paused;
 
     /// Converts INPUTS to (x, y, BUTTON)

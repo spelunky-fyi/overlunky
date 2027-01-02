@@ -162,7 +162,7 @@ print(
 
 print("\n## External Function Library")
 print(
-    'If you use a text editor/IDE that has a Lua linter available you can download [spel2.lua](https://raw.githubusercontent.com/spelunky-fyi/overlunky/main/docs/game_data/spel2.lua), place it in a folder of your choice and specify that folder as a "external function library". For example [VSCode](https://code.visualstudio.com/) with the [Lua Extension](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) offers this feature. This will allow you to get auto-completion of API functions along with linting'
+    'If you use a text editor/IDE that has a Lua linter available you can download [spel2.lua](https://raw.githubusercontent.com/spelunky-fyi/overlunky/main/docs/extra/spel2.lua), place it in a folder of your choice and specify that folder as a "external function library". For example [VSCode](https://code.visualstudio.com/) with the [Lua Extension](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) offers this feature. This will allow you to get auto-completion of API functions along with linting'
 )
 
 print("\n# Lua libraries")
@@ -414,6 +414,7 @@ for func in ps.funcs:
             "dump",
             "dump_string",
             "get_address",
+            "register_console_command",
         ]
     ):
         cat = "Debug functions"
@@ -468,6 +469,8 @@ for func in ps.funcs:
             "jelly",
             "ankh",
             "player",
+            "destroy_grid",
+            "add_custom_type",
         ]
     ):
         cat = "Entity functions"
@@ -477,7 +480,7 @@ for func in ps.funcs:
         cat = "Theme functions"
     elif any(subs in func["name"] for subs in ["_lut", "_texture"]):
         cat = "Texture functions"
-    elif any(subs in func["name"] for subs in ["_input", "_io", "mouse_"]):
+    elif any(subs in func["name"] for subs in ["_input", "_io", "mouse_", "inputs_"]):
         cat = "Input functions"
     elif any(
         subs in func["name"]
@@ -502,8 +505,25 @@ for func in ps.funcs:
         cat = "Network functions"
     elif any(subs in func["name"] for subs in ["illuminati"]):
         cat = "Lighting functions"
-    elif any(subs in func["name"] for subs in ["sound"]):
+    elif any(subs in func["name"] for subs in ["sound", "fmod", "get_bank", "get_event_by_id", "load_bank"]):
         cat = "Sound functions"
+    elif any(subs in func["name"] for subs in ["import", "list_", "script", "get_id", "clear_cache"]):
+        cat = "Script functions"
+    elif any(subs in func["name"] for subs in ["_journal"]):
+        cat = "Journal functions"
+    elif any(subs in func["name"] for subs in ["_money"]):
+        cat = "Money functions"
+    elif any(subs in func["name"] for subs in ["clear_state", "get_save_state", "load_state", "save_state"]):
+        cat = "Save states functions"
+    elif any(subs in func["name"] for subs in ["_level", "create_layer", "destroy_layer", "grow_"]):
+        cat = "Level functions"
+    elif any(subs in func["name"] for subs in ["_frame", "get_ms", "_speedhack", "_performance"]):
+        cat = "Time functions"
+    elif any(subs in func["name"] for subs in ["get_bucket", "get_hud", "get_local", "_setting"]):
+        cat = "Main data functions"
+    elif any(subs in func["name"] for subs in ["_seed", "save_progress", "play_adventure"]):
+        cat = "Seed/Gameplay functions"
+
     if not cat in func_cats:
         func_cats[cat] = []
     func_cats[cat].append(func)
@@ -544,10 +564,20 @@ for cat in sorted(func_cats):
                 com = link_custom_type(com)
                 print(com.replace("```lua", "\n```lua"))
 
+
+
 print("\n## Deprecated functions\n")
 print(
-    "<aside class='warning'>These functions still exist but their usage is discouraged, they all have alternatives mentioned here so please use those!</aside>"
+    "<aside class='warning'>These functions still exist but their usage is discouraged!</aside>"
 )
+print("\nMoved to [deprecated.md](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/deprecated.md)")
+
+gu.setup_stdout("extra/deprecated.md")
+
+print("## Deprecated functions\n")
+print("> [!CAUTION]")
+print("> These functions still exist but their usage is discouraged due to side effects, undefined behavior and confusing naming")
+print("> \n> They all have alternatives mentioned here so please use those!\n\n")
 
 for lf in ps.events:
     if lf["name"].startswith("on_"):
@@ -574,10 +604,7 @@ for lf in ps.deprecated_funcs:
             param = (m or m2).group(1)
         name = lf["name"]
         fun = f"{ret} {name}({param})".strip()
-        search_link = "https://github.com/spelunky-fyi/overlunky/search?l=Lua&q=" + name
         print(f"\n### {name}\n")
-        include_example(name)
-        print(f"\n> Search script examples for [{name}]({search_link})\n")
         print(f"`{fun}`<br/>")
         for com in lf["comment"]:
             com = link_custom_type(com)
@@ -762,7 +789,7 @@ print(
 
 When using `get_entity()` the returned entity will automatically be of the correct type. It is not necessary to use the `as_<typename>` functions.
 
-To figure out what type of entity you get back, consult the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/entities-hierarchy.md).
+To figure out what type of entity you get back, consult the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/entities-hierarchy.md).
 
 You can also use the types (uppercase `<typename>`) as `ENT_TYPE.<typename>` in `get_entities` functions and `pre/post spawn` callbacks
 

@@ -34,7 +34,6 @@ LuaConsole::LuaConsole(SoundManager* soundmanager)
 
     // THIS LIST IS AUTO GENERATED
     // To recreate it, run the entity_casting.py script
-    // It will dump the list to stdout, and overwrite docs/entities-hierarchy.md
     entity_down_cast_map =
         {
             {"BoneBlock", "as_movable"},

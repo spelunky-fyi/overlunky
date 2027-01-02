@@ -327,7 +327,7 @@ void register_usertypes(sol::state& lua)
 
     lua.new_usertype<CutsceneBehavior>("CutsceneBehavior", sol::no_constructor);
 
-    /// Get the Entity behind an uid, converted to the correct type. To see what type you will get, consult the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/entities-hierarchy.md)
+    /// Get the Entity behind an uid, converted to the correct type. To see what type you will get, consult the [entity hierarchy list](https://github.com/spelunky-fyi/overlunky/blob/main/docs/extra/entities-hierarchy.md)
     // lua["get_entity"] = [](uint32_t uid) -> Entity*{};
     /// NoDoc
     /// Get the [Entity](#Entity) behind an uid, without converting to the correct type (do not use, use `get_entity` instead)
@@ -377,7 +377,7 @@ void register_usertypes(sol::state& lua)
         static_cast<void (*)(int32_t uid)>(::destroy_grid),
         static_cast<void (*)(float x, float y, LAYER layer)>(::destroy_grid));
     /// Destroy the grid entity (by uid or position), and its item entities, removing them from the grid without dropping particles or gold.
-    /// Will also destroy monsters or items that are standing on a linked activefloor or chain, though excludes MASK.PLAYER to prevent crashes
+    /// Will also destroy monsters or items that are standing on a linked floor or chain, though excludes MASK.PLAYER to prevent crashes
     lua["destroy_grid"] = destroy_grid;
     /// Attaches `attachee` to `overlay`, similar to setting `get_entity(attachee).overlay = get_entity(overlay)`.
     /// However this function offsets `attachee` (so you don't have to) and inserts it into `overlay`'s inventory.
